@@ -1,0 +1,33 @@
+{
+ "retailer": "SP Group",
+ "gst_basis_on_site": "both",
+ "sources": [
+  {
+   "url": "https://www.spgroup.com.sg/our-services/utilities/tariff-information",
+   "what": "SP Group tariff information page"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Regulated Tariff",
+   "matches_id": "sp-group-regulated-tariff",
+   "type": "regulated",
+   "contractMonths": 0,
+   "rate_incl_gst": 31.16,
+   "rate_excl_gst": 28.59,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "source_url": "https://www.spgroup.com.sg/our-services/utilities/tariff-information",
+   "evidence": "31.16 cents/kWh 28.59 cents/kWh (w/o GST) ELECTRICITY TARIFF (wef 1 Oct - 31 Dec 26)",
+   "confidence": "high",
+   "notes": "Read from the tariff page (fetched directly). Period 1 Oct - 31 Dec 26; Q1 2027 tariff not yet published."
+  }
+ ],
+ "not_found": [],
+ "issues": "",
+ "checked_at": "2026-11-30"
+}
