@@ -40,7 +40,7 @@ export function confetti({ count = 160, duration = 2600 } = {}) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  const colors = ['#1E88E5', '#F57C00', '#E53935', '#0D47A1', '#FFB300'];
+  const colors = ['#FF5F1F', '#160F33', '#FFC2A8', '#C2410C', '#FFFFFF'];
   const parts = Array.from({ length: count }, () => ({
     x: innerWidth / 2 + (Math.random() - 0.5) * innerWidth * 0.3,
     y: innerHeight * 0.35,

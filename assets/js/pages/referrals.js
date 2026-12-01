@@ -112,7 +112,7 @@ copyBtn.addEventListener('click', async () => {
 
 document.getElementById('ref-share').addEventListener('click', () => {
   track('referral_shared', { how: 'whatsapp' });
-  const text = `I checked my electricity plan with Eutility. See what you could save, and we both get a lucky draw if you switch: ${link}`;
+  const text = `I checked my electricity plan with SoEasy. See what you could save, and we both get a lucky draw if you switch: ${link}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });
 

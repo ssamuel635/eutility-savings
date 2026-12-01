@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const CONFIG = {
-  brand: 'Eutility',
+  brand: 'SoEasy',   // the customer-facing name; Eutility Singapore is the company behind it
 
   // ── Company facts (from eutility.com.au / eutility.com.sg and ACRA) ──
   // Used in the copy so the site says the same things the business does.
@@ -95,7 +95,7 @@ export const CONFIG = {
   // the server (api/_draw-engine.mjs reads the prizes below); the website and
   // app only show progress and link to it.
   rewards: {
-    programmeName: 'Eutility Rewards',   // customer-facing name for the referral programme
+    programmeName: 'SoEasy Rewards',   // customer-facing name for the referral programme
     bonusDraws: [{ at: 3, extra: 1 }, { at: 5, extra: 2 }],
     repeatEvery: 5,                      // after the last bonus above: +repeatExtra every this many friends
     repeatExtra: 2,
@@ -150,6 +150,6 @@ ${message}` : message;
  * or is on a work machine. Subject is short; the message becomes the body.
  */
 export function mailLink(message = CONFIG.whatsappDefaultMessage, subject = 'Electricity savings enquiry') {
-  const body = `${message}\n\n— sent from the Eutility savings site`;
+  const body = `${message}\n\n— sent from the SoEasy site`;
   return `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

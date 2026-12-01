@@ -19,7 +19,7 @@ export function tier(value) {
 export function voucherCard(value, { size = 'reel', sample = false, cls = '' } = {}) {
   return `
   <div class="voucher voucher--${tier(value)} voucher--${size} ${cls}" role="img" aria-label="S$${value} grocery voucher">
-    <div class="voucher__top"><span class="voucher__brand">Eutility Rewards</span><span class="voucher__icon">${BASKET}</span></div>
+    <div class="voucher__top"><span class="voucher__brand">SoEasy Rewards</span><span class="voucher__icon">${BASKET}</span></div>
     <div class="voucher__value"><small>S$</small>${value}</div>
     <div class="voucher__label">Grocery voucher</div>
     ${size === 'big' ? `<div class="voucher__code"><span>Voucher code</span><strong>${sample ? 'SAMPLE-0000' : 'Sent on WhatsApp'}</strong></div>` : ''}

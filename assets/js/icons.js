@@ -5,7 +5,7 @@ export const logoMark = (light = false) => `
 <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
   <g fill="none" stroke-width="5" stroke-linecap="round">
     <path d="M20 4a16 16 0 0 1 16 16" stroke="${light ? '#90CAF9' : '#1E88E5'}"/>
-    <path d="M36 20a16 16 0 0 1-16 16" stroke="#F57C00"/>
+    <path d="M36 20a16 16 0 0 1-16 16" stroke="#FF5F1F"/>
     <path d="M20 36A16 16 0 0 1 4 20" stroke="#E53935"/>
     <path d="M4 20A16 16 0 0 1 12 6.1" stroke="${light ? '#E0E0E0' : '#9E9E9E'}"/>
   </g>

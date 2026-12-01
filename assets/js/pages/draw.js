@@ -22,8 +22,8 @@ const range = `${money(prizeMin())} to ${money(prizeMax())}`;
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Singapore' });
 
 const HEAD = {
-  referrer: ['Your friend has switched!', 'Thanks for sharing Eutility. Open your prize below.'],
-  friend: ['Welcome to Eutility!', 'Your new plan has started. Open your welcome prize below.'],
+  referrer: ['Your friend has switched!', 'Thanks for sharing SoEasy. Open your prize below.'],
+  friend: ['Welcome to SoEasy!', 'Your new plan has started. Open your welcome prize below.'],
   bonus: ['You’ve unlocked a bonus draw!', 'Thanks for bringing so many friends over. Open your bonus prize below.'],
 };
 
@@ -109,7 +109,7 @@ function showProblem(status) {
         <p class="lead">${expired ? `Draw links work for ${R.drawDays} days.` : 'It may be incomplete. Open it again from the WhatsApp message we sent you.'} If you think something’s wrong, message us and we’ll check.</p>
         <div class="btn-row">
           <button class="btn btn--wa" type="button" id="draw-help">${I.chat}<span>Message us on WhatsApp</span></button>
-          <a class="btn btn--secondary" href="referrals.html">About Eutility Rewards</a>
+          <a class="btn btn--secondary" href="referrals.html">About SoEasy Rewards</a>
         </div>
       </div>
       <div class="photo-frame draw-split__photo">${photo('shopkeeper', { sizes: '(min-width: 900px) 45vw, 100vw' })}</div>

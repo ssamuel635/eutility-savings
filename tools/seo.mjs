@@ -39,7 +39,7 @@ const titleCase = (t) => t.split(' ').map((w) => (/^(a|an)$/.test(w) ? w : w.rep
 // use the "bill" wording people search ("4-room HDB electricity bill"); "flat"
 // is dropped after HDB to stay under 60 characters.
 const HOME_TYPE_PAGES = Object.fromEntries(CONFIG.homePresets.map((p) => homeFacts(p.label)).filter((f) => f?.href).map((f) => [f.href, {
-  title: `${titleCase(f.name.replace(/ HDB flat$/, ' HDB'))} Electricity Bill & Cheapest Plans — Eutility`,
+  title: `${titleCase(f.name.replace(/ HDB flat$/, ' HDB'))} Electricity Bill & Cheapest Plans — SoEasy`,
   description: `${f.inSentence.charAt(0).toUpperCase()}${f.inSentence.slice(1)} uses about ${f.kwh} kWh a month: a bill of about ${fmtMoney(f.onTariff)} a month on SP Group’s tariff. See the plans that cost least for that usage.`,
 }]));
 
@@ -56,19 +56,19 @@ const HOME_TYPE_PAGES = Object.fromEntries(CONFIG.homePresets.map((p) => homeFac
 // index: false keeps a page out of search results (account pages, errors).
 const PAGES = {
   'index.html': {
-    title: 'Compare Singapore Electricity Plans — Eutility',
+    title: 'Compare Singapore Electricity Plans — SoEasy',
     description: `Compare all ${plans} home electricity plans from Singapore’s ${retailers} retailers for your usage, or send us your bill on WhatsApp and we’ll handle the switch. Free.`,
   },
   'calculator.html': {
-    title: 'Singapore Electricity Savings Calculator — Eutility',
+    title: 'Singapore Electricity Savings Calculator — SoEasy',
     description: 'Enter your usage and current rate to see the cheapest Singapore electricity plans for your home and your yearly saving against SP Group’s tariff.',
   },
   'how-it-works.html': {
-    title: 'How to Switch Electricity Retailer in Singapore — Eutility',
+    title: 'How to Switch Electricity Retailer in Singapore — SoEasy',
     description: 'Switch from SP Group to a cheaper electricity retailer in one WhatsApp chat: send a photo of your bill, see your savings, switch with no break in supply.',
   },
   'faq.html': {
-    title: 'Switching Electricity Retailer in Singapore: FAQ — Eutility',
+    title: 'Switching Electricity Retailer in Singapore: FAQ — SoEasy',
     description: 'Switching electricity retailer in Singapore: savings against SP Group’s tariff, the retailers we compare, contracts, deposits, WhatsApp and referrals.',
   },
   'about.html': {
@@ -76,32 +76,32 @@ const PAGES = {
     description: 'Eutility is an independent energy and utility management company, founded in Australia in 1979, with an office in Singapore since 2016.',
   },
   'testimonials.html': {
-    title: 'What Switching Could Save Your Home — Eutility',
+    title: 'What Switching Could Save Your Home — SoEasy',
     description: 'What switching electricity plan could save a typical HDB flat, condo or landed home in Singapore, worked out from today’s rates.',
   },
   'referrals.html': {
-    title: 'Refer a Friend, You Both Win — Eutility',
-    description: 'Refer a friend to Eutility. When their new electricity plan starts, you both get a lucky draw, and every draw wins a grocery voucher.',
+    title: 'Refer a Friend, You Both Win — SoEasy',
+    description: 'Refer a friend to SoEasy. When their new electricity plan starts, you both get a lucky draw, and every draw wins a grocery voucher.',
   },
   'electricity-tariff.html': {
-    title: `SP Electricity Tariff ${tariffPeriod}: ${tariff}¢/kWh — Eutility`,
+    title: `SP Electricity Tariff ${tariffPeriod}: ${tariff}¢/kWh — SoEasy`,
     description: `The latest SP Group tariff revision: ${tariff}¢/kWh incl. GST for ${tariffPeriod}. What it costs each type of home, why it changes, and plans that cost less.`,
   },
   ...HOME_TYPE_PAGES,
   'news.html': {
-    title: 'Singapore Electricity News & Tariff Updates — Eutility',
+    title: 'Singapore Electricity News & Tariff Updates — SoEasy',
     description: 'SP Group tariff updates, electricity price news and market headlines for Singapore homes, from SP Group, the Open Electricity Market and local news sites.',
   },
   'legal.html': {
-    title: 'Privacy Policy & Terms — Eutility',
+    title: 'Privacy Policy & Terms — SoEasy',
     description: 'Eutility Singapore’s Privacy Statement, Website Terms and Conditions and Master Services Agreement terms.',
   },
-  'draw.html': { title: 'Lucky Draw — Eutility', description: 'Spin for your Eutility referral prize. Every draw wins a voucher. Read the draw rules here.', index: false },
-  'login.html': { title: 'Log in — Eutility', description: 'Log in to your Eutility account to see your savings checks, bills and rewards.', index: false },
-  'signup.html': { title: 'Create your account — Eutility', description: 'Set up your Eutility account: your details, your home, your electricity details and, if you like, your latest bill.', index: false },
-  'account.html': { title: 'My account — Eutility', description: 'Your Eutility account: profile, electricity details, saved savings checks, bills and rewards.', index: false },
-  'switch.html': { title: 'Switch your plan — Eutility', description: 'Switch to the plan you picked: confirm your number, add your details and we arrange the rest with the retailer.', index: false },
-  '404.html': { title: 'Page not found — Eutility', description: 'Page not found.', index: false, canonical: false },
+  'draw.html': { title: 'Lucky Draw — SoEasy', description: 'Spin for your SoEasy referral prize. Every draw wins a voucher. Read the draw rules here.', index: false },
+  'login.html': { title: 'Log in — SoEasy', description: 'Log in to your SoEasy account to see your savings checks, bills and rewards.', index: false },
+  'signup.html': { title: 'Create your account — SoEasy', description: 'Set up your SoEasy account: your details, your home, your electricity details and, if you like, your latest bill.', index: false },
+  'account.html': { title: 'My account — SoEasy', description: 'Your SoEasy account: profile, electricity details, saved savings checks, bills and rewards.', index: false },
+  'switch.html': { title: 'Switch your plan — SoEasy', description: 'Switch to the plan you picked: confirm your number, add your details and we arrange the rest with the retailer.', index: false },
+  '404.html': { title: 'Page not found — SoEasy', description: 'Page not found.', index: false, canonical: false },
 };
 
 // ── Structured data (schema.org) ──────────────────────────────────────────────
@@ -129,7 +129,7 @@ function structuredData(file) {
   const graph = [];
   if (file === 'index.html' || file === 'about.html') graph.push(organization());
   if (file === 'index.html') {
-    graph.push({ '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: 'Eutility', inLanguage: 'en-SG', publisher: { '@id': `${SITE_URL}/#organization` } });
+    graph.push({ '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: 'SoEasy', inLanguage: 'en-SG', publisher: { '@id': `${SITE_URL}/#organization` } });
   }
   if (file === 'faq.html') {
     graph.push({
@@ -154,7 +154,7 @@ function block(file, p) {
   if (p.canonical !== false) tags.push(`<link rel="canonical" href="${urlOf(file)}">`);
   tags.push(
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="Eutility Singapore">',
+    '<meta property="og:site_name" content="SoEasy">',
     '<meta property="og:locale" content="en_SG">',
     `<meta property="og:title" content="${esc(p.title)}">`,
     `<meta property="og:description" content="${esc(p.description)}">`,

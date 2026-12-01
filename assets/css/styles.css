@@ -13,14 +13,15 @@
 /* Self-hosted variable fonts (SIL OFL). Montserrat is eutility.com.sg's own typeface: headings,
    figures and buttons. Inter carries body copy, where Montserrat's wide letters tire the eye. */
 @font-face { font-family: 'Inter'; src: url('../fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Parkinsans'; src: url('../fonts/parkinsans-var.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: 'Montserrat'; src: url('../fonts/montserrat-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   /* Brand */
-  /* Updated from Figma (Sep 2026): primary #26649B, navy #294671, headlines #212121 */
-  --blue: #26649b;          /* Eutility Blue — buttons, links, active nav, accents */
-  --blue-aa: #26649b;       /* same; passes AA with white (6:1) */
-  --deep: #294671;          /* Navy — footer, selected toggle, hover */
+  /* Updated from Figma (Sep 2026): primary #160f33, navy #160f33, headlines #212121 */
+  --blue: #160f33;          /* Eutility Blue — buttons, links, active nav, accents */
+  --blue-aa: #160f33;       /* same; passes AA with white (6:1) */
+  --deep: #160f33;          /* Navy — footer, selected toggle, hover */
   --heading: #212121;       /* serif headlines */
   --orange: #f57c00;        /* Energy Orange — savings numbers (large) */
   --orange-aa: #a45400;     /* orange for small text: 5.5:1 on white, 5.0:1 on the orange tint */
@@ -190,15 +191,15 @@ ul { margin: 0; padding: 0; }
 /* Secondary action on the navy footer */
 .btn--ghost-light { --btn-bg: transparent; --btn-fg: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
 .btn--ghost-light:hover { --btn-bg: rgba(255,255,255,.12); --btn-fg: #fff; }
-.btn--orange { --btn-bg: var(--orange); --btn-fg: #16233a; }  /* deep navy on orange 5.8:1 (brand navy is 3.5:1, white 2.7:1) */
-.btn--orange:hover { --btn-bg: #ff8a14; --btn-fg: #16233a; }
+.btn--orange { --btn-bg: var(--orange); --btn-fg: #160f33; }  /* deep navy on orange 5.8:1 (brand navy is 3.5:1, white 2.7:1) */
+.btn--orange:hover { --btn-bg: #ff8a14; --btn-fg: #160f33; }
 .btn--urgent { --btn-bg: var(--blue); }
 .btn--urgent:hover { --btn-bg: var(--deep); }
 /* WhatsApp buttons (see "WhatsApp green" at the end of the file) */
-.btn--wa { --btn-bg: #25D366; --btn-fg: #294671; --btn-bd: #25D366; }
-.btn--wa:hover { --btn-bg: #4ade85; --btn-fg: #294671; --btn-bd: #4ade85; }
-.btn--wa-outline { --btn-bg: #fff; --btn-fg: #294671; --btn-bd: #25D366; }
-.btn--wa-outline:hover { --btn-bg: #e9faf0; --btn-fg: #294671; }
+.btn--wa { --btn-bg: #25D366; --btn-fg: #160f33; --btn-bd: #25D366; }
+.btn--wa:hover { --btn-bg: #4ade85; --btn-fg: #160f33; --btn-bd: #4ade85; }
+.btn--wa-outline { --btn-bg: #fff; --btn-fg: #160f33; --btn-bd: #25D366; }
+.btn--wa-outline:hover { --btn-bg: #e9faf0; --btn-fg: #160f33; }
 .btn--neutral { --btn-bg: #fff; --btn-fg: var(--deep); --btn-bd: var(--border); }
 .btn--neutral:hover { --btn-bg: var(--cloud); --btn-fg: var(--deep); }
 .btn--pulse { animation: pulse 1.8s var(--ease) infinite; }
@@ -287,13 +288,13 @@ ul { margin: 0; padding: 0; }
 @media (min-width: 1024px) { .wa-bar { display: none; } }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--deep); color: #bbdefb; padding-block: var(--s12) var(--s8); }
+.site-footer { background: var(--deep); color: #ffc2a8; padding-block: var(--s12) var(--s8); }
 .site-footer__grid { display: grid; gap: var(--s8); }
-.site-footer h3 { font-family: var(--font-sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #90caf9; margin-bottom: var(--s3); }
+.site-footer h3 { font-family: var(--font-sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #ffc2a8; margin-bottom: var(--s3); }
 .site-footer ul { list-style: none; display: grid; gap: 10px; }
 .site-footer a:not(.btn) { color: #fff; text-decoration: none; font-weight: 500; }
-.site-footer a:not(.btn):hover { color: #bbdefb; text-decoration: underline; }
-.site-footer__legal { margin-top: var(--s10); padding-top: var(--s6); border-top: 1px solid #1565c0; font-size: 13px; color: #90caf9; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); justify-content: space-between; }
+.site-footer a:not(.btn):hover { color: #ffc2a8; text-decoration: underline; }
+.site-footer__legal { margin-top: var(--s10); padding-top: var(--s6); border-top: 1px solid #1565c0; font-size: 13px; color: #ffc2a8; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); justify-content: space-between; }
 @media (min-width: 1024px) {
   .site-footer { padding-block: var(--s16) var(--s10); }
   .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: var(--s16); }
@@ -536,7 +537,7 @@ details.advanced .advanced__body { padding-top: var(--s3); display: grid; gap: v
 .summary-row span:first-child { color: var(--slate); }
 .summary-row strong { color: var(--text); }
 hr.rule { border: 0; border-top: 1px solid var(--border); margin: 0; }
-hr.rule--blue { border-top-color: #bbdefb; }
+hr.rule--blue { border-top-color: #ffc2a8; }
 @media (min-width: 1024px) { .sticky-col { position: sticky; top: calc(var(--header-h) + 24px); } }
 
 /* ---------- Steps / How it works ---------- */
@@ -637,7 +638,7 @@ hr.rule--blue { border-top-color: #bbdefb; }
 .faq-group h2 { font-family: var(--font-sans); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: var(--s3); }
 .acc { display: grid; gap: var(--s3); }
 .acc details { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); transition: box-shadow .2s, border-color .2s; }
-.acc details[open] { border-color: #bbdefb; box-shadow: var(--shadow-card); }
+.acc details[open] { border-color: #ffc2a8; box-shadow: var(--shadow-card); }
 .acc summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; gap: var(--s4); align-items: center; font-weight: 600; color: var(--text); font-size: 16px; line-height: 1.4; min-height: 56px; }
 .acc summary::-webkit-details-marker { display: none; }
 .acc summary::after { content: ''; width: 12px; height: 12px; flex: none; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-3px, -3px); transition: transform .25s var(--ease); }
@@ -937,7 +938,7 @@ html.is-ready .rise > span { animation: rise .62s var(--ease) forwards; animatio
 .empty { padding: var(--s8); text-align: center; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); display: grid; gap: 10px; place-items: center; }
 
 /* Rewards / leaderboard */
-.board-hero { display: grid; gap: var(--s4); padding: var(--s6); border-radius: var(--radius); background: linear-gradient(160deg, #294671, #1b3050); color: #fff; }
+.board-hero { display: grid; gap: var(--s4); padding: var(--s6); border-radius: var(--radius); background: linear-gradient(160deg, #160f33, #1b3050); color: #fff; }
 .board-hero h2, .board-hero .h3 { color: #fff; }
 .lb-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: var(--radius); background: rgba(255,255,255,.06); transition: background .2s; }
 .lb-row + .lb-row { margin-top: 8px; }
@@ -1079,10 +1080,10 @@ body[data-page="home"] main > section:first-of-type::before {
 /* ── Ink scale: headings and body sit on a tinted photo, so pure black/grey
    looked washed. These are navy-leaning and hold up over the image. ── */
 :root {
-  --ink: #16233a;         /* headlines over photo and on white */
+  --ink: #160f33;         /* headlines over photo and on white */
   --ink-soft: #3a4a63;    /* body copy over photo */
   --ink-muted: #5c6a80;   /* captions, helper text over photo */
-  --eyebrow-ink: #1c4f7c; /* eyebrow / small caps over photo (7:1 on the wash) */
+  --eyebrow-ink: #c2410c; /* eyebrow / small caps over photo (7:1 on the wash) */
 }
 h1, h2, h3, h4, .display, .h1, .h2, .h3 { color: var(--ink); }
 .quote-card blockquote, .calc-card__title { color: var(--ink); }
@@ -1586,25 +1587,25 @@ details.disclosure > summary::-webkit-details-marker { display: none; }
 /* ==========================================================================
    v13 (Version 2) — white, crisp, high-contrast.
    · White backgrounds; sections are separated by rules and imagery, not tints.
-   · Star Command Blue (#007BB8) replaces navy everywhere. White on it is 4.6:1.
+   · Star Command Blue (#160f33) replaces navy everywhere. White on it is 4.6:1.
    · No card shadows. Cards are nearly square (2px). Buttons stay pills.
    · Near-black text, so copy never blends into the background.
    ========================================================================== */
 :root {
-  --blue: #007bb8;          /* Star Command Blue */
-  --blue-aa: #007bb8;       /* 4.6:1 with white */
-  --deep: #00689c;          /* pressed / hover: a deeper Star Command, not navy */
-  --blue-tint: #e6f4fb;
+  --blue: #160f33;          /* Star Command Blue */
+  --blue-aa: #160f33;       /* 4.6:1 with white */
+  --deep: #2b2350;          /* pressed / hover: a deeper Star Command, not navy */
+  --blue-tint: #ffede4;
   /* Headings and big numbers: the Eutility navy (10:1 on white), as in the app.
      Body copy stays dark grey (--slate) for comfortable reading; blue is for things you tap. */
-  --heading: #294671;
+  --heading: #160f33;
   --text: #111827;
   --slate: #3f4652;         /* body copy: 9.6:1 on white */
   --muted: #5b6472;         /* captions: 6.1:1 */
-  --ink: #294671;
+  --ink: #160f33;
   --ink-soft: #374151;
   --ink-muted: #5b6472;
-  --eyebrow-ink: #006a9e;
+  --eyebrow-ink: #c2410c;
   --border: #d5dbe3;
   --cloud: #f4f6f8;
   --sand: #ffffff;
@@ -1691,13 +1692,13 @@ main > section:first-of-type::before, main > section:first-of-type::after { cont
 
 /* ==========================================================================
    v13.1 — two blues with clear jobs.
-   · Star Command Blue (--blue, #007BB8): buttons, links, text accents, selected states.
-   · Navy (--navy, #294671, the original): banners, the footer, the rewards panel, dark bands.
+   · Star Command Blue (--blue, #160f33): buttons, links, text accents, selected states.
+   · Navy (--navy, #160f33, the original): banners, the footer, the rewards panel, dark bands.
    ========================================================================== */
-:root { --navy: #294671; }
+:root { --navy: #160f33; }
 .site-footer, .board-hero, .rewards-panel, .section--deep, .banner--deep { background: var(--navy); }
 .site-footer__legal { border-top-color: rgba(255, 255, 255, .25); }
-.site-footer h3 { color: #bbdefb; }          /* 7:1 on navy */
+.site-footer h3 { color: #ffc2a8; }          /* 7:1 on navy */
 .rewards-panel .progress__fill { background: var(--orange); }
 
 /* v13 QA fixes ─ contrast and legibility found in the customer-side check */
@@ -1749,12 +1750,12 @@ main > section:first-of-type::before, main > section:first-of-type::after { cont
 /* Icon tiles */
 /* Solid, saturated tiles with a white glyph (each hue gives the glyph 3:1 or
    more) and a soft glow in the tile's own colour, Grab-style. */
-.ico-tile { --t-bg: #007BB8; flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--t-bg); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--t-bg) 38%, transparent); }
+.ico-tile { --t-bg: #160f33; flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--t-bg); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--t-bg) 38%, transparent); }
 .ico-tile svg { width: 22px; height: 22px; stroke-width: 2.2; }
-.ico-tile--blue { --t-bg: #007BB8; }
+.ico-tile--blue { --t-bg: #160f33; }
 .ico-tile--orange { --t-bg: #E8670C; }
 .ico-tile--green { --t-bg: #169C46; }
-.ico-tile--navy { --t-bg: #294671; }
+.ico-tile--navy { --t-bg: #160f33; }
 .ico-tile--red { --t-bg: #E0362C; }
 .ico-tile--teal { --t-bg: #0B8F84; }
 
@@ -1966,9 +1967,9 @@ body { line-height: 1.65; }
 /* v16 — calm, commercial: icons and tags only in the logo's colours (Star
    Command Blue, navy, orange). White tiles with a fine coloured border, no
    fills, no glow; tags are outlined. green/red/teal names resolve to these. */
-.ico-tile { --t-c: #007BB8; --t-b: rgba(0, 123, 184, .35); background: #fff; color: var(--t-c); border: 1.5px solid var(--t-b); box-shadow: none; }
-.ico-tile--blue, .ico-tile--green { --t-c: #007BB8; --t-b: rgba(0, 123, 184, .35); }
-.ico-tile--navy, .ico-tile--teal { --t-c: #294671; --t-b: rgba(41, 70, 113, .35); }
+.ico-tile { --t-c: #160f33; --t-b: rgba(0, 123, 184, .35); background: #fff; color: var(--t-c); border: 1.5px solid var(--t-b); box-shadow: none; }
+.ico-tile--blue, .ico-tile--green { --t-c: #160f33; --t-b: rgba(0, 123, 184, .35); }
+.ico-tile--navy, .ico-tile--teal { --t-c: #160f33; --t-b: rgba(41, 70, 113, .35); }
 .ico-tile--orange, .ico-tile--red { --t-c: #C2560A; --t-b: rgba(245, 124, 0, .45); }
 .pill, .tag { background: #fff; border: 1px solid var(--border); color: var(--navy); border-radius: 999px; }
 .pill--blue, .pill--green, .tag--green { background: #fff; border-color: var(--blue); color: var(--deep); }
@@ -2047,7 +2048,7 @@ body { line-height: 1.65; }
    colour outside the logo palette, by the owner's choice, so the WhatsApp
    action is recognisable at a glance. Classes: .btn--wa, .btn--wa-outline. */
 @media (max-width: 1023px) {
-  .wa-bar__main, .wa-bar.is-action .wa-bar__main { background: #25D366; color: #294671 !important; }
+  .wa-bar__main, .wa-bar.is-action .wa-bar__main { background: #25D366; color: #160f33 !important; }
   .wa-bar.is-web .wa-bar__main { background: var(--blue-aa); color: #fff !important; }
   .wa-bar.is-web .wa-bar__main > svg { display: none; }
 }
@@ -2172,15 +2173,15 @@ body { line-height: 1.65; }
 .bill-alt { display: grid; gap: 12px; margin-top: 4px; }
 .bill-alt__or { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--muted); font-size: 13px; }
 .bill-alt__or::before, .bill-alt__or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-.bill-alt__link { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 12px; border: 1px solid #25D366; border-radius: 2px; background: #fff; color: #294671; text-decoration: none; transition: background .2s; }
+.bill-alt__link { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 12px; border: 1px solid #25D366; border-radius: 2px; background: #fff; color: #160f33; text-decoration: none; transition: background .2s; }
 .bill-alt__link:hover { background: #e9faf0; }
-.bill-alt__link:focus-visible { outline: 2px solid #294671; outline-offset: 2px; }
-.bill-alt__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 2px; background: #25D366; color: #294671; }
+.bill-alt__link:focus-visible { outline: 2px solid #160f33; outline-offset: 2px; }
+.bill-alt__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 2px; background: #25D366; color: #160f33; }
 .bill-alt__icon svg { width: 22px; height: 22px; }
 .bill-alt__copy { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.bill-alt__copy strong { font: 600 15px/1.3 var(--font-head); color: #294671; }
+.bill-alt__copy strong { font: 600 15px/1.3 var(--font-head); color: #160f33; }
 .bill-alt__copy span { font-size: 13px; line-height: 1.4; color: var(--muted); }
-.bill-alt__go { flex: none; width: 20px; height: 20px; color: #294671; transition: transform .2s; }
+.bill-alt__go { flex: none; width: 20px; height: 20px; color: #160f33; transition: transform .2s; }
 .bill-alt__go svg { width: 20px; height: 20px; }
 .bill-alt__link:hover .bill-alt__go { transform: translateX(3px); }
 
@@ -2342,3 +2343,36 @@ a.story-card__home:hover { color: var(--blue); }
   .hero--photo-top .hero__art > img { object-position: center 35%; }
 }
 @media (min-width: 768px) and (max-width: 1023px) { .hero--photo-top .hero__art { aspect-ratio: 21 / 9 !important; } }
+
+/* ==========================================================================
+   v16 — SoEasy, powered by Eutility (brand book: Eysy Digital, 24 Nov 2026)
+   Ink and Hot orange; Parkinsans headings, Inter body; cards with 24px corners.
+   White on Hot orange is only 3:1, so orange carries big numbers, highlights
+   and the logo, and buttons are Ink with white words (as in the brand book's
+   own buttons). Small orange text uses the deeper --orange-aa (5.2:1).
+   ========================================================================== */
+:root {
+  --soeasy-orange: #ff5f1f;
+  --soeasy-ink: #160f33;
+  --soeasy-warm: #fff6f1;
+  --blue: #160f33;  --blue-aa: #160f33;  --deep: #2b2350;  --blue-tint: #ffede4;
+  --navy: #160f33;  --heading: #160f33;  --ink: #160f33;  --text: #160f33;
+  --slate: #3d3854; --ink-soft: #3d3854; --muted: #625c77; --ink-muted: #625c77;
+  --eyebrow-ink: #c2410c;
+  --orange: #ff5f1f; --orange-aa: #c2410c; --orange-display: #ff5f1f;
+  --border: #e8e0dc; --cloud: #fff6f1; --sand: #fff6f1; --sand-deep: #f3e7e0;
+  --radius-xs: 8px; --radius-sm: 12px; --radius: 16px; --radius-card: 24px;
+  --font-head: 'Parkinsans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.display, .h1, .h2, .h3, .calc-card__title, .drawer__panel nav a { font-family: var(--font-head); }
+.display, .h1, .h2 { font-weight: 700; letter-spacing: -0.02em; }
+.btn { border-radius: 999px; font-family: var(--font-head); }
+.eyebrow { color: var(--orange-aa); }
+a { text-decoration-color: rgba(255, 95, 31, .55); }
+.site-footer a:not(.btn) { text-decoration-color: rgba(255, 194, 168, .6); }
+/* The SoEasy logo carries "powered by Eutility", so it needs more height than the old wordmark. */
+.logo img { height: 46px; }
+@media (min-width: 1024px) { .logo img { height: 60px; } }
+/* Home-type buttons: "HDB 3-room" was cut to "HDB 3-ro…" on 375px phones. */
+@media (max-width: 420px) { .preset { padding-inline: 2px; } }

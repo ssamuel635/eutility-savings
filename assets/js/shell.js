@@ -28,10 +28,10 @@ const DRAWER = [
   { href: 'about.html', label: 'About & contact', hint: 'Since 1979', key: 'about', icon: 'info', tone: 'navy' },
 ];
 
-// Official logo exported from Figma → assets/img/eutility-logo.png (PNG @2x or SVG).
-export const LOGO_SRC = 'assets/img/eutility-logo.png';
+// SoEasy logo (interim: made from the brand book's PNG until Eysy's master files arrive).
+export const LOGO_SRC = 'assets/img/soeasy-logo.png';
 function logo() {
-  return `<img src="${LOGO_SRC}" alt="Eutility — get control" width="314" height="112" decoding="async" data-logo-img>`;
+  return `<img src="${LOGO_SRC}" alt="SoEasy, powered by Eutility" width="332" height="147" decoding="async" data-logo-img>`;
 }
 
 /** The header for `page` (body[data-page]). `account` is { initials, firstName } when signed in. */
@@ -41,7 +41,7 @@ export function header(page, account = null) {
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="site-header__inner">
-      <a class="logo" href="index.html" aria-label="Eutility home">${logo()}</a>
+      <a class="logo" href="index.html" aria-label="SoEasy home">${logo()}</a>
       <nav class="site-nav" aria-label="Main">${links}</nav>
       <div class="header-actions">
         ${account
@@ -61,7 +61,7 @@ export function drawer(page, account = null) {
     <div class="drawer__scrim" data-close></div>
     <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="drawer__top">
-        <a class="logo" href="index.html" aria-label="Eutility home">${logo()}</a>
+        <a class="logo" href="index.html" aria-label="SoEasy home">${logo()}</a>
         <button class="menu-btn" type="button" aria-label="Close menu" data-close>${I.close}</button>
       </div>
       <a class="drawer-promo" href="calculator.html">
@@ -90,7 +90,7 @@ export function footer() {
     <div class="container">
       <div class="site-footer__grid">
         <div class="stack" style="--stack:16px">
-          <p>Independent energy and utility management since 1979. We don&rsquo;t supply energy. We help you pay less for it.</p>
+          <p><strong>SoEasy is powered by Eutility</strong>, independent energy and utility management since 1979. We don&rsquo;t supply energy. We help you pay less for it.</p>
         </div>
         <div>
           <h3>Product</h3>
