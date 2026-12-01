@@ -100,6 +100,7 @@ const PAGES = {
   'login.html': { title: 'Log in — Eutility', description: 'Log in to your Eutility account to see your savings checks, bills and rewards.', index: false },
   'signup.html': { title: 'Create your account — Eutility', description: 'Set up your Eutility account: your details, your home, your electricity details and, if you like, your latest bill.', index: false },
   'account.html': { title: 'My account — Eutility', description: 'Your Eutility account: profile, electricity details, saved savings checks, bills and rewards.', index: false },
+  'switch.html': { title: 'Switch your plan — Eutility', description: 'Switch to the plan you picked: confirm your number, add your details and we arrange the rest with the retailer.', index: false },
   '404.html': { title: 'Page not found — Eutility', description: 'Page not found.', index: false, canonical: false },
 };
 
