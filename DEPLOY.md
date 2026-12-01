@@ -123,7 +123,7 @@ Vercel (Project → Settings → Environment Variables, Production and Preview).
 |---|---|
 | `GATE_SECRET` | Random string that signs the session cookie. Change it to sign everyone out. |
 | `GATE_USERS` | Comma-separated accounts, each `name:role:salt:hash`. Role is `admin` or `viewer`. Passwords are stored only as salted PBKDF2 hashes. |
-| `GATE_USERS_EXTRA` | Optional, same format. One-off accounts (e.g. `testuser1` for the lawyers' review, 23 Nov) added without rewriting `GATE_USERS`. Make a line with `node tools/gate-user.mjs <name> viewer <password>`. |
+| `GATE_USERS_EXTRA` | Optional, same format. One-off accounts (e.g. `testuser1` for the lawyers' review, 23 Nov) added without rewriting `GATE_USERS`. Set it with `node tools/gate-user.mjs --extra ebin:admin testuser1:viewer` (asks each password, hidden, and saves it in Vercel; list every account that should stay). An account here replaces the same name in `GATE_USERS`, which is how to reset one person's password. Avoid copying lines by hand: a stray line break breaks the login. |
 
 **Website Switch (`switch.html` → `api/web-switch.mjs`, 24 Nov).** Without these, the page says online switching isn't set up and offers WhatsApp instead. Production, Sensitive:
 
