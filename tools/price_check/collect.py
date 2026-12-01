@@ -419,6 +419,7 @@ PRICE_FIELDS = ("type", "contractMonths", "rate_incl_gst", "rate_excl_gst", "dis
 def prices(p):
     """A plan's price fields, peak/off-peak and tier rates included, for comparing two reads."""
     out = {f: p.get(f) for f in PRICE_FIELDS}
+    out["dailyCharge_incl_gst"] = out["dailyCharge_incl_gst"] or None  # 0 and blank both mean "no daily charge"
     for band in ("peak", "offPeak"):
         out[band] = ((p.get("tou") or {}).get(band) or {}).get("rate_incl_gst")
     out["tiers"] = [b.get("rate_incl_gst") for b in p.get("tiers") or []] or None

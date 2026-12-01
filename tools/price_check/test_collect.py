@@ -164,6 +164,10 @@ d = against(k, agent)
 check("side-by-side: a different rate is reported, matching plans aren't",
       len(d) == 1 and d[0].startswith("keppel-electric-fixed24:") and "31.4" in d[0])
 check("side-by-side: two identical reads agree", against(k, k) == [])
+check("side-by-side: a daily charge of 0 and a blank one are the same (no daily charge)",
+      against({"plans": [dict(p["FIXED24"], dailyCharge_incl_gst=None)]}, {"plans": [dict(p["FIXED24"], dailyCharge_incl_gst=0)]}) == [])
+check("side-by-side: a real daily charge difference is still reported",
+      len(against({"plans": [dict(p["FIXED24"], dailyCharge_incl_gst=None)]}, {"plans": [dict(p["FIXED24"], dailyCharge_incl_gst=0.55)]})) == 1)
 st2 = dict(st, matches_id="pacificlight-stack-it-up-24", tiers=[dict(b) for b in st["tiers"]])
 st2["tiers"][1]["rate_incl_gst"] = 28.9
 check("side-by-side: a different tier rate is reported", len(against({"plans": [dict(st, matches_id="pacificlight-stack-it-up-24")]},
