@@ -49,16 +49,27 @@ async function call(body) {
   return out;
 }
 
-// ── the plan they picked, as the calculator priced it ──
+// ── the plan they picked: as the calculator priced it, then FXMedia's price once
+// the details step has run, so the page never shows two prices for one plan ──
 function showContext() {
   if (!plan || !kwh) return;
-  const row = compare({ kwh, currentId: current.id, currentRate: rate, contract: 'any', includeReferralOnly: true }).results.find((r) => r.plan.id === plan.id);
+  const fx = s.fx?.plan;
+  let price;
+  let saving;
+  if (fx) {
+    price = `${fx.rateLabel} · ${fx.contractLabel}`;
+    saving = fx.savingYearly;
+  } else {
+    const row = compare({ kwh, currentId: current.id, currentRate: rate, contract: 'any', includeReferralOnly: true }).results.find((r) => r.plan.id === plan.id);
+    price = `${rateLabel(plan)} · ${contractLabel(plan.contractMonths)}`;
+    saving = row?.savingYearly;
+  }
   context.innerHTML = `
     <div class="card card--blue" style="display:grid;gap:4px">
       <span class="small">Switching to</span>
-      <strong style="font-size:18px;color:var(--text)">${esc(plan.retailer)} · ${esc(plan.name)}</strong>
-      <span class="small">${esc(rateLabel(plan))} · ${contractLabel(plan.contractMonths)}</span>
-      ${row && row.savingYearly > 0 ? `<span class="small">Estimated saving: <strong>${fmtMoney(row.savingYearly)}/year</strong> at ${kwh.toLocaleString('en-SG')} kWh a month</span>` : ''}
+      <strong style="font-size:18px;color:var(--text)">${esc(fx ? fx.retailer : plan.retailer)} · ${esc(fx ? fx.name : plan.name)}</strong>
+      <span class="small">${esc(price)}</span>
+      ${Math.round(saving) >= 1 ? `<span class="small">Estimated saving: <strong>${fmtMoney(saving)}/year</strong> at ${kwh.toLocaleString('en-SG')} kWh a month</span>` : ''}
     </div>`;
 }
 
@@ -115,7 +126,7 @@ function panel() {
       <div><span>Contract</span><span>${esc(p.contractLabel)}</span></div>
       ${p.earlyTermination ? `<div><span>Early termination</span><span>${esc(p.earlyTermination)}</span></div>` : ''}
       ${p.monthly != null ? `<div><span>Estimated bill</span><span>${fmtMoney(p.monthly, 2)} a month</span></div>` : ''}
-      ${p.savingYearly > 0 ? `<div><span>Estimated saving</span><span>${fmtMoney(p.savingYearly)} a year vs your current plan</span></div>` : ''}
+      ${Math.round(p.savingYearly) >= 1 ? `<div><span>Estimated saving</span><span>${fmtMoney(p.savingYearly)} a year vs your current plan</span></div>` : ''}
       <div><span>Name</span><span>${esc(s.fullName)}</span></div>
       <div><span>Address</span><span>${esc(`${s.address}, Singapore ${s.postal}`)}</span></div>
     </div>
@@ -214,6 +225,7 @@ async function next() {
         unitType: s.unitType, spAccount: s.spAccount, referralCode: referredBy() || '', termsAccepted: s.terms, contactConsent: s.contact,
       });
       s.step = 2;
+      showContext();
     } else {
       s.done = await call({ step: 'confirm', verifiedToken: s.verifiedToken, planId: s.fx.plan.id, promoCode: s.promoCode });
       track('switch_signed_up', { plan: plan.id });
