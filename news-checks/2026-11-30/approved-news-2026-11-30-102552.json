@@ -1,0 +1,21 @@
+{
+ "run": "2026-11-30",
+ "approved_by": "ebin",
+ "approved_at": "2026-12-01T10:25:52+08:00",
+ "items": [
+  "495c98851bcb",
+  "3f56db82b4e2",
+  "2f9452b9a639",
+  "518c3ba3d87c",
+  "9e61663fec3a"
+ ],
+ "rejected": [],
+ "topics": {
+  "495c98851bcb": "policy",
+  "3f56db82b4e2": "policy",
+  "2f9452b9a639": "policy",
+  "518c3ba3d87c": "policy",
+  "9e61663fec3a": "climate"
+ },
+ "via": "staff Review page"
+}
