@@ -151,5 +151,5 @@ const withChoice = (q: SavingsQuote, chosen: PricedPlan): SavingsQuote => ({ ...
 
 const s = StyleSheet.create({
   picker: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: space.md, paddingHorizontal: space.lg, backgroundColor: colors.white },
-  again: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderWidth: 1, borderColor: colors.border, borderLeftWidth: 3, borderLeftColor: colors.orange, borderRadius: radius.card, backgroundColor: colors.white },
+  again: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderWidth: 1, borderColor: colors.border, borderRadius: radius.card, backgroundColor: colors.white },
 });

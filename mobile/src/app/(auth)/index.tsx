@@ -12,8 +12,9 @@ import { colors, fonts, radius, space } from '@/theme';
 // The same three tags as the website hero.
 const TAGS = ['Free', 'No obligation', 'Plans compared'];
 
-// Same figure as the website hero: the lowest fixed rate on sale (no daily charge).
-const LOWEST_FIXED = Math.min(...MARKET_PLANS.filter((p) => p.pricingType === 'fixed' && !p.dailyCharge).map((p) => p.rate ?? Infinity));
+// Same figure as the website hero: the lowest fixed rate on a contract
+// of up to 24 months (no daily charge).
+const LOWEST_FIXED = Math.min(...MARKET_PLANS.filter((p) => p.pricingType === 'fixed' && !p.dailyCharge && (p.contractMonths ?? 0) <= 24).map((p) => p.rate ?? Infinity));
 
 export default function Welcome() {
   const insets = useSafeAreaInsets();
@@ -28,19 +29,19 @@ export default function Welcome() {
       }
     >
       <FadedPhoto name="sofa" ratio={4 / 3} focus="top" style={s.hero}>
-        <View style={[s.logoPlate, { top: insets.top + space.md }]}><Logo height={34} /></View>
+        <View style={[s.logoPlate, { top: insets.top + space.md }]}><Logo height={38} /></View>
       </FadedPhoto>
 
       <View style={{ gap: space.md, marginTop: -space.x3 }}>
-        <Text variant="eyebrow" color={colors.blue}>Independent energy experts since 1979</Text>
-        <Text variant="display">Get control of your electricity bill.</Text>
+        <Text variant="eyebrow" color={colors.orangeAA}>Independent energy experts since 1979</Text>
+        <Text variant="display">Stop overpaying for electricity.</Text>
         <Text variant="body" color={colors.inkMuted}>We compare every retailer’s plans and handle the switch.</Text>
       </View>
 
-      <View style={s.rates} accessibilityLabel={`Fixed plans from ${LOWEST_FIXED.toFixed(2)} cents per kilowatt hour, against SP Group’s tariff of ${TARIFF.toFixed(2)}`}>
-        <View>
+      <View style={s.rates} accessibilityLabel={`Fixed plans up to 24 months, from ${LOWEST_FIXED.toFixed(2)} cents per kilowatt hour, against SP Group’s tariff of ${TARIFF.toFixed(2)}`}>
+        <View style={{ flexShrink: 1 }}>
           <Text style={s.rate}>{LOWEST_FIXED.toFixed(2)}<Text style={s.unit}>¢/kWh</Text></Text>
-          <Text variant="caption">Fixed plans from</Text>
+          <Text variant="caption">Fixed plans up to 24 months, from</Text>
         </View>
         <Text variant="bodyStrong" color={colors.inkMuted} style={{ paddingBottom: 20 }}>vs</Text>
         <View style={{ flexShrink: 1 }}>
@@ -61,8 +62,8 @@ const s = StyleSheet.create({
   hero: { marginTop: -space.xl, marginHorizontal: -space.xl },
   logoPlate: { position: 'absolute', left: space.xl, backgroundColor: colors.white, borderRadius: radius.sm, paddingVertical: 6, paddingHorizontal: 10 },
   rates: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md },
-  rate: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 34, color: colors.blue, letterSpacing: -0.8 },
+  rate: { fontFamily: fonts.head, fontSize: 30, lineHeight: 34, color: colors.blue, letterSpacing: -0.8 },
   tariff: { fontSize: 22, lineHeight: 28, color: colors.inkMuted },
-  unit: { fontFamily: fonts.bold, fontSize: 13, letterSpacing: 0 },
+  unit: { fontFamily: fonts.head, fontSize: 13, letterSpacing: 0 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });

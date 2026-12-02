@@ -30,7 +30,7 @@ function baseUrl() {
 const BASE = baseUrl().replace(/\/+$/, '');
 
 const CODES: ApiErrorCode[] = ['invalid_code', 'invalid_login', 'expired', 'not_signed_in', 'network', 'validation'];
-const OFFLINE = 'We couldn’t reach Eutility. Check your connection and try again.';
+const OFFLINE = 'We couldn’t reach SoEasy. Check your connection and try again.';
 
 async function token() {
   return (await db()).session?.token ?? null;

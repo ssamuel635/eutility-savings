@@ -1,4 +1,4 @@
-// The referral lucky draw on Home: a navy card that says how it works and,
+// The referral lucky draw on Home: an Ink card that says how it works and,
 // when there are any, how many draws are waiting.
 
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -39,7 +39,7 @@ const s = StyleSheet.create({
   badge: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', backgroundColor: colors.white, borderRadius: radius.round, paddingHorizontal: 9, paddingVertical: 2 },
   badgeText: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 15, color: colors.orangeAA },
   title: { fontFamily: fonts.head, fontSize: 22, lineHeight: 27, color: colors.white, letterSpacing: -0.3 },
-  sub: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: '#DCE6F2' },
-  cta: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: 6, backgroundColor: '#FFB35C', borderRadius: radius.round, paddingHorizontal: 14, paddingVertical: 8 },
+  sub: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: '#E6E1EE' },
+  cta: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: 6, backgroundColor: colors.white, borderRadius: radius.round, paddingHorizontal: 14, paddingVertical: 8 },
   ctaText: { fontFamily: fonts.head, fontSize: 13, lineHeight: 17, color: colors.navy },
 });

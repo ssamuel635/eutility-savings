@@ -38,7 +38,7 @@ export function PhotoHeader({ photo, title, subtitle, corner, badge, ratio = 16 
     <View style={s.bleed}>
       <FadedPhoto name={photo} ratio={ratio} focus={focus} fade="tall">
         {/* A dark wash at the top keeps the clock and battery readable on any photo */}
-        <LinearGradient pointerEvents="none" colors={['rgba(10,20,40,0.55)', 'rgba(10,20,40,0)']} style={[s.topWash, { height: insets.top + 72 }]} />
+        <LinearGradient pointerEvents="none" colors={['rgba(22,15,51,0.55)', 'rgba(22,15,51,0)']} style={[s.topWash, { height: insets.top + 72 }]} />
         {badge || corner ? (
           <View style={[s.topRow, { top: insets.top + space.sm }]}>
             <View>{badge}</View>

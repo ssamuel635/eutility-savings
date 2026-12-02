@@ -137,7 +137,7 @@ export default function Rewards() {
 
       <Text variant="caption" center>
         Every draw wins a {R.voucherShops} voucher from {sgd(prizeMin())} to {sgd(prizeMax())}. The top prize has a {topOdds()} chance per draw.{' '}
-        <Text variant="caption" color={colors.blue} accessibilityRole="link" onPress={() => Linking.openURL(RULES_URL)}>Draw rules</Text>
+        <Text variant="caption" color={colors.blue} style={{ textDecorationLine: 'underline' }} accessibilityRole="link" onPress={() => Linking.openURL(RULES_URL)}>Draw rules</Text>
       </Text>
     </Screen>
   );
@@ -171,16 +171,16 @@ const s = StyleSheet.create({
   balance: { fontFamily: fonts.head, fontSize: 36, lineHeight: 42, color: colors.heading, letterSpacing: -0.8 },
   balanceUnit: { fontFamily: fonts.head, fontSize: 16, color: colors.orangeAA, letterSpacing: 0 },
   code: { fontFamily: fonts.head, fontSize: 24, lineHeight: 30, color: colors.navy, letterSpacing: 3 },
-  track: { height: 8, borderRadius: 4, backgroundColor: colors.cloud, overflow: 'hidden' },
+  track: { height: 8, borderRadius: 4, backgroundColor: colors.border, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4, backgroundColor: colors.blue },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm },
   rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },
-  drawIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#FFF3E0', alignItems: 'center', justifyContent: 'center' },
+  drawIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.orangeTint, alignItems: 'center', justifyContent: 'center' },
   drawIconUsed: { backgroundColor: colors.cloud },
   steps: { flexDirection: 'row', gap: space.sm },
   step: { flex: 1, alignItems: 'center', gap: 6 },
-  stepIcon: { width: 44, height: 44, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(0, 123, 184, 0.35)', alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white },
+  stepIcon: { width: 44, height: 44, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(22, 15, 51, 0.3)', alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white },
   ladder: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: 4 },
 });

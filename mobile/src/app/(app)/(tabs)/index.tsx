@@ -35,7 +35,7 @@ export default function Home() {
         subtitle="Let’s get your electricity bill under control."
         badge={
           <View style={s.logoPlate}>
-            <Image source={require('../../../../assets/eutility-logo.png')} style={s.logo} resizeMode="contain" accessibilityLabel="Eutility — get control" />
+            <Image source={require('../../../../assets/soeasy-logo.png')} style={s.logo} resizeMode="contain" accessibilityLabel="SoEasy, powered by Eutility" />
           </View>
         }
         corner={
@@ -89,7 +89,7 @@ export default function Home() {
 /**
  * Where your switch is up to. The whole card opens My switch, so it needs no
  * button of its own. Colour carries one meaning each: green = done / on track,
- * blue = the step you're on now, orange = money saved.
+ * Ink = the step you're on now, orange = money saved.
  */
 function SwitchSummary({ app }: { app: Application }) {
   const current = app.stages.find((st) => st.state === 'current');
@@ -138,7 +138,7 @@ function SwitchSummary({ app }: { app: Application }) {
 function StartSummary({ quote }: { quote: SavingsQuote | null }) {
   const rec = quote?.recommended;
   return (
-    <Card style={s.status}>
+    <Card>
       {rec ? (
         <>
           <Text variant="eyebrow">Your last savings check</Text>
@@ -163,11 +163,9 @@ function StartSummary({ quote }: { quote: SavingsQuote | null }) {
 
 const s = StyleSheet.create({
   logoPlate: { backgroundColor: colors.white, borderRadius: radius.sm, paddingVertical: 6, paddingHorizontal: 10 },
-  logo: { height: 24, width: 24 * (314 / 112) },
+  logo: { height: 36, width: 36 * (332 / 147) },
   bell: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white },
   badge: { position: 'absolute', top: 10, right: 11, width: 9, height: 9, borderRadius: 5, backgroundColor: colors.orange, borderWidth: 1.5, borderColor: colors.white },
-  // The status card's blue top edge ties it to the brand without a navy slab.
-  status: { borderTopWidth: 3, borderTopColor: colors.blue },
   switchCard: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border, borderRadius: radius.card, padding: space.xl, gap: space.md },
   pressed: { backgroundColor: colors.cloud },
   planRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
@@ -175,7 +173,7 @@ const s = StyleSheet.create({
   more: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   progress: { flexDirection: 'row', gap: 6 },
-  seg: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.cloud },
+  seg: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.border },
   segDone: { backgroundColor: colors.successLine },
   segNow: { backgroundColor: colors.blue },
   sectionHead: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.md },

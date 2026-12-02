@@ -146,7 +146,7 @@ const s = StyleSheet.create({
   // Below the photo on clean white, like the screen headers (PhotoHeader).
   headline: { gap: space.sm, marginTop: -12 },
   option: { backgroundColor: colors.white, borderRadius: radius.card, padding: space.lg, gap: space.sm, borderWidth: 1, borderColor: colors.border },
-  optionOn: { borderColor: colors.blue, backgroundColor: '#F3F8FE' },
+  optionOn: { borderColor: colors.blue, backgroundColor: '#FFF6F1' },
   optionHead: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
   optionNums: { flexDirection: 'row', gap: space.x3 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },

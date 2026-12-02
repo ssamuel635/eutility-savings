@@ -130,10 +130,10 @@ export default function InvoicePreview() {
             {docs ? (
               <Text variant="small">
                 {docs.factSheetUrl ? (
-                  <>Please read the plan’s <Text variant="small" color={colors.blue} accessibilityRole="link" onPress={() => Linking.openURL(docs.factSheetUrl!)}>fact sheet</Text></>
+                  <>Please read the plan’s <Text variant="small" color={colors.blue} style={{ textDecorationLine: 'underline' }} accessibilityRole="link" onPress={() => Linking.openURL(docs.factSheetUrl!)}>fact sheet</Text></>
                 ) : 'The retailer’s fact sheet will be sent to you with your confirmation'}
                 {docs.emaAdvisoryUrl ? (
-                  <> and EMA’s <Text variant="small" color={colors.blue} accessibilityRole="link" onPress={() => Linking.openURL(docs.emaAdvisoryUrl!)}>advisory for consumers</Text></>
+                  <> and EMA’s <Text variant="small" color={colors.blue} style={{ textDecorationLine: 'underline' }} accessibilityRole="link" onPress={() => Linking.openURL(docs.emaAdvisoryUrl!)}>advisory for consumers</Text></>
                 ) : null}
                 {' '}before you send.
               </Text>

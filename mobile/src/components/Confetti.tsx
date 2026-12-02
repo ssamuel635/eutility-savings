@@ -9,7 +9,7 @@ import { colors } from '@/theme';
 import { useReducedMotion } from './Motion';
 
 const PIECES = 36;
-const PALETTE = [colors.blue, colors.navy, colors.orange, '#7CC4E8', '#FFB35C'];
+const PALETTE = [colors.blue, colors.navy, colors.orange, '#FFB38F', '#FFD9C7'];
 
 export function Confetti({ run }: { run: boolean }) {
   const reduce = useReducedMotion();

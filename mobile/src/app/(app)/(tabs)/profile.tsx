@@ -53,7 +53,7 @@ export default function Profile() {
 
   return (
     <Screen tabs>
-      {/* Who you are, and what you've got out of Eutility so far */}
+      {/* Who you are, and what you've got out of SoEasy so far */}
       <View style={s.head}>
         <View style={s.avatar}><Text style={s.initials}>{initials}</Text></View>
         <View style={s.stats}>
@@ -97,7 +97,7 @@ export default function Profile() {
       <Section title="Help">
         <Card>
           <ListRow icon="logo-whatsapp" tone="blue" label="Chat on WhatsApp" onPress={() => openWhatsApp(generalMessage())} />
-          <ListRow icon="mail-outline" tone="blue" label={`Email ${contact.email}`} onPress={() => openEmail(generalMessage(), 'Question from the Eutility app')} />
+          <ListRow icon="mail-outline" tone="blue" label="Email us" value={contact.email} onPress={() => openEmail(generalMessage(), 'Question from the SoEasy app')} />
           <ListRow icon="help-circle-outline" tone="blue" label="FAQ" onPress={() => Linking.openURL(`${SITE}/faq.html`)} />
           <ListRow icon="document-text-outline" tone="blue" label="Terms and conditions" onPress={() => Linking.openURL(`${SITE}/legal.html#terms`)} />
           <ListRow icon="shield-checkmark-outline" tone="blue" label="Privacy statement" onPress={() => Linking.openURL(`${SITE}/legal.html#privacy`)} last />
@@ -106,7 +106,7 @@ export default function Profile() {
 
       <Button label="Sign out" variant="ghost" icon="log-out-outline" onPress={() => confirmThen('Sign out?', 'You can sign back in with your phone number.', 'Sign out', signOut)} />
 
-      <Text variant="caption" center>Eutility app v{Constants.expoConfig?.version ?? '1.0.0'}</Text>
+      <Text variant="caption" center>SoEasy app v{Constants.expoConfig?.version ?? '1.0.0'}. SoEasy is powered by Eutility.</Text>
     </Screen>
   );
 }

@@ -76,7 +76,7 @@ function withAlpha(hex: string, a: number) {
 
 const s = StyleSheet.create({
   // Stretch rather than width:100%, so negative margins can bleed it to the screen edge.
-  frame: { alignSelf: 'stretch', overflow: 'hidden', backgroundColor: '#E6EDF3' },
+  frame: { alignSelf: 'stretch', overflow: 'hidden', backgroundColor: '#F6ECE6' },
   img: { width: '100%', height: '100%' },
   bottom: { top: undefined, bottom: 0 },
   seam: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 3 },

@@ -1,4 +1,4 @@
-// Eutility Rewards in the app: the referral lucky draw. The rules (bonus draws,
+// SoEasy Rewards in the app: the referral lucky draw. The rules (bonus draws,
 // prizes) come from the website's config and services/draws.js, so the app and
 // the website always agree. The draw itself runs on the website's draw page.
 
@@ -18,7 +18,7 @@ export const FRIEND_STATUS: Record<ReferralStatus, { label: string; tone: 'blue'
 
 /** What a customer sends friends when they share their code. */
 export const shareMessage = (code: string, link: string) =>
-  `I checked my electricity plan with Eutility. See what you could save, and we both get a lucky draw if you switch. Use my code ${code}: ${link}`;
+  `I checked my electricity plan with SoEasy. See what you could save, and we both get a lucky draw if you switch. Use my code ${code}: ${link}`;
 
 export const sgd = (n: number) => `S$${n.toLocaleString('en-SG')}`;
 

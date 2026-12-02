@@ -92,7 +92,7 @@ const s = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: TOUCH + 4,
     borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: space.lg, backgroundColor: colors.white,
   },
-  focused: { borderColor: colors.blue, backgroundColor: '#FCFDFE' },
+  focused: { borderColor: colors.blue, backgroundColor: '#FFFCFA' },
   errored: { borderColor: colors.red },
   input: { flex: 1, fontFamily: fonts.regular, fontSize: 16, color: colors.ink, paddingVertical: 12 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

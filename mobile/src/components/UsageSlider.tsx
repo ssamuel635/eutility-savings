@@ -39,7 +39,7 @@ export function UsageSlider({ value, onChange, min, max, step = 10 }: Props) {
         step={step}
         onValueChange={(v) => onChange(clamp(v))}
         minimumTrackTintColor={colors.blue}
-        maximumTrackTintColor="#C9D8E8"
+        maximumTrackTintColor="#EBDDD5"
         thumbTintColor={colors.blue}
         style={s.slider}
       />
@@ -61,7 +61,7 @@ function StepButton({ icon, label, onPress, disabled }: { icon: 'add' | 'remove'
       disabled={disabled}
       onPress={onPress}
       hitSlop={6}
-      style={({ pressed }) => [s.step, pressed && { backgroundColor: '#C6DBF1' }, disabled && { opacity: 0.4 }]}
+      style={({ pressed }) => [s.step, pressed && { backgroundColor: '#FFDCCB' }, disabled && { opacity: 0.4 }]}
     >
       <Ionicons name={icon} size={22} color={colors.deep} />
     </Pressable>
@@ -71,7 +71,7 @@ function StepButton({ icon, label, onPress, disabled }: { icon: 'add' | 'remove'
 const s = StyleSheet.create({
   readout: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   figure: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  num: { fontFamily: fonts.bold, fontSize: 40, lineHeight: 46, color: colors.deep, letterSpacing: -0.8 },
+  num: { fontFamily: fonts.head, fontSize: 40, lineHeight: 46, color: colors.deep, letterSpacing: -0.8 },
   step: { width: 44, height: 44, borderRadius: radius.round, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' },
   slider: { width: '100%', height: 44 },
   scale: { flexDirection: 'row', justifyContent: 'space-between', gap: space.sm },

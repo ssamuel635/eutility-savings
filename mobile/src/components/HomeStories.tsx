@@ -69,6 +69,6 @@ const s = StyleSheet.create({
   pressed: { transform: [{ scale: 0.98 }], opacity: 0.92 },
   home: { position: 'absolute', left: 14, bottom: 10, fontFamily: fonts.bold, fontSize: 15, color: colors.ink },
   body: { padding: space.lg, paddingTop: space.xs, gap: 6 },
-  save: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 32, color: colors.orangeDisplay, letterSpacing: -0.5 },
+  save: { fontFamily: fonts.head, fontSize: 28, lineHeight: 32, color: colors.orangeDisplay, letterSpacing: -0.5 },
   saveUnit: { fontFamily: fonts.bold, fontSize: 14, color: colors.orangeAA, letterSpacing: 0 },
 });

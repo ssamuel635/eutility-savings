@@ -115,7 +115,7 @@ export async function linkCustomer(customer: Customer, session?: Session, opts: 
   d.byPhone[customer.phone] = customer.id;
   if (session) d.session = session;
   if (opts.welcome && !d.notices[customer.id]?.length) {
-    notify(d, customer.id, { title: 'Welcome to Eutility', body: 'Check your savings, then send us a bill and we’ll handle the switch.' });
+    notify(d, customer.id, { title: 'Welcome to SoEasy', body: 'Check your savings, then send us a bill and we’ll handle the switch.' });
   }
   await save();
 }
@@ -174,7 +174,7 @@ export const mockApi: Api = {
       d.byPhone[pending.phone] = id;
       if (details.password) d.byEmail[email] = { id, password: details.password };
       delete d.pendingRegistrations[token];
-      notify(d, id, { title: 'Welcome to Eutility', body: 'Check your savings, then send us a bill and we’ll handle the switch.' });
+      notify(d, id, { title: 'Welcome to SoEasy', body: 'Check your savings, then send us a bill and we’ll handle the switch.' });
       const session = startSession(d, id);
       await save();
       crm.syncContact(contactOf(customer, 'account_created', details.referredBy)).then(remember(id));

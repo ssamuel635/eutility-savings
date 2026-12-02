@@ -61,10 +61,10 @@ export function LoadFailed({ onRetry }: { onRetry: () => void }) {
 export function Logo({ height = 36 }: { height?: number }) {
   return (
     <Image
-      source={require('../../assets/eutility-logo.png')}
-      style={{ height, width: height * (314 / 112) }}
+      source={require('../../assets/soeasy-logo.png')}
+      style={{ height, width: height * (332 / 147) }}
       resizeMode="contain"
-      accessibilityLabel="Eutility — get control"
+      accessibilityLabel="SoEasy, powered by Eutility"
     />
   );
 }

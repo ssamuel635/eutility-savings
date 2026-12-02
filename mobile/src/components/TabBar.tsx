@@ -1,6 +1,6 @@
 // The app's menu bar, in the style of Grab's: white, docked, an icon over a
-// short label for every tab. The active tab turns Star Command Blue, its icon
-// fills in and gives a small hop; everything else stays a quiet grey.
+// short label for every tab. The active tab's icon turns Hot orange, fills in
+//  and gives a small hop; everything else stays a quiet grey.
 
 import { useEffect, useRef, type ComponentProps } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -61,7 +61,7 @@ function TabButton({ item, focused, onPress }: { item: (typeof TAB_ITEMS)[string
     Animated.spring(hop, { toValue: 1, speed: 14, bounciness: 12, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [focused, reduce, hop]);
 
-  const tint = focused ? colors.blue : colors.inkMuted;
+  const tint = focused ? colors.ink : colors.inkMuted;
   return (
     <Pressable
       accessibilityRole="tab"
@@ -71,7 +71,7 @@ function TabButton({ item, focused, onPress }: { item: (typeof TAB_ITEMS)[string
       style={s.item}
     >
       <Animated.View style={focused && !reduce ? { transform: [{ translateY: hop.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, -3, 0] }) }] } : undefined}>
-        <Ionicons name={focused ? item.active : item.icon} size={24} color={tint} />
+        <Ionicons name={focused ? item.active : item.icon} size={24} color={focused ? colors.orange : tint} />
       </Animated.View>
       <Text style={[s.label, { color: tint }, focused && s.labelOn]} numberOfLines={1}>{item.label}</Text>
     </Pressable>

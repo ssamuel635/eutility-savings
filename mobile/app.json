@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Eutility",
+    "name": "SoEasy",
     "slug": "eutility",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -30,8 +30,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Eutility uses your photos so you can upload an electricity bill.",
-          "cameraPermission": "Eutility uses your camera so you can photograph an electricity bill."
+          "photosPermission": "SoEasy uses your photos so you can upload an electricity bill.",
+          "cameraPermission": "SoEasy uses your camera so you can photograph an electricity bill."
         }
       ],
       [
@@ -45,7 +45,7 @@
       ]
     ],
     "scheme": "eutility",
-    "primaryColor": "#26649B",
+    "primaryColor": "#160F33",
     "experiments": {
       "typedRoutes": true
     }

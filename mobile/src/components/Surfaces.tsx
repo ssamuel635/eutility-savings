@@ -15,8 +15,8 @@ export function Card({ children, style, tone = 'white' }: { children: ReactNode;
 }
 
 // Tags: white, with a fine border and text in one of the logo's colours.
-// Blue = good news/active, orange = needs a look or a highlight, navy = plain
-// facts. Text colours pass 4.5:1 on white. (green/red/teal map onto these.)
+// Ink (blue/navy) = good news and plain facts, orange = needs a look or a
+// highlight. Text colours pass 4.5:1 on white. (green/red/teal map onto these.)
 // `success` is the one exception: a light green status tag (in progress, active,
 // accepted), so progress is obvious at a glance. Status only, never decoration.
 const BRAND_PILL = {

@@ -3,6 +3,8 @@
 // 28 Oct 2026): the WhatsApp message only says what they want. The email
 // version carries the details, since staff reading an email can't look the
 // customer up by phone. Email is always offered beside WhatsApp.
+// Messages say "Hi Eutility", not CONFIG.brand (SoEasy): the chatbot
+// recognises them by those words, as on the website.
 
 import { Linking } from 'react-native';
 import { CONFIG, mailLink, waLink } from '@/engine';
@@ -12,14 +14,14 @@ import { money } from './format';
 /** WhatsApp: just the request; the chatbot has the rest. */
 export function quoteMessage(q: SavingsQuote) {
   return q.recommended
-    ? `Hi ${CONFIG.brand}, I'd like to switch my electricity plan to ${q.recommended.plan.retailer} ${q.recommended.plan.name}. (sent from the Eutility app)`
-    : `Hi ${CONFIG.brand}, I'd like to check my electricity plan. (sent from the Eutility app)`;
+    ? `Hi Eutility, I'd like to switch my electricity plan to ${q.recommended.plan.retailer} ${q.recommended.plan.name}. (sent from the Eutility app)`
+    : `Hi Eutility, I'd like to check my electricity plan. (sent from the Eutility app)`;
 }
 
 /** Email: the full details, for staff who can't look the customer up by phone. */
 export function quoteEmail(q: SavingsQuote, customer?: Customer | null) {
   const lines = [
-    `Hi ${CONFIG.brand}, I'd like to switch my electricity plan.`,
+    `Hi Eutility, I'd like to switch my electricity plan.`,
     '',
     `Usage: ${q.input.kwh} kWh/month`,
     `Current plan: ${q.current.plan.retailer} – ${q.current.plan.name}`,
@@ -38,7 +40,7 @@ export function quoteEmail(q: SavingsQuote, customer?: Customer | null) {
 export function applicationMessage(a: Application) {
   const current = a.stages.find((s) => s.state === 'current');
   return [
-    `Hi ${CONFIG.brand}, I have a question about my switch.`,
+    `Hi Eutility, I have a question about my switch.`,
     '',
     `Reference: ${a.reference}`,
     `Plan: ${a.plan ? `${a.plan.retailer} – ${a.plan.name}` : 'Eutility to recommend'}`,
@@ -46,7 +48,7 @@ export function applicationMessage(a: Application) {
   ].join('\n');
 }
 
-export const generalMessage = () => `Hi ${CONFIG.brand}, I have a question (sent from the Eutility app).`;
+export const generalMessage = () => `Hi Eutility, I have a question (sent from the Eutility app).`;
 
 export async function openWhatsApp(message: string) {
   try {

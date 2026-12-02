@@ -10,8 +10,8 @@ type Variant = 'primary' | 'secondary' | 'whatsapp' | 'ghost' | 'danger' | 'ligh
 // Filled, tinted pills — no hairline outlines (those read as stock Material).
 const look: Record<Variant, { bg: string; fg: string; bd: string; pressed: string }> = {
   primary: { bg: colors.blue, fg: colors.white, bd: colors.blue, pressed: colors.deep },
-  secondary: { bg: colors.blueSoft, fg: colors.deep, bd: colors.blueSoft, pressed: '#C6DBF1' },
-  // WhatsApp green with navy text, like the website's WhatsApp buttons.
+  secondary: { bg: colors.blueSoft, fg: colors.deep, bd: colors.blueSoft, pressed: '#FFDCCB' },
+  // WhatsApp green with Ink text, like the website's WhatsApp buttons.
   whatsapp: { bg: colors.whatsapp, fg: colors.heading, bd: colors.whatsapp, pressed: colors.whatsappPressed },
   ghost: { bg: 'transparent', fg: colors.blue, bd: 'transparent', pressed: colors.blueSoft },
   danger: { bg: colors.redTint, fg: colors.red, bd: colors.redTint, pressed: '#F9D6D2' },

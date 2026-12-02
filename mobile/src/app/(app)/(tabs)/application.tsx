@@ -55,7 +55,7 @@ export default function Track() {
           <Text variant="caption">Ref {app.reference}</Text>
           <StatusPill app={app} />
         </View>
-        <Text variant="h2">{app.plan ? `${app.plan.retailer} · ${app.plan.name}` : 'Eutility will recommend your plan'}</Text>
+        <Text variant="h2">{app.plan ? `${app.plan.retailer} · ${app.plan.name}` : 'We’ll recommend your plan'}</Text>
         {app.plan ? <Text variant="small">{app.plan.priceLabel} · {app.plan.contractLabel}</Text> : null}
         {app.estimatedSavingYearly > 0 ? (
           <Text variant="bodyStrong" color={colors.orangeAA}>Estimated savings {money(app.estimatedSavingYearly)}/year</Text>
@@ -65,7 +65,7 @@ export default function Track() {
 
       {app.staffNote ? (
         <Card tone={app.status === 'needs_attention' ? 'orange' : 'blue'}>
-          <Text variant="eyebrow">{app.status === 'needs_attention' ? 'We need something from you' : 'A note from Eutility'}</Text>
+          <Text variant="eyebrow">{app.status === 'needs_attention' ? 'We need something from you' : 'A note from us'}</Text>
           <Text variant="body" color={colors.ink}>{app.staffNote}</Text>
           {app.status === 'needs_attention' ? <Button label="Send a new photo of your bill" small icon="camera-outline" onPress={() => router.push('/invoice')} /> : null}
         </Card>

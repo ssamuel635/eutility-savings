@@ -5,7 +5,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button, Card, Screen, Text } from '@/components';
 import { PopIn } from '@/components/Motion';
-import { CONFIG } from '@/engine';
 import { openWhatsApp } from '@/lib/whatsapp';
 import { colors, space } from '@/theme';
 
@@ -29,7 +28,7 @@ export default function InvoiceDone() {
             label="Continue on WhatsApp"
             variant="whatsapp"
             icon="logo-whatsapp"
-            onPress={() => openWhatsApp(`Hi ${CONFIG.brand}, I've just sent my bill in the app. Reference: ${reference}`)}
+            onPress={() => openWhatsApp(`Hi Eutility, I've just sent my bill in the app. Reference: ${reference}`)}
           />
         </>
       }
