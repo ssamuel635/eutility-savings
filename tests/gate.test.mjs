@@ -39,7 +39,7 @@ test('blocks pages, scripts and data without a session', async () => {
 
 test('lets the gate page assets through', async () => {
   assert.ok(passes(await middleware(new Request(B + '/assets/fonts/inter-var.woff2'))));
-  assert.ok(passes(await middleware(new Request(B + '/assets/img/eutility-logo.png'))));
+  assert.ok(passes(await middleware(new Request(B + '/assets/img/soeasy-logo.png'))));
   assert.equal((await middleware(new Request(B + '/assets/img/og-image.jpg'))).status, 401);
 });
 

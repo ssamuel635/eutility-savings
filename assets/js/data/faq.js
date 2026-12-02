@@ -12,8 +12,13 @@ const retailers = [...new Set(MARKET_PLANS.map((p) => p.retailer))].sort();
 // facts (founding year, UEN, address) are from the ACRA record for UEN 201624008N.
 export const FAQ = [
   {
-    group: 'About Eutility',
+    group: 'About SoEasy',
     items: [
+      {
+        q: 'What is SoEasy?',
+        a: `<p>SoEasy helps homes in Singapore pay the right price for electricity. Tell us what you use, see how your plan compares with the rest of the market, and switch on WhatsApp if there&rsquo;s a better one.</p>
+            <p>SoEasy is powered by Eutility. That&rsquo;s why the WhatsApp chat is with ${CONFIG.company.sgEntity.replace(' Pte Ltd', '')}, and why its name is on our terms.</p>`,
+      },
       {
         q: 'Who is Eutility?',
         a: `<p>Eutility is an independent energy and utility management company, founded in Australia in ${CONFIG.company.foundedAu}. We don&rsquo;t sell electricity: we compare what the retailers offer and help Singapore homes switch to a plan that suits them.</p>
@@ -25,7 +30,7 @@ export const FAQ = [
             <p>If your current plan is already the best one for your usage, we&rsquo;ll say so. You stay with SP Group or whoever you&rsquo;re with, and nothing changes. You always pay your retailer directly, never through us.</p>`,
       },
       {
-        q: 'Does it cost anything to use Eutility?',
+        q: 'Does it cost anything to use SoEasy?',
         a: '<p>Checking your savings is free, and there&rsquo;s no obligation to switch. You always pay your retailer directly for your electricity.</p>',
       },
       {
@@ -33,12 +38,8 @@ export const FAQ = [
         a: `<p>Yes. ${CONFIG.company.sgEntity} is registered in Singapore (UEN ${CONFIG.company.sgUen}) and our office is at ${CONFIG.company.sgAddress}. Reach the Singapore team on <a href="${waLink()}" data-wa>WhatsApp</a>, by phone at ${CONFIG.phone}, or by email at <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.</p>`,
       },
       {
-        q: 'Where can I read Eutility&rsquo;s terms and privacy statement?',
+        q: 'Where can I read your terms and privacy statement?',
         a: `<p>On our <a href="legal.html">Legal page</a>: the <a href="legal.html#privacy">Privacy Statement</a> and the <a href="legal.html#terms">Website Terms and Conditions</a>.</p>`,
-      },
-      {
-        q: 'What does &ldquo;Get control&rdquo; mean?',
-        a: '<p>It&rsquo;s Eutility&rsquo;s promise to its clients: don&rsquo;t overpay for energy, and know exactly what you&rsquo;re paying for. For a home, that means knowing whether your plan still makes sense for how much you use, and having someone independent to check it.</p>',
       },
     ],
   },
@@ -106,7 +107,7 @@ export const FAQ = [
     items: [
       {
         q: 'How does the referral programme work?',
-        a: '<p>Get your personal link on the <a href="referrals.html">Rewards</a> page and share it. When a friend who used your link starts their new plan through Eutility, you each get a lucky draw, and every draw wins a grocery voucher. We send your draw link on WhatsApp. See the <a href="draw.html#rules">draw rules</a>.</p>',
+        a: '<p>Get your personal link on the <a href="referrals.html">Rewards</a> page and share it. When a friend who used your link starts their new plan through SoEasy, you each get a lucky draw, and every draw wins a grocery voucher. We send your draw link on WhatsApp. See the <a href="draw.html#rules">draw rules</a>.</p>',
       },
       {
         q: 'What can I win in the lucky draw?',

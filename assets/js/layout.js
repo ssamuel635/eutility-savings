@@ -18,7 +18,7 @@ export const store = {
 };
 
 // If the logo image can't load, a text wordmark is shown instead.
-const wordmark = '<span class="logo-word" aria-hidden="true"><span>e<b>u</b>tility</span><small>get control</small></span>';
+const wordmark = '<span class="logo-word" aria-hidden="true"><span><b>So</b>Easy</span><small>powered by Eutility</small></span>';
 function wireLogoFallback() {
   document.querySelectorAll('img[data-logo-img]').forEach((img) => {
     const swap = () => { img.outerHTML = wordmark; };

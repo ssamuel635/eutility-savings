@@ -26,8 +26,8 @@ const PBKDF2_ITERATIONS = 60000;
 
 // Served without signing in: only what the gate page itself needs.
 const PUBLIC = [
-  /^\/assets\/fonts\/inter-var\.woff2$/,
-  /^\/assets\/img\/(eutility-logo\.png|favicon-64\.png|apple-touch-icon\.png)$/,
+  /^\/assets\/fonts\/(inter|parkinsans)-var\.woff2$/,
+  /^\/assets\/img\/(soeasy-logo\.png|favicon-64\.png|apple-touch-icon\.png)$/,
   /^\/assets\/js\/boot\.js$/, // recovers a page whose sign-in lapsed (it has no data)
   /^\/robots\.txt$/,
   /^\/site\.webmanifest$/, // browsers fetch this without cookies
@@ -152,20 +152,21 @@ const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; Secure;
 
 const STYLE = `
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--blue:#26649B;--navy:#173a5e;--text:#1d2939;--muted:#5b6472;--line:#dfe3e8;--bg:#f4f6f9;--err:#b42318;--orange:#d86a00}
+@font-face{font-family:Parkinsans;src:url(/assets/fonts/parkinsans-var.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--blue:#160f33;--navy:#160f33;--text:#160f33;--muted:#625c77;--line:#e8e0dc;--bg:#fff6f1;--err:#b42318;--orange:#c2410c}
 *{box-sizing:border-box}html,body{margin:0}
-body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(1200px 600px at 10% -10%,#e3edf7,transparent),radial-gradient(900px 500px at 110% 110%,#fbeee0,transparent),var(--bg);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
-.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 20px 50px -24px rgba(23,58,94,.35)}
-.logo{display:block;height:44px;width:auto;margin-bottom:24px}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:0 0 8px}
-h1{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;color:var(--navy)}
+body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px}
+.logo{display:block;height:64px;width:auto;margin-bottom:24px}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--orange);margin:0 0 8px}
+h1{font-family:Parkinsans,Inter,sans-serif;font-weight:700;font-size:26px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;color:var(--navy)}
 p{margin:0 0 20px;color:var(--muted)}
 label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
-input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #c9d0d8;border-radius:12px;margin:0 0 16px;background:#fff;color:var(--text)}
-input:focus{outline:3px solid rgba(38,100,155,.25);border-color:var(--blue)}
-button,.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;min-height:48px;font:inherit;font-weight:700;color:#fff;background:var(--blue);border:0;border-radius:12px;cursor:pointer;text-decoration:none}
-button:hover,.btn:hover{background:#1f5486}
-.btn--ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);margin-top:10px}.btn--ghost:hover{background:#eef4fa}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfc5c0;border-radius:12px;margin:0 0 16px;background:#fff;color:var(--text)}
+input:focus{outline:3px solid rgba(22,15,51,.18);border-color:var(--blue)}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;min-height:48px;font:inherit;font-weight:700;color:#fff;background:var(--blue);border:0;border-radius:999px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#2b2350}
+.btn--ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);margin-top:10px}.btn--ghost:hover{background:#fff6f1}
 .err{color:var(--err);background:#fef3f2;border:1px solid #fecdca;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 16px}
 .small{font-size:13px;color:var(--muted);margin:20px 0 0}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 20px}td,th{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -177,15 +178,15 @@ function page(title, inner, wide = false) {
   return `<!doctype html><html lang="en-SG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
 <style>${STYLE}</style></head><body><main class="card${wide ? ' card--wide' : ''}">
-<img class="logo" src="/assets/img/eutility-logo.png" alt="Eutility" width="123" height="44">${inner}</main></body></html>`;
+<img class="logo" src="/assets/img/soeasy-logo.png" alt="SoEasy, powered by Eutility" width="332" height="147">${inner}</main></body></html>`;
 }
 
 function gatePage(next, { error = '', notConfigured = false } = {}) {
   if (notConfigured) {
-    return page('Private preview — Eutility', `<p class="tag">Private preview</p><h1>Not available yet</h1>
+    return page('Private preview — SoEasy', `<p class="tag">Private preview</p><h1>Not available yet</h1>
       <p>Access to this preview hasn’t been set up yet. Please check back soon.</p>`);
   }
-  return page('Private preview — Eutility', `<p class="tag">Private preview</p><h1>Sign in to continue</h1>
+  return page('Private preview — SoEasy', `<p class="tag">Private preview</p><h1>Sign in to continue</h1>
     <p>This site is still in development and only open to the Eutility team.</p>
     ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}
     <form method="post" action="/__gate/login">
@@ -200,7 +201,7 @@ function gatePage(next, { error = '', notConfigured = false } = {}) {
 function adminPage(session) {
   const rows = [...parseUsers().values()].map((u) => `<tr><td>${esc(u.name)}</td><td>${u.role}</td></tr>`).join('');
   const until = new Date(session.exp).toLocaleString('en-SG', { timeZone: 'Asia/Singapore', dateStyle: 'medium', timeStyle: 'short' });
-  return page('Preview access — Eutility', `<p class="tag">Admin</p><h1>Preview access</h1>
+  return page('Preview access — SoEasy', `<p class="tag">Admin</p><h1>Preview access</h1>
     <p>Signed in as <strong>${esc(session.name)}</strong> until ${esc(until)} (SGT).</p>
     <table><thead><tr><th>Account</th><th>Role</th></tr></thead><tbody>${rows}</tbody></table>
     <ol>
@@ -250,13 +251,13 @@ export default async function middleware(request) {
 
   if (path === '/__gate' || path === '/__gate/admin') {
     if (!session) return html(gatePage(path), 401);
-    if (session.role !== 'admin') return html(page('Not allowed — Eutility', '<h1>Admins only</h1><p>This page is for the site admin.</p><a class="btn" href="/">Go to the site</a>'), 403);
+    if (session.role !== 'admin') return html(page('Not allowed — SoEasy', '<h1>Admins only</h1><p>This page is for the site admin.</p><a class="btn" href="/">Go to the site</a>'), 403);
     return html(adminPage(session));
   }
 
   // Staff pages (the Review page) are for admins; /api/review checks the role again itself.
   if (path.startsWith('/staff/') && session && session.role !== 'admin') {
-    return html(page('Not allowed — Eutility', '<h1>Admins only</h1><p>This page is for the site admin.</p><a class="btn" href="/">Go to the site</a>'), 403);
+    return html(page('Not allowed — SoEasy', '<h1>Admins only</h1><p>This page is for the site admin.</p><a class="btn" href="/">Go to the site</a>'), 403);
   }
 
   const wantsPage = request.method === 'GET' && (request.headers.get('accept') || '').includes('text/html');

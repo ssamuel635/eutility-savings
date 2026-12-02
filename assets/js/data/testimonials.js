@@ -27,7 +27,7 @@ export const TESTIMONIALS = [
   },
   {
     sample: true,
-    quote: 'With three kids at home the aircon runs every night. I wanted a fixed price so the bill doesn’t jump around. Eutility compared the plans for me and I signed in the chat.',
+    quote: 'With three kids at home the aircon runs every night. I wanted a fixed price so the bill doesn’t jump around. SoEasy compared the plans for me and I signed in the chat.',
     name: 'Encik Hafiz Rahman',
     home: '5-room HDB flat',
     area: 'Woodlands',
