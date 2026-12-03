@@ -767,7 +767,7 @@ hr.rule--blue { border-top-color: #ffc2a8; }
 
 /* Hero headline: lines rise into place */
 .rise { display: block; overflow: hidden; }
-.rise > span { display: inline-block; transform: translateY(105%); }
+.rise > span { display: inline-block; transform: translateY(125%); }
 html.is-ready .rise > span { animation: rise .62s var(--ease) forwards; animation-delay: var(--d, .06s); }
 .no-js .rise > span { transform: none; }
 @keyframes rise { to { transform: none; } }
@@ -2376,3 +2376,18 @@ a { text-decoration-color: rgba(255, 95, 31, .55); }
 @media (min-width: 1024px) { .logo img { height: 60px; } }
 /* Home-type buttons: "HDB 3-room" was cut to "HDB 3-ro…" on 375px phones. */
 @media (max-width: 420px) { .preset { padding-inline: 2px; } }
+
+/* 3 Dec: leftovers of the square v13 look, inside the brand's rounded cards. */
+/* Parkinsans has longer tails than Montserrat; the reveal's mask was cutting off y, g and p. */
+.rise { padding-bottom: .18em; margin-bottom: -.18em; }
+/* Home headline on two lines again: Parkinsans is wider, so 64px broke it into four. */
+@media (min-width: 1024px) { .hero .grid-2--card .display { font-size: clamp(38px, 3.75vw, 50px); } .hero .rate-vs { flex-wrap: nowrap; gap: 4px 14px; } .hero .rate-vs__num { font-size: 42px; } .hero .rate-vs__item--tariff .rate-vs__num { font-size: 30px; } }
+.photo-frame { border-radius: var(--radius-card); }
+.news-card { border-radius: var(--radius-card); overflow: hidden; }
+.news-card .news-photo { border-radius: 0; }
+.news-photo { border-radius: var(--radius-sm); }
+.pick-card__logo, .journey__visual, .switch-logos > span:not(.switch-logos__arrow) { border-radius: var(--radius); }
+.bill-alt__link { border-radius: var(--radius); }
+.bill-alt__icon { border-radius: 10px; }
+.steps--chats .step__num, .steps--photos .step__num { border-radius: 14px; }
+.reward-item__tag { border-radius: 999px; }
