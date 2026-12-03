@@ -2200,7 +2200,7 @@ body { line-height: 1.65; }
   /* Band and card offset grow with the width, like the photo itself, so the
      faces sit just above the card at every desktop size (1280: 300px / 96px). */
   .hero__photo { height: 23.5vw; }
-  .hero__photo img { object-position: center 55%; }
+  .hero__photo img { object-position: center 80%; }
   .hero--photo .hero-calc { margin-top: max(64px, calc(23.5vw - 205px)); padding: 20px 28px 24px; }
   .hero-calc #home-calc { margin-top: 14px !important; }
   /* "Check your savings for your home" stays on one line (23 Oct) */
@@ -2391,3 +2391,23 @@ a { text-decoration-color: rgba(255, 95, 31, .55); }
 .bill-alt__icon { border-radius: 10px; }
 .steps--chats .step__num, .steps--photos .step__num { border-radius: 14px; }
 .reward-item__tag { border-radius: 999px; }
+
+/* 3 Dec: the brand's speech bubbles (proposal p.11-12): the customer speaks in Ink, with a
+   tight corner and no tail; SoEasy answers in orange, with a square corner and a tail. */
+.t-quote { gap: 10px; padding: 0; background: none; border: 0; border-radius: 0; }
+.t-quote figcaption { justify-items: end; text-align: right; padding-inline: 4px; }
+.t-quote blockquote { padding: 22px 24px; background: var(--navy); color: #fff; border-radius: 24px 24px 4px 24px; }
+.t-quote__reply { position: relative; align-self: flex-start; margin: 4px 0 15px; padding: .55em .8em; background: var(--orange-display); color: #fff; font: 700 21px/1.2 var(--font-head); border-radius: 17px 17px 17px 0; }
+.t-quote__reply::after { content: ''; position: absolute; left: 0; top: calc(100% - 1px); width: 20px; height: 15px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.t-quote__plan { margin: 0; font-size: 14px; color: var(--muted); }
+/* Savings are orange everywhere; a plan that would cost more is red with a minus sign. */
+.save-pos, .num-cell.save-pos, .plan-table td.save-pos, .pick-stats strong.save, .text-green { color: var(--orange-aa); }
+.num-cell.save-neg, .plan-table td.save-neg { color: var(--red-aa); }
+.plan-vs__delta { color: var(--orange-aa); background: #fff6f1; }
+/* The closing banner: one photo of real homes instead of four. */
+.photo-band { grid-template-columns: 1fr; gap: 0; border-radius: var(--radius-card); }
+.photo-band .photo-frame { aspect-ratio: 16 / 9; }
+.photo-band .photo-frame > img { object-position: center 80%; }
+@media (min-width: 1024px) { .photo-band .photo-frame { aspect-ratio: 5 / 2; } }
+@media (max-width: 479px) { .t-quote__reply { font-size: 19px; } }
+@media (min-width: 1024px) { .t-grid { row-gap: 44px; } }

@@ -26,12 +26,12 @@ function photoMarkup(p, sizes) {
   return `<picture class="news-photo"><source type="image/webp" srcset="${p.webp}" sizes="${sizes}"><img src="${p.jpg}" alt="" width="800" height="500" loading="lazy" decoding="async"></picture>`;
 }
 
-/** The list items, each photo different from the one above it where the topic allows. */
+/** The list items, each photo different from the three above it where the topic allows. */
 function itemsMarkup(items, cls, join) {
-  let prev = '';
+  const shown = [];
   return items.map((it) => {
-    const p = photoFor(it, prev);
-    prev = p.name;
+    const p = photoFor(it, shown.slice(-3));
+    shown.push(p.name);
     return itemMarkup(it, cls, p);
   }).join(join);
 }

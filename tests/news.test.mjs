@@ -62,6 +62,9 @@ test('a topic with two photos: each headline keeps its own, and neighbours diffe
   assert.equal(names.length, 6);
   assert.ok(names.every((n, i) => !i || n !== names[i - 1]), `no two in a row: ${names}`);
   assert.deepEqual([...new Set(names)].sort(), ['gas', 'gas-2']);
+  const general = Array.from({ length: 6 }, (_, i) => item(`p${i}`, `2026-11-2${i}`, { title: `SP Group app update ${i}` }));
+  const home = [...homeNewsMarkup(general).matchAll(/src="assets\/img\/news\/([\w-]+)\.jpg"/g)].map((m) => m[1]);
+  assert.equal(new Set(home).size, 3, `three general headlines on the homepage, three photos: ${home}`);
   const tariff = [item('t1', '2026-10-21', { title: 'Tariff to rise' }), item('t2', '2026-10-20', { title: 'Tariff explained' })];
   assert.deepEqual([...newsPageMarkup(tariff).matchAll(/news\/([\w-]+)\.jpg/g)].map((m) => m[1]), ['tariff', 'tariff'], 'one photo: it repeats');
 });

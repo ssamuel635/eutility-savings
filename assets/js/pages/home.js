@@ -86,7 +86,7 @@ chats.forEach((chat, i) => chat.addEventListener('inview', () => seen.slice(0, i
 chats.reduce((previous, chat, i) => previous.then(() => seen[i].p).then(() => playChat(chat)), Promise.resolve());
 
 // Photos in the lower sections (account, the closing band)
-document.querySelectorAll('[data-photo-slot]').forEach((el) => { el.innerHTML = photo(el.dataset.photoSlot, { sizes: '(min-width: 1024px) 33vw, 100vw' }); });
+document.querySelectorAll('[data-photo-slot]').forEach((el) => { el.innerHTML = photo(el.dataset.photoSlot, { sizes: el.closest('.photo-band') ? '100vw' : '(min-width: 1024px) 50vw, 100vw' }); });
 
 // Retailer marquee (names only; duplicated once for a seamless loop — the copy is
 // hidden from screen readers, and from everyone when motion is reduced).

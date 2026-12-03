@@ -86,13 +86,14 @@ function saving(t) {
   return { yearly: t.savedYearly || 0, name };
 }
 
+/** A short chat, in the brand's bubbles: the customer's words in Ink (tight corner, no tail), SoEasy's answer in orange (square corner and tail). */
 export function quoteCard(t, i = 0) {
   const where = [t.home, t.area].filter(Boolean).join(', ');
   const s = saving(t);
   return `
   <figure class="t-quote reveal" style="--d:${(i % 3) * 0.06}s">
-    <svg class="t-quote__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 6C6.5 7.3 4.6 9.9 4.6 13.4V18h5.6v-5.6H7.4c0-2 1-3.5 3-4.4zm9 0c-3.1 1.3-5 3.9-5 7.4V18h5.6v-5.6h-2.8c0-2 1-3.5 3-4.4z"/></svg>
+    <figcaption><strong>${esc(t.name)}</strong>${where ? `<span>${esc(where)}</span>` : ''}</figcaption>
     <blockquote>${esc(t.quote)}</blockquote>
-    <figcaption><strong>${esc(t.name)}</strong>${where ? `<span>${esc(where)}</span>` : ''}${s.yearly ? `<span>Saves about ${fmtMoney(s.yearly)} a year${s.name ? ` on ${esc(s.name)}` : ''}</span>` : ''}</figcaption>
+    ${s.yearly ? `<p class="t-quote__reply">Saves about ${fmtMoney(s.yearly)} a year</p>${s.name ? `<p class="t-quote__plan">on ${esc(s.name)}</p>` : ''}` : ''}
   </figure>`;
 }

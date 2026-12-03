@@ -11,8 +11,8 @@
 // to the earlier topic. No match: the last topic, which is the general one.
 //
 // A topic can have several photos: each headline keeps the same one (picked
-// from its id), and a list never shows the same photo twice in a row when the
-// topic has another.
+// from its id), unless one of the few headlines just above it already shows that
+// photo and the topic has another.
 
 const DIR = 'assets/img/news/';
 
@@ -62,7 +62,12 @@ export const NEWS_TOPICS = [
   {
     key: 'policy', label: 'Energy in Singapore',
     words: [],
-    photos: [{ name: 'policy', alt: 'The Singapore skyline at dusk', credit: 'Peter Nguyen', page: 'https://unsplash.com/photos/CQhgno3yhv8' }],
+    photos: [
+      { name: 'policy', alt: 'The Singapore skyline at dusk', credit: 'Peter Nguyen', page: 'https://unsplash.com/photos/CQhgno3yhv8' },
+      { name: 'policy-2', alt: 'HDB blocks in red, white and brown against the sky', credit: 'nic chi', page: 'https://unsplash.com/photos/-O_iAF6E3xI' },
+      { name: 'policy-3', alt: 'Houses in front of tall apartment blocks', credit: 'Danist Soh', page: 'https://unsplash.com/photos/JDijlM_OENI' },
+      { name: 'policy-4', alt: 'A family flying kites, with the city skyline behind them', credit: 'John T', page: 'https://unsplash.com/photos/OedmBcmHS9Q' },
+    ],
   },
 ];
 
@@ -86,13 +91,14 @@ const hash = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 
 /**
  * The headline's photo and its file paths (a JPG fallback, two WebP widths).
- * `avoid` is the photo name just above it in the list: picked another when the topic has one.
+ * `avoid`: the photo names just above it in the list, nearest last. It takes one that
+ * isn't among them; if the topic has none left, at least not the nearest one.
  */
-export function photoFor(item, avoid = '') {
+export function photoFor(item, avoid = []) {
   const { photos } = topicOf(item);
-  let i = hash(item?.id || item?.title) % photos.length;
-  if (photos[i].name === avoid && photos.length > 1) i = (i + 1) % photos.length;
-  const p = photos[i];
+  const start = hash(item?.id || item?.title) % photos.length;
+  const order = [...photos.slice(start), ...photos.slice(0, start)];
+  const p = order.find((x) => !avoid.includes(x.name)) || order.find((x) => x.name !== avoid[avoid.length - 1]) || order[0];
   const base = DIR + p.name;
   return { name: p.name, jpg: `${base}.jpg`, webp: `${base}-400.webp 400w, ${base}-800.webp 800w`, alt: p.alt };
 }
