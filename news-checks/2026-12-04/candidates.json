@@ -1,0 +1,71 @@
+{
+ "run": "2026-12-04",
+ "collected_at": "2026-12-04T09:22:05+08:00",
+ "days": 7,
+ "sources": [
+  {
+   "source": "SP Group",
+   "kind": "official",
+   "url": "https://www.spgroup.com.sg/about-us/media-resources/news-and-media-releases",
+   "read": 10,
+   "error": ""
+  },
+  {
+   "source": "Open Electricity Market",
+   "kind": "official",
+   "url": "https://www.openelectricitymarket.sg/residential/list-of-retailers",
+   "read": 7,
+   "error": "",
+   "note": "7 retailers listed, no change"
+  },
+  {
+   "source": "The Straits Times",
+   "kind": "news",
+   "url": "https://www.straitstimes.com/news/singapore/rss.xml",
+   "read": 47,
+   "error": ""
+  },
+  {
+   "source": "The Business Times",
+   "kind": "news",
+   "url": "https://www.businesstimes.com.sg/rss/singapore",
+   "read": 47,
+   "error": ""
+  },
+  {
+   "source": "CNA",
+   "kind": "news",
+   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416",
+   "read": 20,
+   "error": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "336416dfaaee",
+   "title": "7 taken to hospital after fire in Jurong Island silo; damping-down ops expected to be prolonged",
+   "url": "https://www.straitstimes.com/singapore/7-taken-to-hospital-after-fire-in-jurong-island-silo-damping-down-ops-expected-to-be-prolonged",
+   "date": "2026-12-04",
+   "source": "The Straits Times",
+   "source_key": "straits-times",
+   "kind": "news",
+   "snippet": "Checks by ST show that the fire took place at Tuas Power's premises.",
+   "keywords": [
+    "Tuas Power"
+   ]
+  },
+  {
+   "id": "3ed424fcff03",
+   "title": "From Batam to China and Vietnam: How Sembcorp took Singapore’s industrial park playbook abroad",
+   "url": "https://www.businesstimes.com.sg/international/asean/batam-china-and-vietnam-how-sembcorp-took-singapores-industrial-park-playbook-abroad",
+   "date": "2026-12-03",
+   "source": "The Business Times",
+   "source_key": "business-times",
+   "kind": "news",
+   "snippet": "Three decades of overseas ventures offer lessons in local partnerships and adapting to Asia’s industrial ambitions",
+   "keywords": [
+    "Sembcorp"
+   ]
+  }
+ ]
+}
