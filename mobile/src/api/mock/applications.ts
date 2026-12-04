@@ -7,7 +7,7 @@ import { planById } from './pricing';
 
 // `doing` is shown while the stage is in progress, `done` once it's reached.
 export const STAGES: { key: StageKey; label: string; doing: (retailer: string) => string; done: (retailer: string) => string }[] = [
-  { key: 'submitted', label: 'Invoice submitted', doing: () => 'Send us your latest bill to get started.', done: () => 'We have your latest electricity bill.' },
+  { key: 'submitted', label: 'Bill sent', doing: () => 'Send us your latest bill to get started.', done: () => 'We have your latest electricity bill.' },
   { key: 'received', label: 'Application received', doing: () => 'We’re checking your bill and plan choice.', done: () => 'We’ve checked your bill and confirmed your plan.' },
   { key: 'retailer', label: 'Retailer processing', doing: (r) => `${r} is setting up your account. This usually takes 5–10 working days.`, done: (r) => `${r} has set up your account.` },
   { key: 'activated', label: 'Contract activated', doing: () => 'Your new plan starts once the retailer confirms the date.', done: () => 'You’re on your new plan. Savings start from your next bill.' },

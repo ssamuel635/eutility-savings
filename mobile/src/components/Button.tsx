@@ -10,12 +10,12 @@ type Variant = 'primary' | 'secondary' | 'whatsapp' | 'ghost' | 'danger' | 'ligh
 // Filled, tinted pills — no hairline outlines (those read as stock Material).
 const look: Record<Variant, { bg: string; fg: string; bd: string; pressed: string }> = {
   primary: { bg: colors.blue, fg: colors.white, bd: colors.blue, pressed: colors.deep },
-  secondary: { bg: colors.blueSoft, fg: colors.deep, bd: colors.blueSoft, pressed: '#FFDCCB' },
+  secondary: { bg: colors.blueSoft, fg: colors.blue, bd: colors.blueSoft, pressed: '#FFDCCB' },
   // WhatsApp green with Ink text, like the website's WhatsApp buttons.
   whatsapp: { bg: colors.whatsapp, fg: colors.heading, bd: colors.whatsapp, pressed: colors.whatsappPressed },
   ghost: { bg: 'transparent', fg: colors.blue, bd: 'transparent', pressed: colors.blueSoft },
   danger: { bg: colors.redTint, fg: colors.red, bd: colors.redTint, pressed: '#F9D6D2' },
-  light: { bg: colors.white, fg: colors.deep, bd: colors.white, pressed: colors.blueSoft },
+  light: { bg: colors.white, fg: colors.blue, bd: colors.white, pressed: colors.blueSoft },
 };
 
 export interface ButtonProps {
@@ -23,6 +23,8 @@ export interface ButtonProps {
   onPress?: () => void;
   variant?: Variant;
   icon?: keyof typeof Ionicons.glyphMap;
+  /** Put the icon after the words (arrows). */
+  iconAfter?: boolean;
   loading?: boolean;
   disabled?: boolean;
   small?: boolean;
@@ -30,7 +32,7 @@ export interface ButtonProps {
   accessibilityHint?: string;
 }
 
-export function Button({ label, onPress, variant = 'primary', icon, loading, disabled, small, style, accessibilityHint }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', icon, iconAfter, loading, disabled, small, style, accessibilityHint }: ButtonProps) {
   const l = look[variant];
   const off = disabled || loading;
   const scale = useRef(new Animated.Value(1)).current;
@@ -62,8 +64,9 @@ export function Button({ label, onPress, variant = 'primary', icon, loading, dis
           <ActivityIndicator color={l.fg} />
         ) : (
           <>
-            {icon ? <Ionicons name={icon} size={small ? 16 : 19} color={l.fg} /> : null}
+            {icon && !iconAfter ? <Ionicons name={icon} size={small ? 16 : 19} color={l.fg} /> : null}
             <Text variant="bodyStrong" color={l.fg} style={[s.label, small && { fontSize: 14 }]}>{label}</Text>
+            {icon && iconAfter ? <Ionicons name={icon} size={small ? 16 : 19} color={l.fg} /> : null}
           </>
         )}
       </View>

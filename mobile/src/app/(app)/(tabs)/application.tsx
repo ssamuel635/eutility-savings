@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { Button, Card, ListRow, LoadFailed, Loading, Pill, Screen, Section, Text, Timeline } from '@/components';
 import { api, type Application, type Invoice, type InvoiceStatus } from '@/api';
 import { useQuery } from '@/hooks/useQuery';
-import { longDate, monthLabel, money } from '@/lib/format';
+import { longDate, monthLabel, money, shortDate } from '@/lib/format';
 import { applicationMessage, openWhatsApp } from '@/lib/whatsapp';
 import { colors, space } from '@/theme';
 import { PhotoHeader } from '@/components/PhotoHeader';
@@ -83,7 +83,7 @@ export default function Track() {
 
       {past.length ? (
         <Section title="Earlier applications">
-          <Card>
+          <Card rows>
             {past.map((a, i) => (
               <ListRow key={a.id} icon="document-text-outline" label={`Ref ${a.reference} · ${longDate(a.createdAt)}`} value={a.plan ? `${a.plan.retailer} ${a.plan.name}` : 'Plan to be recommended'} last={i === past.length - 1} />
             ))}
@@ -109,7 +109,7 @@ function InvoiceCard({ invoice }: { invoice: Invoice }) {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.md }}>
           <View style={{ flex: 1 }}>
             <Text variant="bodyStrong" numberOfLines={1}>{invoice.fileName}</Text>
-            <Text variant="caption">{monthLabel(invoice.billingMonth)} bill · sent {longDate(invoice.submittedAt)}</Text>
+            <Text variant="caption">{monthLabel(invoice.billingMonth)} bill · sent {shortDate(invoice.submittedAt)}</Text>
           </View>
           <Pill label={st.label} tone={st.tone} />
         </View>

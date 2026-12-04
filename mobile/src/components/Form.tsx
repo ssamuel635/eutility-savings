@@ -40,29 +40,30 @@ export const Field = forwardRef<TextInputInstance, FieldProps>(function Field({ 
   );
 });
 
-export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+export function Chip({ label, selected, onPress, grid }: { label: string; selected: boolean; onPress: () => void; grid?: boolean }) {
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
       onPress={onPress}
-      style={[s.chip, selected && s.chipOn]}
+      style={[s.chip, grid && s.chipGrid, selected && s.chipOn]}
       hitSlop={4}
     >
-      {selected ? <Ionicons name="checkmark" size={15} color={colors.white} /> : null}
-      <Text variant="small" color={selected ? colors.white : colors.ink} style={{ fontFamily: fonts.medium }}>{label}</Text>
+      {selected && !grid ? <Ionicons name="checkmark" size={15} color={colors.white} /> : null}
+      <Text variant="small" color={selected ? colors.white : colors.ink} style={[{ fontFamily: fonts.medium }, grid && s.chipGridText]} {...(grid ? { numberOfLines: 1, adjustsFontSizeToFit: true } : {})}>{label}</Text>
     </Pressable>
   );
 }
 
-export function ChipGroup<T extends string>({ label, options, value, onChange }: { label?: string; options: { value: T; label: string }[]; value: T | null; onChange: (v: T) => void }) {
+/** `columns` lines short options up in an even grid, as on the website; without it they wrap. */
+export function ChipGroup<T extends string>({ label, options, value, onChange, columns }: { label?: string; options: { value: T; label: string }[]; value: T | null; onChange: (v: T) => void; columns?: 2 | 3 }) {
+  const rows = columns ? Array.from({ length: Math.ceil(options.length / columns) }, (_, i) => options.slice(i * columns, (i + 1) * columns)) : [options];
+  const chip = (o: { value: T; label: string }) => <Chip key={o.value} label={o.label} selected={o.value === value} onPress={() => onChange(o.value)} grid={!!columns} />;
   return (
     <View style={{ gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel={label}>
       {label ? <Text variant="small" color={colors.ink} style={{ fontFamily: fonts.medium }}>{label}</Text> : null}
-      <View style={s.chips}>
-        {options.map((o) => <Chip key={o.value} label={o.label} selected={o.value === value} onPress={() => onChange(o.value)} />)}
-      </View>
+      {rows.map((r, i) => <View key={i} style={[s.chips, !!columns && s.chipsGrid]}>{r.map(chip)}</View>)}
     </View>
   );
 }
@@ -100,6 +101,9 @@ const s = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 14,
     borderRadius: radius.round, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white,
   },
-  chipOn: { backgroundColor: colors.deep, borderColor: colors.deep },
+  chipsGrid: { flexWrap: 'nowrap' },
+  chipGrid: { flex: 1, justifyContent: 'center', paddingHorizontal: 2 },
+  chipGridText: { fontSize: 13.5, letterSpacing: -0.1 },
+  chipOn: { backgroundColor: colors.blue, borderColor: colors.blue },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: TOUCH + 8 },
 });

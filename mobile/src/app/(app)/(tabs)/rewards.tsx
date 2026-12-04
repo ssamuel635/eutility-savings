@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Linking, Share, StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Button, Card, LoadFailed, Loading, Pill, Screen, Text } from '@/components';
+import { Button, Card, LoadFailed, Loading, Pill, PrototypeNote, Screen, Text } from '@/components';
 import { ProgressBar } from '@/components/Motion';
 import { PhotoHeader } from '@/components/PhotoHeader';
 import { api, type Draw } from '@/api';
@@ -55,7 +55,7 @@ export default function Rewards() {
     <Screen tabs edges={[]} refreshing={refreshing} onRefresh={refresh}>
       <PhotoHeader photo="neighbours" title={R.programmeName} subtitle="Refer a friend. When their new plan starts, you both get a lucky draw." />
 
-      {data.sample ? <Text variant="caption" color={colors.orangeAA}>Sample data for review. Draws open sample draws that never pay out.</Text> : null}
+      {data.sample ? <PrototypeNote>Sample data for review. Draws open sample draws that never pay out.</PrototypeNote> : null}
 
       <Card>
         {/* Draws waiting, and the next bonus */}
@@ -73,7 +73,7 @@ export default function Rewards() {
           <ProgressBar value={progress} trackStyle={s.track} fillStyle={s.fill} />
           <Text variant="caption">{next.toGo === 1 ? 'One more friend' : `${next.toGo} more friends`} for a bonus (+{next.extra} draw{next.extra === 1 ? '' : 's'}).</Text>
         </View>
-        {data.draws.length ? data.draws.map((d, i) => <DrawRow key={d.id} draw={d} last={i === data.draws.length - 1} />) : (
+        {data.draws.length ? <View>{data.draws.map((d, i) => <DrawRow key={d.id} draw={d} last={i === data.draws.length - 1} />)}</View> : (
           <Text variant="small">No draws yet. When a friend’s new plan starts, we’ll send your draw link on WhatsApp and show it here.</Text>
         )}
 
@@ -93,16 +93,16 @@ export default function Rewards() {
         <Text variant="eyebrow">Your friends</Text>
         {data.referrals.length ? (
           <>
-            {friends.map((r, i) => (
+            <View>{friends.map((r, i) => (
               <View key={r.id} style={[s.row, i < friends.length - 1 && s.rowBorder]}>
-                <View style={s.avatar}><Text variant="bodyStrong" color={colors.deep}>{r.number}</Text></View>
+                <View style={s.avatar}><Text variant="bodyStrong" color={colors.blue}>{r.number}</Text></View>
                 <View style={{ flex: 1 }}>
                   <Text variant="bodyStrong">Friend {r.number}</Text>
                   <Text variant="caption">{ago(r.at)}</Text>
                 </View>
                 <Pill label={FRIEND_STATUS[r.status].label} tone={FRIEND_STATUS[r.status].tone} />
               </View>
-            ))}
+            ))}</View>
             {data.referrals.length > SHOWN_FRIENDS ? (
               <Text variant="bodyStrong" color={colors.blue} accessibilityRole="button" onPress={() => setAllFriends(!allFriends)}>
                 {allFriends ? 'Show fewer' : `Show all ${data.referrals.length}`}
@@ -174,7 +174,7 @@ const s = StyleSheet.create({
   track: { height: 8, borderRadius: 4, backgroundColor: colors.border, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4, backgroundColor: colors.blue },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md },
   rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },
   drawIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.orangeTint, alignItems: 'center', justifyContent: 'center' },

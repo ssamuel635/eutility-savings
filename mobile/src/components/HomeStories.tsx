@@ -32,7 +32,7 @@ export function HomeStories() {
         <Text variant="h2">Savings by home type</Text>
         <Text variant="small">What switching could look like, on today’s rates.</Text>
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.row} decelerationRate="fast" snapToInterval={CARD + space.md} snapToAlignment="start" disableIntervalMomentum>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.scroller} contentContainerStyle={s.row} decelerationRate="fast" snapToInterval={CARD + space.md} snapToAlignment="start" disableIntervalMomentum>
         {stories.map((st) => (
           <Pressable
             key={st.label}
@@ -47,7 +47,7 @@ export function HomeStories() {
             </FadedPhoto>
             <View style={s.body}>
               <Text style={s.save}>{money(st.best.savingYearly)}<Text style={s.saveUnit}> a year</Text></Text>
-              <Text variant="small">{st.sentence} using about {st.kwh} kWh a month, moving from SP Group’s tariff to {st.best.plan.retailer} {st.best.plan.name}.</Text>
+              <Text variant="small">{st.sentence} using about {st.kwh.toLocaleString('en-SG')} kWh a month, moving from SP Group’s tariff to {st.best.plan.retailer} {st.best.plan.name}.</Text>
               <Text variant="caption">Example estimate, rates as at {RATES_DATE}.</Text>
               <Text variant="bodyStrong" color={colors.blue} style={{ fontSize: 14 }}>Check your own home →</Text>
             </View>
@@ -63,11 +63,12 @@ const CARD = 264;
 const s = StyleSheet.create({
   // Bleed to the screen edges so cards scroll past the padding.
   // Vertical padding leaves room for the cards' shadows inside the scroller.
-  row: { gap: space.md, paddingHorizontal: space.xl, marginHorizontal: -space.xl, paddingTop: 4, paddingBottom: 18 },
+  scroller: { marginHorizontal: -space.xl },
+  row: { gap: space.md, paddingHorizontal: space.xl, paddingTop: 4, paddingBottom: 18 },
   card: { width: CARD, borderRadius: radius.item, backgroundColor: colors.white, ...elevate.item },
   clip: { borderRadius: radius.item, overflow: 'hidden' },
   pressed: { transform: [{ scale: 0.98 }], opacity: 0.92 },
-  home: { position: 'absolute', left: 14, bottom: 10, fontFamily: fonts.bold, fontSize: 15, color: colors.ink },
+  home: { position: 'absolute', left: space.lg, bottom: 10, fontFamily: fonts.bold, fontSize: 15, color: colors.ink },
   body: { padding: space.lg, paddingTop: space.xs, gap: 6 },
   save: { fontFamily: fonts.head, fontSize: 28, lineHeight: 32, color: colors.orangeDisplay, letterSpacing: -0.5 },
   saveUnit: { fontFamily: fonts.bold, fontSize: 14, color: colors.orangeAA, letterSpacing: 0 },

@@ -12,11 +12,11 @@ import { api, type Plan } from '@/api';
 import { useQuery } from '@/hooks/useQuery';
 import { displayPhone, money, monthLabel } from '@/lib/format';
 import { shareMessage } from '@/lib/rewards';
-import { contact, generalMessage, openEmail, openWhatsApp } from '@/lib/whatsapp';
+import { PRIVACY_URL, SITE, TERMS_URL } from '@/lib/site';
+import { generalMessage, openEmail, openWhatsApp } from '@/lib/whatsapp';
 import { useCustomer, useSession } from '@/state/session';
 import { colors, fonts, space } from '@/theme';
 
-const SITE = 'https://eutility-savings.vercel.app';
 const NOT_ADDED = 'Not added yet';
 
 /** Alert.alert has no buttons on web, so fall back to confirm() there. */
@@ -68,22 +68,22 @@ export default function Profile() {
         <Text variant="caption">{customer.createdAt ? `Member since ${monthLabel(customer.createdAt.slice(0, 7))} · ` : ''}{customer.id}</Text>
       </View>
       <View style={s.actions}>
-        <Button label="Edit profile" variant="secondary" small style={{ flex: 1 }} onPress={() => router.push('/profile-edit')} />
-        <Button label="Share my code" variant="secondary" icon="share-social-outline" small style={{ flex: 1 }} onPress={share} />
+        <Button label="Edit details" variant="secondary" small style={{ flex: 1 }} onPress={() => router.push('/profile-edit')} />
+        <Button label="Share code" variant="secondary" icon="share-social-outline" small style={{ flex: 1 }} onPress={share} />
       </View>
 
       <Section title="Your details">
-        <Card>
+        <Card rows>
           <ListRow icon="mail-outline" tone="blue" label="Email" value={customer.email || NOT_ADDED} />
-          <ListRow icon="home-outline" tone="blue" label="Address" value={[customer.address, customer.postal && `Singapore ${customer.postal}`].filter(Boolean).join(', ') || NOT_ADDED} />
+          <ListRow icon="home-outline" tone="blue" label="Address" value={[customer.address.replace(/-/g, '\u2011'), customer.postal && `Singapore ${customer.postal}`].filter(Boolean).join(', ') || NOT_ADDED} />
           <ListRow icon="business-outline" tone="blue" label="Home type" value={customer.dwelling ?? NOT_ADDED} last />
         </Card>
       </Section>
 
       <Section title="Electricity">
-        <Card>
+        <Card rows>
           <ListRow icon="flash-outline" tone="blue" label="Current plan" value={plan ? `${plan.retailer} · ${plan.name}` : 'Not set yet'} onPress={() => router.navigate('/savings')} />
-          <ListRow icon="speedometer-outline" tone="blue" label="Monthly usage" value={customer.monthlyKwh ? `${customer.monthlyKwh} kWh` : 'Not set yet'} onPress={() => router.navigate('/savings')} last />
+          <ListRow icon="speedometer-outline" tone="blue" label="Monthly usage" value={customer.monthlyKwh ? `${customer.monthlyKwh.toLocaleString('en-SG')} kWh` : 'Not set yet'} onPress={() => router.navigate('/savings')} last />
         </Card>
       </Section>
 
@@ -95,12 +95,12 @@ export default function Profile() {
       </Section>
 
       <Section title="Help">
-        <Card>
+        <Card rows>
           <ListRow icon="logo-whatsapp" tone="blue" label="Chat on WhatsApp" onPress={() => openWhatsApp(generalMessage())} />
-          <ListRow icon="mail-outline" tone="blue" label="Email us" value={contact.email} onPress={() => openEmail(generalMessage(), 'Question from the SoEasy app')} />
+          <ListRow icon="mail-outline" tone="blue" label="Email us" onPress={() => openEmail(generalMessage(), 'Question from the SoEasy app')} />
           <ListRow icon="help-circle-outline" tone="blue" label="FAQ" onPress={() => Linking.openURL(`${SITE}/faq.html`)} />
-          <ListRow icon="document-text-outline" tone="blue" label="Terms and conditions" onPress={() => Linking.openURL(`${SITE}/legal.html#terms`)} />
-          <ListRow icon="shield-checkmark-outline" tone="blue" label="Privacy statement" onPress={() => Linking.openURL(`${SITE}/legal.html#privacy`)} last />
+          <ListRow icon="document-text-outline" tone="blue" label="Terms and conditions" onPress={() => Linking.openURL(TERMS_URL)} />
+          <ListRow icon="shield-checkmark-outline" tone="blue" label="Privacy statement" onPress={() => Linking.openURL(PRIVACY_URL)} last />
         </Card>
       </Section>
 

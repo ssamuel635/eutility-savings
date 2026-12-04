@@ -9,9 +9,10 @@ import { Text } from './Text';
 
 type Icon = keyof typeof Ionicons.glyphMap;
 
-export function Card({ children, style, tone = 'white' }: { children: ReactNode; style?: StyleProp<ViewStyle>; tone?: 'white' | 'navy' | 'orange' | 'blue' }) {
+/** `rows`: the card holds a list of rows, which bring their own spacing. */
+export function Card({ children, style, tone = 'white', rows }: { children: ReactNode; style?: StyleProp<ViewStyle>; tone?: 'white' | 'navy' | 'orange' | 'blue'; rows?: boolean }) {
   const bg = { white: colors.white, navy: colors.navy, orange: colors.orangeTint, blue: colors.blueTint }[tone];
-  return <View style={[s.card, { backgroundColor: bg }, tone === 'white' && s.cardLine, style]}>{children}</View>;
+  return <View style={[s.card, { backgroundColor: bg }, tone === 'white' && s.cardLine, rows && s.cardRows, style]}>{children}</View>;
 }
 
 // Tags: white, with a fine border and text in one of the logo's colours.
@@ -20,7 +21,7 @@ export function Card({ children, style, tone = 'white' }: { children: ReactNode;
 // `success` is the one exception: a light green status tag (in progress, active,
 // accepted), so progress is obvious at a glance. Status only, never decoration.
 const BRAND_PILL = {
-  blue: { bg: colors.white, fg: colors.deep, bd: colors.blue },
+  blue: { bg: colors.white, fg: colors.blue, bd: colors.blue },
   orange: { bg: colors.white, fg: colors.orangeAA, bd: colors.orange },
   navy: { bg: colors.white, fg: colors.navy, bd: colors.navy },
   success: { bg: colors.successTint, fg: colors.success, bd: colors.successLine },
@@ -98,10 +99,11 @@ export function Section({ title, action, children }: { title: string; action?: R
 
 const s = StyleSheet.create({
   card: { borderRadius: radius.card, padding: space.xl, gap: space.md },
+  cardRows: { gap: 0, paddingVertical: space.sm },
   cardLine: { borderWidth: 1, borderColor: colors.border },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingHorizontal: 9, paddingVertical: 2, borderRadius: radius.round, borderWidth: 1 },
   note: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: colors.orangeTint, borderRadius: radius.sm, padding: space.md },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: TOUCH + 8, paddingVertical: space.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: TOUCH + 12, paddingVertical: space.md },
   rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   stat: { flex: 1, gap: 2 },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

@@ -21,7 +21,7 @@ export default function Notifications() {
       {data.length === 0 ? (
         <Card><Text variant="small">No updates yet. We’ll let you know when anything changes.</Text></Card>
       ) : (
-        <Card style={{ paddingVertical: space.sm }}>
+        <Card rows>
           {data.map((n, i) => (
             <Pressable
               key={n.id}
@@ -45,7 +45,7 @@ export default function Notifications() {
 }
 
 const s = StyleSheet.create({
-  row: { flexDirection: 'row', gap: space.md, paddingVertical: space.md },
+  row: { flexDirection: 'row', gap: space.md, paddingVertical: space.lg },
   border: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   dot: { width: 8, height: 8, borderRadius: 4, marginTop: 8, backgroundColor: 'transparent' },
 });

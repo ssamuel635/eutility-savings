@@ -11,8 +11,8 @@ import { advance, applyCrmStage, toApplication } from './applications';
 import { db, delay, normEmail, normPhone, nowISO, reset, save, uid, type Db } from './db';
 import { catalogue, planById, quote, sheetIdFor } from './pricing';
 import { DEMO } from './seed';
+import { SITE } from '@/lib/site';
 
-const SITE = 'https://eutility-savings.vercel.app';
 const REFERRAL_BASE = `${SITE}/r/`;
 
 async function me(): Promise<{ d: Db; c: Customer }> {

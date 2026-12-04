@@ -38,8 +38,8 @@ onSeed((db: Db) => {
   db.quotes[id] = { ...q, at: daysAgo(1, 2) };
 
   db.invoices.push({
-    id: 'INV-DEMO01', customerId: id, fileName: 'sp-bill-sep-2026.jpg', previewUri: null,
-    billingMonth: '2026-09', status: 'accepted', note: null, submittedAt: daysAgo(1, 1),
+    id: 'INV-DEMO01', customerId: id, fileName: 'sp-bill-nov-2026.jpg', previewUri: null,
+    billingMonth: '2026-11', status: 'accepted', note: null, submittedAt: daysAgo(1, 1),
   });
 
   if (plan) {

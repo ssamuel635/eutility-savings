@@ -42,7 +42,7 @@ export function SavingsResult({ quote, visible, chosenId, onChoose, onClose, onS
             <Ionicons name="chevron-back" size={22} color={colors.blue} />
             <Text variant="bodyStrong" color={colors.blue}>Edit details</Text>
           </Pressable>
-          <Text variant="caption">{quote.input.kwh} kWh a month</Text>
+          <Text variant="caption">{quote.input.kwh.toLocaleString('en-SG')} kWh a month</Text>
         </View>
 
         <ScrollView contentContainerStyle={s.body}>
@@ -83,7 +83,7 @@ export function SavingsResult({ quote, visible, chosenId, onChoose, onClose, onS
 
         {chosen ? (
           <View style={s.footer}>
-            <Button label="Switch to this plan" icon="arrow-forward" onPress={() => onSwitch(chosen)} />
+            <Button label="Switch to this plan" icon="arrow-forward" iconAfter onPress={() => onSwitch(chosen)} />
             <View style={{ flexDirection: 'row', gap: space.sm }}>
               <Button label="WhatsApp" variant="whatsapp" icon="logo-whatsapp" small style={{ flex: 1 }} onPress={() => onWhatsApp(chosen)} />
               <Button label="Email us" variant="secondary" icon="mail-outline" small style={{ flex: 1 }} onPress={() => onEmail(chosen)} />

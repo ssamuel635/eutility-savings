@@ -71,6 +71,6 @@ const s = StyleSheet.create({
   close: { width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: space.xl, marginBottom: space.sm, paddingHorizontal: space.lg, minHeight: TOUCH, borderRadius: radius.round, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border },
   input: { flex: 1, fontFamily: fonts.regular, fontSize: 16, color: colors.ink },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, backgroundColor: colors.white, borderBottomWidth: 1, borderBottomColor: colors.border },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.lg, paddingHorizontal: space.xl, backgroundColor: colors.white, borderBottomWidth: 1, borderBottomColor: colors.border },
   rowOn: { backgroundColor: colors.blueSoft },
 });

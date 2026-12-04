@@ -65,7 +65,9 @@ export default function InvoiceStart() {
 
       <Card>
         <Text variant="h3">For a clear photo</Text>
-        {TIPS.map((t, i) => <ListRow key={t} icon="checkmark-circle-outline" label={t} last={i === TIPS.length - 1} />)}
+        <View style={{ marginBottom: -space.sm }}>
+          {TIPS.map((t, i) => <ListRow key={t} icon="checkmark-circle-outline" label={t} last={i === TIPS.length - 1} />)}
+        </View>
       </Card>
       <Text variant="caption" center>Your bill is only used to arrange your switch.</Text>
     </Screen>

@@ -83,6 +83,7 @@ export default function Savings() {
       <Card>
         <ChipGroup
           label="Not sure of your usage? Pick your home"
+          columns={3}
           options={CONFIG.homePresets.map((p) => ({ value: p.label, label: p.label }))}
           value={preset}
           onChange={(label) => {
@@ -111,7 +112,7 @@ export default function Savings() {
             <Text variant="bodyStrong" color={colors.blue}>Change</Text>
           </Pressable>
         </View>
-        <ChipGroup label="Contract length" options={CONTRACTS} value={contract} onChange={setContract} />
+        <ChipGroup label="Contract length" columns={2} options={CONTRACTS} value={contract} onChange={setContract} />
         <Toggle label="Green plans only" hint="Plans backed by renewable energy certificates." value={greenOnly} onChange={setGreenOnly} />
         {error ? <ErrorNote message={error} /> : null}
         <Button label={busy ? 'Comparing plans…' : 'Show my savings'} loading={busy} onPress={check} />

@@ -4,8 +4,8 @@
 
 import { CONFIG } from '@/engine';
 import type { ReferralStatus } from '@/api';
+import { SITE } from './site';
 
-export const SITE = 'https://eutility-savings.vercel.app';
 export const RULES_URL = `${SITE}/draw.html#rules`;
 
 /** Where a friend is up to. Friends are numbered, never named. */

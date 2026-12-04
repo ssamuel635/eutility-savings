@@ -2,13 +2,14 @@
 // details come later from the savings check and the bill.
 
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Button, ChipGroup, ErrorNote, Field, Screen, Text } from '@/components';
 import { api, ApiError, type Dwelling } from '@/api';
 import { useSession } from '@/state/session';
-import { space } from '@/theme';
+import { colors, space } from '@/theme';
 import { displayPhone } from '@/lib/format';
+import { PRIVACY_URL, TERMS_URL } from '@/lib/site';
 
 const DWELLINGS: Dwelling[] = ['HDB 1- or 2-room', 'HDB 3-room', 'HDB 4-room', 'HDB 5-room', 'HDB Executive', 'Condominium / Apartment', 'Landed property'];
 
@@ -20,6 +21,10 @@ const rules = {
   password: (v: string) => (!v || v.length >= 8 ? '' : 'Use at least 8 characters, or leave it blank.'),
 };
 type Key = keyof typeof rules;
+
+const LegalLink = ({ label, url }: { label: string; url: string }) => (
+  <Text variant="caption" color={colors.blue} style={{ textDecorationLine: 'underline' }} accessibilityRole="link" onPress={() => Linking.openURL(url)}>{label}</Text>
+);
 
 export default function Register() {
   const { token = '', phone = '' } = useLocalSearchParams<{ token: string; phone: string }>();
@@ -63,7 +68,7 @@ export default function Register() {
       footer={
         <>
           <Text variant="caption" center>
-            By creating an account you agree to Eutility’s Terms and Privacy Policy, and to us contacting you about your switch.
+            By creating an account you agree to Eutility’s <LegalLink label="Terms" url={TERMS_URL} /> and <LegalLink label="Privacy Statement" url={PRIVACY_URL} />, and to us contacting you about your switch.
           </Text>
           <Button label="Create account" loading={busy} onPress={submit} />
         </>

@@ -45,7 +45,7 @@ export function UsageSlider({ value, onChange, min, max, step = 10 }: Props) {
       />
       <View style={s.scale}>
         <Text variant="caption">{min}</Text>
-        <Text variant="caption">It’s on your SP bill under “Electricity”</Text>
+        <Text variant="caption" center style={{ flexShrink: 1 }}>It’s on your SP bill under “Electricity”</Text>
         <Text variant="caption">{max.toLocaleString('en-SG')}</Text>
       </View>
     </View>
@@ -63,7 +63,7 @@ function StepButton({ icon, label, onPress, disabled }: { icon: 'add' | 'remove'
       hitSlop={6}
       style={({ pressed }) => [s.step, pressed && { backgroundColor: '#FFDCCB' }, disabled && { opacity: 0.4 }]}
     >
-      <Ionicons name={icon} size={22} color={colors.deep} />
+      <Ionicons name={icon} size={22} color={colors.blue} />
     </Pressable>
   );
 }
@@ -71,7 +71,7 @@ function StepButton({ icon, label, onPress, disabled }: { icon: 'add' | 'remove'
 const s = StyleSheet.create({
   readout: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   figure: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  num: { fontFamily: fonts.head, fontSize: 40, lineHeight: 46, color: colors.deep, letterSpacing: -0.8 },
+  num: { fontFamily: fonts.head, fontSize: 40, lineHeight: 46, color: colors.blue, letterSpacing: -0.8 },
   step: { width: 44, height: 44, borderRadius: radius.round, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' },
   slider: { width: '100%', height: 44 },
   scale: { flexDirection: 'row', justifyContent: 'space-between', gap: space.sm },
