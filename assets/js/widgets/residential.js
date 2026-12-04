@@ -97,7 +97,7 @@ export function mountResidential(root, { mode = 'full', initial = {}, bare = fal
     ${full ? `
     <fieldset class="field" style="border:0;padding:0;margin-top:20px">
       <legend class="field__label" style="margin-bottom:8px">Contract length you’d accept</legend>
-      <div class="chips">
+      <div class="chips chips--pairs">
         ${Object.entries(CONTRACT_FILTERS).map(([k, f]) => `
           <span class="chip"><input type="radio" name="${id}-contract" id="${id}-c-${k}" value="${k}"${k === start.contract ? ' checked' : ''}><label for="${id}-c-${k}">${f.label}</label></span>`).join('')}
       </div>
@@ -566,7 +566,7 @@ function renderFull(el, res, inputs) {
           <a class="btn" href="${switchUrl(res, inputs)}" data-switch data-web-switch>Switch now <span class="arrow" aria-hidden="true">→</span></a>
           <button class="btn btn--secondary" type="button" data-mail-switch>${I.mail}<span>Switch by email</span></button>
         </div>
-        <p class="res-actions-note">No account needed: about 2 minutes, and we confirm on WhatsApp.${customer.isSignedIn() ? ' · Saved to <a href="account.html">your account</a>' : ` · <a href="signup.html?plan=${encodeURIComponent(b.id)}&kwh=${inputs.kwh}">Save this to an account</a>`}</p>
+        <p class="res-actions-note">No account needed: about 2 minutes, and we confirm on WhatsApp.${customer.isSignedIn() ? ' Saved to <a href="account.html">your account</a>.' : ` <a href="signup.html?plan=${encodeURIComponent(b.id)}&kwh=${inputs.kwh}">Save this to an account</a>.`}</p>
         <details class="disclosure">
           <summary>Plan details and fine print</summary>
           <div class="disclosure__body">
@@ -587,7 +587,7 @@ function renderFull(el, res, inputs) {
       <ul class="bars">
         ${chartRows.map((r) => `
           <li class="bar ${r.cls}">
-            <span class="bar__label">${esc(r.label)} <small>· ${esc(r.sub)}</small></span>
+            <span class="bar__label">${esc(r.label)} <small><span class="bar__dot">· </span>${esc(r.sub)}</small></span>
             <span class="bar__value">${fmtMoney(r.total, 2)}</span>
             <span class="bar__track"><span class="bar__fill" data-w="${((r.total / max) * 100).toFixed(1)}"></span></span>
           </li>`).join('')}

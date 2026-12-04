@@ -39,7 +39,7 @@ test('home-type page leads with the cheapest plan at that usage', () => {
     const best = compare({ kwh: p.kwh, contract: 'any' }).results[0];
     assert.equal(f.results[0].plan.id, best.plan.id);
     const html = homeTypePageMarkup(p.label);
-    assert.match(html, new RegExp(`about ${p.kwh} kWh`));
+    assert.match(html, new RegExp(`about ${p.kwh.toLocaleString('en-SG')} kWh`));
     assert.ok(html.includes(`${best.plan.retailer}</strong> · ${best.plan.name}`));
     assert.ok(!html.includes(`href="${HOME_PAGES[p.label]}"`), 'a page should not link to itself');
   }

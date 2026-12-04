@@ -82,7 +82,7 @@ export function storyCard(s, i = 0) {
     </div>
     <div class="story-card__body">
       <p class="story-card__save">${fmtMoney(s.best.savingYearly)}<small> a year</small></p>
-      <p class="story-card__how">${esc(cap(IN_SENTENCE[s.label] || home))} using about ${s.kwh} kWh a month, moving from SP Group’s tariff to ${esc(to)} ${esc(s.best.plan.name)}.</p>
+      <p class="story-card__how">${esc(cap(IN_SENTENCE[s.label] || home))} using about ${s.kwh.toLocaleString('en-SG')} kWh a month, moving from SP Group’s tariff to ${esc(to)} ${esc(s.best.plan.name)}.</p>
       <p class="story-card__note">Example estimate, retailer rates as at ${esc(RATES_DATE)}.</p>
       <a class="link-arrow" href="calculator.html?kwh=${s.kwh}&run=1">Check your own home</a>
     </div>

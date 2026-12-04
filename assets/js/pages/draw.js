@@ -146,7 +146,7 @@ function rules(prizes) {
         <h3 class="h4">Who gets a draw</h3>
         <p>When a friend who used your referral link starts their new electricity plan through Eutility, you and your friend each get one draw. You also get bonus draws: ${esc(bonus)}, then +${R.repeatExtra} for every ${R.repeatEvery} more friends. Referrals must be genuine: you can’t refer yourself.</p>
         <h3 class="h4">How the result is decided</h3>
-        <p>Every draw wins one prize. Our system sets the result with the fixed odds below when your draw is created, and the result is shown immediately after you spin. Spinning again or opening the link on another device doesn’t change it.</p>
+        <p>Every draw wins one prize. Our system sets the result with the fixed odds on this page when your draw is created, and the result is shown immediately after you spin. Spinning again or opening the link on another device doesn’t change it.</p>
       </div>
       <div class="stack" style="--stack:14px">
         <h3 class="h4">Prizes and odds</h3>

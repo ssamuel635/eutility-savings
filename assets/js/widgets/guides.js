@@ -25,6 +25,9 @@ const TARIFF_PHOTO = '<picture><source type="image/webp" srcset="assets/img/news
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const num = (n) => n.toLocaleString('en-SG');
+/** Keep the part that matches on one line: a heading shouldn't break inside "4-room" or "Oct–Dec". */
+const nobr = (html, re) => html.replace(re, '<span class="nobr">$&</span>');
 const tariffBill = (kwh) => monthlyCost(getPlan(DEFAULT_CURRENT_ID), kwh).total;
 
 /** One home type's numbers: usage, bill on the tariff, every plan cheapest first. */
@@ -89,8 +92,8 @@ export function homeTypePageMarkup(label, { rows = 8 } = {}) {
     <div class="grid-2">
     <div class="stack" style="--stack:20px;max-width:820px">
       <p class="eyebrow reveal">Electricity plans by home</p>
-      <h1 class="display reveal reveal-delay-1">Electricity plans for ${esc(f.inSentence)}.</h1>
-      <p class="lead reveal reveal-delay-2">${esc(cap(f.inSentence))} uses about ${f.kwh} kWh of electricity a month. On SP Group&rsquo;s tariff (${TARIFF}¢/kWh for ${esc(TARIFF_PERIOD)}) that comes to about ${fmtMoney(f.onTariff)} a month. These are the plans that cost least at that usage.</p>
+      <h1 class="display reveal reveal-delay-1">Electricity plans for ${nobr(esc(f.inSentence), /\d-room/)}.</h1>
+      <p class="lead reveal reveal-delay-2">${esc(cap(f.inSentence))} uses about ${num(f.kwh)} kWh of electricity a month. On SP Group&rsquo;s tariff (${TARIFF}¢/kWh for ${esc(TARIFF_PERIOD)}) that comes to about ${fmtMoney(f.onTariff)} a month. These are the plans that cost least at that usage.</p>
     </div>
     ${heroPhoto(homePhoto(label))}
     </div>
@@ -103,7 +106,7 @@ export function homeTypePageMarkup(label, { rows = 8 } = {}) {
 
   <section class="container" style="padding-bottom:clamp(48px,8vw,96px)">
     <div class="section-head">
-      <h2 class="h2">The lowest-cost plans at ${f.kwh} kWh a month.</h2>
+      <h2 class="h2">The lowest-cost plans at ${num(f.kwh)} kWh a month.</h2>
       <p class="lead">Every plan we track, priced for ${esc(f.inSentence)} and ranked by the monthly bill. Savings are against SP Group&rsquo;s tariff.</p>
     </div>
     <div class="table-scroll guide-table">
@@ -113,14 +116,14 @@ export function homeTypePageMarkup(label, { rows = 8 } = {}) {
         </tbody>
       </table>
     </div>
-    <p class="small muted-note" style="margin-top:12px">Estimates at ${f.kwh} kWh a month, using retailer rates as at ${esc(RATES_DATE)}. Time-of-use plans assume ${Math.round(CONFIG.defaultOffPeakShare * 100)}% of your usage is off-peak. Promotions are not included. <a href="calculator.html?kwh=${f.kwh}&run=1">See all ${f.results.length} plans in the calculator</a>.</p>
+    <p class="small muted-note" style="margin-top:12px">Estimates at ${num(f.kwh)} kWh a month, using retailer rates as at ${esc(RATES_DATE)}. Time-of-use plans assume ${Math.round(CONFIG.defaultOffPeakShare * 100)}% of your usage is off-peak. Promotions are not included. <a href="calculator.html?kwh=${f.kwh}&run=1">See all ${f.results.length} plans in the calculator</a>.</p>
   </section>
 
   <section class="section section--cloud container">
     <div class="grid-2 grid-2--top">
       <div class="stack" style="--stack:14px">
         <h2 class="h2">Is your home typical?</h2>
-        <p>${f.kwh} kWh is a rounded average for ${esc(f.inSentence)}. Yours depends on how many people live with you, how long the aircon runs and your appliances.</p>
+        <p>${num(f.kwh)} kWh is a rounded average for ${esc(f.inSentence)}. Yours depends on how many people live with you, how long the aircon runs and your appliances.</p>
         <p>Your SP Group bill shows your actual usage under &ldquo;Electricity&rdquo;, in kWh. The average of your last few months gives you the best estimate.</p>
       </div>
       <div class="stack" style="--stack:14px">
@@ -144,7 +147,7 @@ export function tariffPageMarkup() {
     <div class="grid-2">
     <div class="stack" style="--stack:20px;max-width:820px">
       <p class="eyebrow reveal">SP Group tariff</p>
-      <h1 class="display reveal reveal-delay-1">SP Group&rsquo;s electricity tariff for ${esc(TARIFF_PERIOD)}.</h1>
+      <h1 class="display reveal reveal-delay-1">SP Group&rsquo;s electricity tariff for ${nobr(esc(TARIFF_PERIOD), /\S+–\S+/)}.</h1>
       <p class="lead reveal reveal-delay-2">If you&rsquo;ve never switched electricity retailer, you pay SP Group&rsquo;s regulated tariff: ${TARIFF}¢ per kWh, including GST, for ${esc(TARIFF_PERIOD)}. It changes every quarter. Here&rsquo;s what it costs a typical home, and what the plans on the market cost instead.</p>
     </div>
     ${heroPhoto(TARIFF_PHOTO)}
@@ -166,7 +169,7 @@ export function tariffPageMarkup() {
         <thead><tr><th>Home</th><th class="num-cell">On the tariff</th><th>Lowest plan</th><th class="num-cell">Save/yr</th></tr></thead>
         <tbody>${homes.map((h) => `
             <tr>
-              <td><a href="${h.href}"><strong>${esc(cap(h.name))}</strong></a><span class="muted">about ${h.kwh} kWh a month</span></td>
+              <td><a href="${h.href}"><strong>${esc(cap(h.name))}</strong></a><span class="muted">about ${num(h.kwh)} kWh a month</span></td>
               <td class="num-cell">${fmtMoney(h.onTariff, 2)}</td>
               <td>${h.best ? `${esc(h.best.plan.retailer)} · ${esc(h.best.plan.name)}<span class="muted">${esc(rateLabel(h.best.plan))} · ${fmtMoney(h.best.total, 2)}/mo</span>` : '—'}</td>
               <td class="num-cell save-pos">${h.best ? fmtMoney(Math.max(0, h.best.savingYearly)) : '—'}</td>
@@ -216,7 +219,7 @@ export function calculatorFallbackMarkup() {
             <thead><tr><th>Home</th><th class="num-cell">On the tariff</th><th>Lowest plan</th><th class="num-cell">Save/yr</th></tr></thead>
             <tbody>${homes.map((h) => `
               <tr>
-                <td><a href="${h.href}"><strong>${esc(cap(h.name))}</strong></a><span class="muted">about ${h.kwh} kWh a month</span></td>
+                <td><a href="${h.href}"><strong>${esc(cap(h.name))}</strong></a><span class="muted">about ${num(h.kwh)} kWh a month</span></td>
                 <td class="num-cell">${fmtMoney(h.onTariff, 2)}</td>
                 <td>${h.best ? `${esc(h.best.plan.retailer)} · ${esc(h.best.plan.name)}<span class="muted">${esc(rateLabel(h.best.plan))}</span>` : '—'}</td>
                 <td class="num-cell save-pos">${h.best ? fmtMoney(Math.max(0, h.best.savingYearly)) : '—'}</td>

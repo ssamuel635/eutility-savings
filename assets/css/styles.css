@@ -546,7 +546,7 @@ hr.rule--blue { border-top-color: #ffc2a8; }
 .step__num { font-family: var(--font-head); font-weight: 700; font-size: 40px; color: var(--blue); line-height: 1; }
 @media (min-width: 1024px) { .steps--row { grid-template-columns: repeat(3, 1fr); gap: var(--s6); } .steps--row-4 { grid-template-columns: repeat(4, 1fr); } }
 
-.journey { display: grid; gap: var(--s16); }
+.journey { display: grid; gap: var(--s16); list-style: none; padding: 0; margin: 0; }
 .journey__item { display: grid; gap: var(--s8); align-items: center; }
 @media (min-width: 1024px) {
   .journey { gap: var(--s24); }
@@ -1792,8 +1792,8 @@ main > section:first-of-type::before, main > section:first-of-type::after { cont
 .auth-side__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .auth-side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 15, 51,.25) 0%, rgba(22, 15, 51,.8) 55%, rgba(22, 15, 51,.96) 100%); }
 .auth-side__text { position: relative; z-index: 1; padding: var(--s6); display: grid; gap: var(--s4); }
-.auth-side .eyebrow { color: #FFD7A8; }
-.auth-side, .section--navy { --eyebrow-ink: #FFD7A8; } /* the first-section eyebrow rule reads this */
+.auth-side .eyebrow { color: #ffc2a8; }
+.auth-side, .section--navy { --eyebrow-ink: #ffc2a8; } /* the first-section eyebrow rule reads this */
 .auth-side .h1 { color: #fff; }
 .auth-perks { list-style: none; display: grid; gap: 14px; }
 .auth-perks li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: #e6e1ee; }
@@ -1900,7 +1900,7 @@ main > section:first-of-type::before, main > section:first-of-type::after { cont
 }
 .section--navy { background: var(--navy); color: #e6e1ee; }
 .section--navy .h2, .section--navy h2 { color: #fff; }
-.section--navy .eyebrow { color: #FFD7A8; }
+.section--navy .eyebrow { color: #ffc2a8; }
 .section--navy .link-arrow { color: #fff; }
 .t-grid { display: grid; gap: var(--s4); }
 @media (min-width: 768px) { .t-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s5); } }
@@ -1970,7 +1970,7 @@ body { line-height: 1.65; }
 .ico-tile { --t-c: #160f33; --t-b: rgba(22, 15, 51, .35); background: #fff; color: var(--t-c); border: 1.5px solid var(--t-b); box-shadow: none; }
 .ico-tile--blue, .ico-tile--green { --t-c: #160f33; --t-b: rgba(22, 15, 51, .35); }
 .ico-tile--navy, .ico-tile--teal { --t-c: #160f33; --t-b: rgba(22, 15, 51, .35); }
-.ico-tile--orange, .ico-tile--red { --t-c: #C2560A; --t-b: rgba(245, 124, 0, .45); }
+.ico-tile--orange, .ico-tile--red { --t-c: #c2410c; --t-b: rgba(255, 95, 31, .45); }
 .pill, .tag { background: #fff; border: 1px solid var(--border); color: var(--navy); border-radius: 999px; }
 .pill--blue, .pill--green, .tag--green { background: #fff; border-color: var(--blue); color: var(--deep); }
 .pill--orange, .pill--orange-soft, .tag--promo { background: #fff; border-color: var(--orange); color: var(--orange-aa); }
@@ -2362,6 +2362,8 @@ a.story-card__home:hover { color: var(--blue); }
   --orange: #ff5f1f; --orange-aa: #c2410c; --orange-display: #ff5f1f;
   --border: #e8e0dc; --cloud: #fff6f1; --sand: #fff6f1; --sand-deep: #f3e7e0;
   --radius-xs: 8px; --radius-sm: 12px; --radius: 16px; --radius-card: 24px;
+  /* Only WhatsApp is green in this brand; ticks, "on" switches and best-plan marks are orange. */
+  --green: #ff5f1f; --green-aa: #c2410c; --green-tint: #ffede4; --orange-tint: #ffede4;
   --font-head: 'Parkinsans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
@@ -2411,3 +2413,21 @@ a { text-decoration-color: rgba(255, 95, 31, .55); }
 @media (min-width: 1024px) { .photo-band .photo-frame { aspect-ratio: 5 / 2; } }
 @media (max-width: 479px) { .t-quote__reply { font-size: 19px; } }
 @media (min-width: 1024px) { .t-grid { row-gap: 44px; } }
+
+/* 4 Dec: the other pages. Headings at the home page's size (Parkinsans is wider, so 62px broke them into four or five lines). */
+@media (min-width: 1024px) { .display { font-size: clamp(40px, 4vw, 52px); } }
+.nobr { white-space: nowrap; }
+/* Calculator: the plan to switch to stands out in orange, the current one stays plain. */
+.plan-box { background: #fff; outline: 1px solid var(--border); }
+.plan-box--rec { background: var(--green-tint); outline: 2px solid var(--orange); }
+.chips--pairs { display: grid; grid-template-columns: 1fr 1fr; }
+.chips--pairs .chip label { width: 100%; justify-content: center; }
+@media (max-width: 767px) { .bar__dot { display: none; } .bar__label small { display: block; } }
+/* Tables inside rounded frames need room at the sides. */
+.guide-table :is(th, td):first-child { padding-left: 14px; }
+.guide-table :is(th, td):last-child { padding-right: 14px; }
+@media (min-width: 768px) { .guide-table :is(th, td):first-child { padding-left: 22px; } .guide-table :is(th, td):last-child { padding-right: 22px; } }
+.guide-stats .stat { align-content: start; gap: 6px; }
+.stack > .guide-links, .stack > .guide-list { margin-top: 16px; }
+/* The sample chats: the buttons fill the bubble (the time stamp's float was squeezing them). */
+.wac-btns { clear: both; }

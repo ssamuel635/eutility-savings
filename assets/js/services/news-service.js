@@ -43,7 +43,7 @@ function itemMarkup(it, cls, photo) {
           ${photoMarkup(photo, sizes)}
           <div class="news-body">
           <p class="news-meta"><span class="tag${official ? ' tag--official' : ''}">${official ? 'Official' : 'News'}</span><span>${esc(it.source)}</span><time datetime="${esc(it.date)}">${niceDate(it.date)}</time></p>
-          <a class="news-title" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.title)}<span class="visually-hidden"> (${esc(it.source)}, opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>
+          <a class="news-title" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.title)}<span class="visually-hidden"> (${esc(it.source)}, opens in a new tab)</span><span aria-hidden="true">&nbsp;↗</span></a>
           </div>
         </li>`;
 }
