@@ -48,6 +48,9 @@ function itemMarkup(it, cls, photo) {
         </li>`;
 }
 
+/** Months shown open on the Market news page; older ones fold away. */
+const OPEN_MONTHS = 2;
+
 /** The Market news page: every headline, grouped by month. */
 export function newsPageMarkup(items = NEWS) {
   if (!items.length) {
@@ -60,13 +63,21 @@ export function newsPageMarkup(items = NEWS) {
     if (groups[groups.length - 1]?.label !== label) groups.push({ label, items: [] });
     groups[groups.length - 1].items.push(it);
   }
-  return groups.map((g) => `
+  return groups.map((g, i) => {
+    const list = `<ul class="news-list">
+        ${itemsMarkup(g.items, 'news-item', '\n        ')}
+        </ul>`;
+    if (i < OPEN_MONTHS) return `
       <section class="news-month" aria-label="${g.label}">
         <h2 class="h4">${g.label}</h2>
-        <ul class="news-list">
-        ${itemsMarkup(g.items, 'news-item', '\n        ')}
-        </ul>
-      </section>`).join('');
+        ${list}
+      </section>`;
+    return `
+      <details class="news-month disclosure">
+        <summary><h2 class="h4">${g.label}</h2><span class="news-month__count">${g.items.length} ${g.items.length === 1 ? 'headline' : 'headlines'}</span></summary>
+        ${list}
+      </details>`;
+  }).join('');
 }
 
 /** Headlines about the SP Group tariff (the tariff page), newest first; empty when there are none. */

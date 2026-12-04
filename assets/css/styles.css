@@ -2431,3 +2431,21 @@ a { text-decoration-color: rgba(255, 95, 31, .55); }
 .stack > .guide-links, .stack > .guide-list { margin-top: 16px; }
 /* The sample chats: the buttons fill the bubble (the time stamp's float was squeezing them). */
 .wac-btns { clear: both; }
+
+/* 4 Dec: news in two columns across the page; months after the latest two fold away. */
+.news-feed { max-width: none; }
+@media (min-width: 900px) { .news-month .news-list { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 4vw, 56px); } }
+details.news-month.disclosure { display: block; padding-top: 0; border-top: 0; border-bottom: 1px solid var(--border); }
+details.news-month > summary { min-height: 56px; padding-right: 4px; }
+details.news-month > summary h2 { color: var(--heading); }
+.news-month__count { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--muted); }
+details.news-month .news-item:last-child { border-bottom: 0; }
+.news-feed > details.news-month + details.news-month { margin-top: calc(-1 * clamp(28px, 4vw, 40px)); }
+.news-about { display: grid; gap: 20px; margin-top: clamp(28px, 4vw, 40px); }
+.news-about > div { display: grid; gap: 10px; align-content: start; justify-items: start; }
+@media (min-width: 900px) { .news-about { grid-template-columns: 1.6fr 1fr; gap: clamp(32px, 4vw, 56px); } }
+/* Login: a clear photo with the words under it, not over people's faces. */
+.auth-side { flex-direction: column; align-items: stretch; min-height: 0; }
+.auth-side::after { content: none; }
+.auth-side__photo { position: static; height: auto; aspect-ratio: 2 / 1; object-position: 60% 30%; }
+@media (min-width: 900px) { .auth-side__photo { flex: 1 1 0; min-height: 280px; aspect-ratio: auto; } .auth-side__text { padding: var(--s8); } }

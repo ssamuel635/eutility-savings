@@ -64,7 +64,7 @@
     </div>
   </section>
   <section class="container" style="padding-bottom:clamp(48px,8vw,96px)">
-    <div class="grid-2 grid-2--top news-layout">
+    <div class="news-layout">
       <div class="news-feed" id="news-feed">
   <!-- prerender:news -->
       <section class="news-month" aria-label="December 2026">
@@ -182,8 +182,8 @@
         </li>
         </ul>
       </section>
-      <section class="news-month" aria-label="October 2026">
-        <h2 class="h4">October 2026</h2>
+      <details class="news-month disclosure">
+        <summary><h2 class="h4">October 2026</h2><span class="news-month__count">18 headlines</span></summary>
         <ul class="news-list">
         <li class="news-item">
           <picture class="news-photo"><source type="image/webp" srcset="assets/img/news/solar-400.webp 400w, assets/img/news/solar-800.webp 800w" sizes="120px"><img src="assets/img/news/solar.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></picture>
@@ -312,9 +312,9 @@
           </div>
         </li>
         </ul>
-      </section>
-      <section class="news-month" aria-label="September 2026">
-        <h2 class="h4">September 2026</h2>
+      </details>
+      <details class="news-month disclosure">
+        <summary><h2 class="h4">September 2026</h2><span class="news-month__count">1 headline</span></summary>
         <ul class="news-list">
         <li class="news-item">
           <picture class="news-photo"><source type="image/webp" srcset="assets/img/news/tariff-400.webp 400w, assets/img/news/tariff-800.webp 800w" sizes="120px"><img src="assets/img/news/tariff.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"></picture>
@@ -324,13 +324,15 @@
           </div>
         </li>
         </ul>
-      </section><!-- /prerender:news --></div>
-      <aside class="sticky-col">
-        <div class="card stack" style="--stack:12px">
+      </details><!-- /prerender:news --></div>
+      <aside class="card news-about">
+        <div>
           <h2 class="h4">About these headlines</h2>
           <p class="small">We check for new stories every day, and each one is reviewed by a person before it appears here. Headlines link to the publisher&rsquo;s own site. We don&rsquo;t write or edit them, and some news sites ask you to subscribe to read the full story.</p>
+        </div>
+        <div>
           <p class="small">Want to know what a change means for your bill?</p>
-          <a class="btn btn--block" href="calculator.html">Check my savings</a>
+          <a class="btn" href="calculator.html">Check my savings</a>
         </div>
       </aside>
     </div>

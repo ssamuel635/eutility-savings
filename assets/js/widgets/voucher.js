@@ -1,15 +1,15 @@
 // Voucher cards for the referral lucky draw: our own artwork (no shop logos;
 // Eutility has no rights to use them). The colour shows the prize tier:
-// blue S$5, teal S$10–20, purple S$50–100, gold S$500. Styles in rewards.css.
+// peach S$5, orange S$10–20, ink S$50–100, gold S$500. Styles in rewards.css.
 
 const BASKET = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="m8 9 3-5M16 9l-3-5"/><path d="M9 13v3M12 13v3M15 13v3"/></svg>`;
 
-/** The tier for a prize value: 'blue' | 'teal' | 'purple' | 'gold'. */
+/** The tier for a prize value: 'peach' | 'orange' | 'ink' | 'gold'. */
 export function tier(value) {
   if (value >= 500) return 'gold';
-  if (value >= 50) return 'purple';
-  if (value >= 10) return 'teal';
-  return 'blue';
+  if (value >= 50) return 'ink';
+  if (value >= 10) return 'orange';
+  return 'peach';
 }
 
 /**
