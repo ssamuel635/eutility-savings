@@ -1,0 +1,15 @@
+{
+ "run": "2026-12-04",
+ "approved_by": "ebin",
+ "approved_at": "2026-12-04T10:00:01+08:00",
+ "items": [
+  "3ed424fcff03",
+  "336416dfaaee"
+ ],
+ "rejected": [],
+ "topics": {
+  "3ed424fcff03": "policy",
+  "336416dfaaee": "policy"
+ },
+ "via": "staff Review page"
+}
