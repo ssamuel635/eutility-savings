@@ -33,7 +33,7 @@ export default function Welcome() {
       </FadedPhoto>
 
       <View style={s.intro}>
-        <Text variant="eyebrow" color={colors.orangeAA}>Independent energy experts since 1979</Text>
+        <Text variant="eyebrow" color={colors.orangeAA}>Ask. Sorted, so easy!</Text>
         <Text variant="display">Stop overpaying for electricity.</Text>
         <Text variant="body" color={colors.inkMuted}>We compare every retailer’s plans and handle the switch.</Text>
       </View>

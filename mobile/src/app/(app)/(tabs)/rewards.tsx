@@ -1,6 +1,6 @@
-// Rewards: the referral lucky draw. The top card holds the whole loop: draws
-// waiting (and how close the next bonus is), your code to share, and each
-// friend's progress (numbered, never named). Then how it works and the bonus
+// Rewards: the referral lucky draw. A card each for the draws waiting
+// (and how close the next bonus is), your code to share, and each friend's
+// progress (numbered, never named). Then how it works and the bonus
 // draws. A draw opens the website's draw page, the same link sent on WhatsApp.
 
 import { useState } from 'react';
@@ -58,7 +58,6 @@ export default function Rewards() {
       {data.sample ? <PrototypeNote>Sample data for review. Draws open sample draws that never pay out.</PrototypeNote> : null}
 
       <Card>
-        {/* Draws waiting, and the next bonus */}
         <View style={s.rowBetween}>
           <View style={{ gap: 2 }}>
             <Text variant="eyebrow">Draws waiting</Text>
@@ -76,9 +75,9 @@ export default function Rewards() {
         {data.draws.length ? <View>{data.draws.map((d, i) => <DrawRow key={d.id} draw={d} last={i === data.draws.length - 1} />)}</View> : (
           <Text variant="small">No draws yet. When a friend’s new plan starts, we’ll send your draw link on WhatsApp and show it here.</Text>
         )}
+      </Card>
 
-        {/* Your code */}
-        <View style={s.divider} />
+      <Card>
         <View style={{ gap: 2 }}>
           <Text variant="eyebrow">Your referral code</Text>
           <Text style={s.code} selectable>{data.code}</Text>
@@ -87,9 +86,10 @@ export default function Rewards() {
           <Button label="Share" icon="share-social-outline" small style={{ flex: 1 }} onPress={share} />
           <Button label={copied ? 'Copied' : 'Copy link'} icon={copied ? 'checkmark' : 'copy-outline'} variant="secondary" small style={{ flex: 1 }} onPress={copy} />
         </View>
+      </Card>
 
-        {/* Friends who used it: numbered, never named */}
-        <View style={s.divider} />
+      {/* Friends who used it: numbered, never named */}
+      <Card>
         <Text variant="eyebrow">Your friends</Text>
         {data.referrals.length ? (
           <>
@@ -100,7 +100,7 @@ export default function Rewards() {
                   <Text variant="bodyStrong">Friend {r.number}</Text>
                   <Text variant="caption">{ago(r.at)}</Text>
                 </View>
-                <Pill label={FRIEND_STATUS[r.status].label} tone={FRIEND_STATUS[r.status].tone} />
+                <View><Pill label={FRIEND_STATUS[r.status].label} tone={FRIEND_STATUS[r.status].tone} /></View>
               </View>
             ))}</View>
             {data.referrals.length > SHOWN_FRIENDS ? (
@@ -173,7 +173,6 @@ const s = StyleSheet.create({
   code: { fontFamily: fonts.head, fontSize: 24, lineHeight: 30, color: colors.navy, letterSpacing: 3 },
   track: { height: 8, borderRadius: 4, backgroundColor: colors.border, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4, backgroundColor: colors.blue },
-  divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md },
   rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },

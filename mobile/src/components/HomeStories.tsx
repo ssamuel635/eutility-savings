@@ -11,11 +11,11 @@ import { FadedPhoto, type PhotoKey } from './Photo';
 import { Text } from './Text';
 
 const HOMES: { label: string; name: string; sentence: string; photo: PhotoKey }[] = [
-  { label: 'HDB 3-room', name: '3-room HDB flat', sentence: 'A 3-room HDB flat', photo: 'voidDeck' },
-  { label: 'HDB 4-room', name: '4-room HDB flat', sentence: 'A 4-room HDB flat', photo: 'dinner' },
-  { label: 'HDB 5-room', name: '5-room HDB flat', sentence: 'A 5-room HDB flat', photo: 'hdb' },
-  { label: 'Condo', name: 'Condo', sentence: 'A condo', photo: 'neighbours' },
-  { label: 'Landed', name: 'Landed home', sentence: 'A landed home', photo: 'kites' },
+  { label: 'HDB 3-room', name: '3-room HDB flat', sentence: 'A 3-room HDB flat', photo: 'motherChild' },
+  { label: 'HDB 4-room', name: '4-room HDB flat', sentence: 'A 4-room HDB flat', photo: 'hdb' },
+  { label: 'HDB 5-room', name: '5-room HDB flat', sentence: 'A 5-room HDB flat', photo: 'sofa' },
+  { label: 'Condo', name: 'Condo', sentence: 'A condo', photo: 'estate' },
+  { label: 'Landed', name: 'Landed home', sentence: 'A landed home', photo: 'livingRoom' },
 ];
 
 export function HomeStories() {

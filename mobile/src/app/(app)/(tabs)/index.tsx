@@ -32,7 +32,7 @@ export default function Home() {
       <PhotoHeader
         photo="familyMeal"
         title={`${greeting()}, ${firstName(customer.fullName)}`}
-        subtitle="Let’s get your electricity bill under control."
+        subtitle="What can we sort out for you today?"
         badge={
           <View style={s.logoPlate}>
             <Image source={require('../../../../assets/soeasy-logo.png')} style={s.logo} resizeMode="contain" accessibilityLabel="SoEasy, powered by Eutility" />
