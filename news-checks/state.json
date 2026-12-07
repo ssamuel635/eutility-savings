@@ -41,7 +41,8 @@
   "518c3ba3d87c": "approved",
   "9e61663fec3a": "approved",
   "336416dfaaee": "approved",
-  "3ed424fcff03": "approved"
+  "3ed424fcff03": "approved",
+  "7aa384ab8153": "approved"
  },
  "oem_retailers": [
   "Flo Energy Singapore Pte. Ltd.",
@@ -53,30 +54,26 @@
   "Tuas Power Supply Pte Ltd"
  ],
  "pending": {
-  "336416dfaaee": {
-   "id": "336416dfaaee",
-   "title": "7 taken to hospital after fire in Jurong Island silo; damping-down ops expected to be prolonged",
-   "url": "https://www.straitstimes.com/singapore/7-taken-to-hospital-after-fire-in-jurong-island-silo-damping-down-ops-expected-to-be-prolonged",
+  "7aa384ab8153": {
+   "id": "7aa384ab8153",
+   "title": "Singapore unlikely to import electricity from Indonesia at proposed 27 US cents per kWh: METI",
+   "url": "https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956",
    "date": "2026-12-04",
-   "source": "The Straits Times",
-   "source_key": "straits-times",
+   "source": "CNA",
+   "source_key": "cna",
    "kind": "news",
-   "snippet": "Checks by ST show that the fire took place at Tuas Power's premises.",
+   "snippet": "The ministry says the proposed price excludes the cost of transmitting electricity to consumers in Singapore, making it significantly more expensive than comparable local electricity prices.",
    "keywords": [
-    "Tuas Power"
-   ]
-  },
-  "3ed424fcff03": {
-   "id": "3ed424fcff03",
-   "title": "From Batam to China and Vietnam: How Sembcorp took Singapore’s industrial park playbook abroad",
-   "url": "https://www.businesstimes.com.sg/international/asean/batam-china-and-vietnam-how-sembcorp-took-singapores-industrial-park-playbook-abroad",
-   "date": "2026-12-03",
-   "source": "The Business Times",
-   "source_key": "business-times",
-   "kind": "news",
-   "snippet": "Three decades of overseas ventures offer lessons in local partnerships and adapting to Asia’s industrial ambitions",
-   "keywords": [
-    "Sembcorp"
+    "electricity"
+   ],
+   "also": [
+    {
+     "id": "d5f09f37f6df",
+     "source": "The Business Times",
+     "title": "Singapore unlikely to import electricity from Indonesia at proposed price of US$0.27/kWh: METI",
+     "url": "https://www.businesstimes.com.sg/singapore/singapore-unlikely-import-electricity-indonesia-proposed-price-us0-27kwh-meti",
+     "date": "2026-12-04"
+    }
    ]
   }
  }

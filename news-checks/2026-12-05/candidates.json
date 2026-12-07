@@ -1,0 +1,67 @@
+{
+ "run": "2026-12-05",
+ "collected_at": "2026-12-05T16:15:24+08:00",
+ "days": 7,
+ "sources": [
+  {
+   "source": "SP Group",
+   "kind": "official",
+   "url": "https://www.spgroup.com.sg/about-us/media-resources/news-and-media-releases",
+   "read": 10,
+   "error": ""
+  },
+  {
+   "source": "Open Electricity Market",
+   "kind": "official",
+   "url": "https://www.openelectricitymarket.sg/residential/list-of-retailers",
+   "read": 7,
+   "error": "",
+   "note": "7 retailers listed, no change"
+  },
+  {
+   "source": "The Straits Times",
+   "kind": "news",
+   "url": "https://www.straitstimes.com/news/singapore/rss.xml",
+   "read": 50,
+   "error": ""
+  },
+  {
+   "source": "The Business Times",
+   "kind": "news",
+   "url": "https://www.businesstimes.com.sg/rss/singapore",
+   "read": 49,
+   "error": ""
+  },
+  {
+   "source": "CNA",
+   "kind": "news",
+   "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416",
+   "read": 20,
+   "error": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "7aa384ab8153",
+   "title": "Singapore unlikely to import electricity from Indonesia at proposed 27 US cents per kWh: METI",
+   "url": "https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956",
+   "date": "2026-12-04",
+   "source": "CNA",
+   "source_key": "cna",
+   "kind": "news",
+   "snippet": "The ministry says the proposed price excludes the cost of transmitting electricity to consumers in Singapore, making it significantly more expensive than comparable local electricity prices.",
+   "keywords": [
+    "electricity"
+   ],
+   "also": [
+    {
+     "id": "d5f09f37f6df",
+     "source": "The Business Times",
+     "title": "Singapore unlikely to import electricity from Indonesia at proposed price of US$0.27/kWh: METI",
+     "url": "https://www.businesstimes.com.sg/singapore/singapore-unlikely-import-electricity-indonesia-proposed-price-us0-27kwh-meti",
+     "date": "2026-12-04"
+    }
+   ]
+  }
+ ]
+}
