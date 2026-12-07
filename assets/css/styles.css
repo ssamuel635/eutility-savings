@@ -2129,7 +2129,7 @@ body { line-height: 1.65; }
 .wac-msg--in:has(+ .wac-msg--in.is-in)::after, .wac-msg--out:has(+ .wac-msg--out.is-in)::after { content: none; }
 .no-js .wac-msg--in:has(+ .wac-msg--in)::after, .no-js .wac-msg--out:has(+ .wac-msg--out)::after { content: none; }
 .wac-msg b { font-weight: 600; }
-.wac-meta { float: right; position: relative; top: 6px; margin: -4px -2px 0 10px; display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; line-height: 15px; color: #667781; }
+.wac-meta { float: right; position: relative; top: 6px; margin: -4px -2px 0 10px; display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; line-height: 15px; color: #5b6a73; }
 .wac-tick { width: 16px; height: 11px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11' fill='none' stroke='%2353bdeb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6l3 3 6.5-7.5M7.5 8.6l.6.6 6.5-7.5'/%3E%3C/svg%3E"); }
 .wac-text { display: block; }
 /* A reply to a button: the bot message it answers, quoted on top */

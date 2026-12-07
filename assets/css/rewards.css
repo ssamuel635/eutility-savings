@@ -8,6 +8,8 @@
 /* ── Draw page ── */
 .draw-section { padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(40px, 6vw, 72px); }
 .draw-app { min-height: 320px; }
+/* The draw and its rules load after the page: keep the footer below the fold until they arrive, so it doesn't flash up and jump away. */
+.draw-main { min-height: 100vh; }
 .draw-sample { display: inline-block; justify-self: start; margin: 0; padding: 6px 12px; border: 1px dashed var(--orange-aa);
   color: var(--orange-aa); background: var(--orange-tint); font-size: 14px; font-weight: 600; border-radius: var(--radius-xs); }
 
