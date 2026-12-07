@@ -14,7 +14,7 @@ import { photo } from '../data/photos.js';
 // There's no cleared condo or landed-house photo yet: both pages use the estate
 // view (condo towers behind, landed houses in front), framed on the towers or
 // the houses, until cleared ones arrive (3 Nov 2026).
-const HOME_PHOTOS = { 'HDB 3-room': ['hdb'], 'HDB 4-room': ['hdbBlocks'], 'HDB 5-room': ['voidDeck'], Executive: ['neighbours'], Condo: ['estate', 'center 12%'], Landed: ['estate', 'center 88%'] };
+const HOME_PHOTOS = { 'HDB 3-room': ['hdb'], 'HDB 4-room': ['hdbBlocks'], 'HDB 5-room': ['corridor'], Executive: ['neighbours'], Condo: ['estate', 'center 12%'], Landed: ['estate', 'center 88%'] };
 function homePhoto(label) {
   const [key, pos] = HOME_PHOTOS[label] || ['hdb'];
   const img = photo(key, { eager: true, sizes: '(min-width: 1024px) 50vw, 100vw' });

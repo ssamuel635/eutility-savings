@@ -117,7 +117,7 @@ document.getElementById('ref-share').addEventListener('click', () => {
 });
 
 // ── Recent winners: hidden until there are real ones ──
-const HOME_PHOTO = { 'HDB 3-room': 'hdb', 'HDB 4-room': 'hdbBlocks', 'HDB 5-room': 'voidDeck', Executive: 'neighbours', Condo: 'estate', Landed: 'estate' };
+const HOME_PHOTO = { 'HDB 3-room': 'hdb', 'HDB 4-room': 'hdbBlocks', 'HDB 5-room': 'corridor', Executive: 'neighbours', Condo: 'estate', Landed: 'estate' };
 const stories = rewards.stories();
 if (stories.length) {
   document.getElementById('stories').innerHTML = stories.map((s) => `
