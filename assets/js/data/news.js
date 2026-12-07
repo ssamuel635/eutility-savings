@@ -2,6 +2,7 @@
 // Written by tools/news/apply.py from headlines approved in the review page.
 // To take one down, delete its line and run `npm run seo` (rewrites the pages).
 export const NEWS = [
+  {"id": "db08905345ea", "date": "2026-12-07", "title": "CNA Explains: What is biomass and why can it pose an explosion risk?", "source": "CNA", "kind": "news", "url": "https://www.channelnewsasia.com/singapore/cna-explains-biomass-explosion-risk-6611166", "topic": "policy"},
   {"id": "7aa384ab8153", "date": "2026-12-04", "title": "Singapore unlikely to import electricity from Indonesia at proposed 27 US cents per kWh: METI", "source": "CNA", "kind": "news", "url": "https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956", "topic": "grid"},
   {"id": "336416dfaaee", "date": "2026-12-04", "title": "7 taken to hospital after fire in Jurong Island silo; damping-down ops expected to be prolonged", "source": "The Straits Times", "kind": "news", "url": "https://www.straitstimes.com/singapore/7-taken-to-hospital-after-fire-in-jurong-island-silo-damping-down-ops-expected-to-be-prolonged", "topic": "policy"},
   {"id": "3ed424fcff03", "date": "2026-12-03", "title": "From Batam to China and Vietnam: How Sembcorp took Singapore’s industrial park playbook abroad", "source": "The Business Times", "kind": "news", "url": "https://www.businesstimes.com.sg/international/asean/batam-china-and-vietnam-how-sembcorp-took-singapores-industrial-park-playbook-abroad", "topic": "policy"},
