@@ -1,0 +1,74 @@
+{
+ "retailer": "PacificLight",
+ "checked_at": "2026-12-07",
+ "method": "Second read by a different route: PacificLight's Home Plans page (pacificlight.com.sg/home/plans-new) plan cards, read as page text in the built-in browser, not the EMA fact sheet page used by the first read.",
+ "gst_basis_on_site": "incl",
+ "sources": [
+  {
+   "url": "https://www.pacificlight.com.sg/home/plans-new",
+   "what": "Home Plans page plan cards"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/json/plan.json",
+   "what": "PacificLight plan data feed loaded by the Home Plans page (Stack It Up 24 second read)"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Savvy Saver 24",
+   "matches_id": "pacificlight-savvy-saver-24",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.5,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "source_url": "https://www.pacificlight.com.sg/home/plans-new",
+   "evidence": "HOT DEAL! | SAVVY SAVER | 24 Months | 30.50 | ¢/kWh | SELECT | Learn More ... Rates published are inclusive of 9% GST.",
+   "confidence": "high",
+   "notes": "Card's FACTSHEET link points to factsheet-detail/06-savvy-saver-24-4-dec-2026. Stack It Up 24 is NOT second-read: this page shows only its lowest tier ('STACK IT UP | 24 Months | 29.20* ... *The rates displayed are the lowest rates of the tiered plan', 'Full rates in Factsheet'), and no other official page gives the full tiers.",
+   "method": "Second read by a different route: PacificLight's Home Plans page (pacificlight.com.sg/home/plans-new) plan cards, read as page text in the built-in browser, not the EMA fact sheet page used by the first read."
+  },
+  {
+   "name": "Stack It Up 24",
+   "matches_id": "pacificlight-stack-it-up-24",
+   "type": "tiered",
+   "contractMonths": 24,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": [
+    {
+     "from": 0,
+     "to": 300,
+     "rate_incl_gst": 30.8
+    },
+    {
+     "from": 300,
+     "to": 600,
+     "rate_incl_gst": 30.2
+    },
+    {
+     "from": 600,
+     "to": null,
+     "rate_incl_gst": 29.2
+    }
+   ],
+   "category": "Standard",
+   "promo": null,
+   "source_url": "https://www.pacificlight.com.sg/json/plan.json",
+   "evidence": "\"id\": \"08_Stack It Up 24_4 Dec 2026\", \"plancode\" : \"PLE_STACKITUP24M_2026.12.04\", \"month\": \"24 months\", \"price\": \"29.20*\", \"factsheetDate\" : \"04 December 2026\", \"factsheetPrice\" : \"Fixed Price Price Plan on Usage per billing period: Stack 1 - below 300kWh@30.80¢/kWh, Stack 2 - 301 to 600kWh@30.20¢/kWh and Stack 3 - above 600 kWh @29.20¢/kWh.(Rates excl. 9% GST are 28.256¢/kWh, 27.706¢/kWh and 26.788¢/kWh respectively)\"",
+   "confidence": "high",
+   "notes": "Feed tiers incl. GST 30.80 / 30.20 / 29.20; excl. GST 28.256 / 27.706 / 26.788 (x1.09 = 30.80 / 30.20 / 29.20). Plan card on /home/plans-new shows 'STACK IT UP 24 Months 29.20* ¢/kWh' (lowest tier).",
+   "method": "Second read by a different route: PacificLight's own plan data feed (pacificlight.com.sg/json/plan.json, the list its Home Plans page loads), read in the built-in browser; not the EMA fact sheet page used by the first read. The plan card itself only shows the lowest tier (29.20*)."
+  }
+ ],
+ "not_found": [],
+ "issues": "Stack It Up 24: only the lowest tier (29.20) is shown outside the fact sheet; tiers 1-2 can't be confirmed by a second route, so it is left out of this file and stays blocked."
+}

@@ -1,0 +1,71 @@
+{
+ "retailer": "Sembcorp Power",
+ "gst_basis_on_site": "both",
+ "sources": [
+  {
+   "url": "https://sembcorppower.com/price-plan",
+   "what": "Price plan page (built-in browser)"
+  },
+  {
+   "url": "https://azsgpoemstrpublicprod.blob.core.windows.net/priceplandocuments/",
+   "what": "Fact sheet PDFs linked from the cards"
+  }
+ ],
+ "plans": [
+  {
+   "name": "24M Fixed Price Plan",
+   "matches_id": "sembcorp-power-24m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.9,
+   "rate_excl_gst": 28.35,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-10-23",
+    "deposit_source": "For new Sembcorp Customer, ",
+    "etf_source": "Early Termination Charge (“ETC”): ETC = Termination Rate x Unexpired Months i) Termination Rate for each Household Type as shown below ii) Unexpired Months refers to the number of months (inclusive of month at the date of termination) between the date of termination and the date the Contract Term would otherwise have expired. [per-household Termination Rate table is an image in the fact sheet]",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://sembcorppower.com/price-plan",
+   "evidence": "24M Fixed Price Plan | 24 Month | 30.90c/kWh | -(w/ GST)- | Fact Sheet | 28.35cents/kWh (w/o GST) | fact sheet (Version Date: 23 Oct 2026): Fixed Price Plan: 30.90 cents/kWh (after GST)",
+   "confidence": "high",
+   "notes": "Card read in the built-in browser; fact sheet PPC-169%20Factsheet-24M_New_FixedPrice_C28348623853211_202610232203.pdf (same file as last week; fact sheet rate 30.90 agrees). The ETF per-household rate table is an image and was not re-viewed this week; the file is unchanged, so its rates are as last week. No promotion shown."
+  },
+  {
+   "name": "12M Fixed Price Plan",
+   "matches_id": "sembcorp-power-12m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": 28.58,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-10-21",
+    "deposit_source": "For new Sembcorp Customer, ",
+    "etf_source": "Early Termination Charge (“ETC”): ETC = Termination Rate x Unexpired Months i) Termination Rate for each Household Type as shown below ii) Unexpired Months refers to the number of months (inclusive of month at the date of termination) between the date of termination and the date the Contract Term would otherwise have expired. [per-household Termination Rate table is an image in the fact sheet]",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://sembcorppower.com/price-plan",
+   "evidence": "12M Fixed Price Plan | 12 Month | 31.15c/kWh | -(w/ GST)- | Fact Sheet | 28.58cents/kWh (w/o GST) | fact sheet (Version Date: 21 Oct 2026): Fixed Price Plan: 31.15 cents/kWh (after GST)",
+   "confidence": "high",
+   "notes": "Card read in the built-in browser; fact sheet PPC-169%20Factsheet-12M_New_FixedPrice_C285779816513761_202610213531.pdf (same file as last week; fact sheet rate 31.15 agrees). The ETF per-household rate table is an image and was not re-viewed this week; the file is unchanged, so its rates are as last week. No promotion shown."
+  }
+ ],
+ "not_found": [],
+ "issues": "",
+ "checked_at": "2026-12-07"
+}

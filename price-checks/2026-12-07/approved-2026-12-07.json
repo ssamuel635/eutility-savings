@@ -1,0 +1,19 @@
+{
+ "run": "2026-12-07",
+ "approved_by": "ebin",
+ "approved_at": "2026-12-09T05:30:38.434Z",
+ "plans": [
+  "geneco-get-it-fixed-24",
+  "pacificlight-savvy-saver-24",
+  "pacificlight-stack-it-up-24"
+ ],
+ "promotions": [
+  "geneco-get-it-fixed-12",
+  "geneco-get-it-fixed-24",
+  "senoko-energy-lifepower12",
+  "tuas-power-powerfix-24",
+  "tuas-power-powerfix-25-g",
+  "tuas-power-powerfix-36"
+ ],
+ "terms": []
+}

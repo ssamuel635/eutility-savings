@@ -1,0 +1,35 @@
+{
+ "retailer": "Geneco",
+ "checked_at": "2026-12-07",
+ "method": "Second read by a different route: geneco.sg plans page data feed (genecoObj.ratesData: rate before GST x GSTRate) and the page's banner text, read in the built-in browser, not the EMA fact sheet used by the first read.",
+ "gst_basis_on_site": "incl",
+ "sources": [
+  {
+   "url": "https://www.geneco.sg/residential/electricity-plans/",
+   "what": "genecoObj.ratesData and page banner"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Get It Fixed 24",
+   "matches_id": "geneco-get-it-fixed-24",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.5,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "source_url": "https://www.geneco.sg/residential/electricity-plans/",
+   "evidence": "genecoObj.ratesData: {\"PlanCode\":\"FXTRFALLDAY\",\"RateReference\":\"GetItFixed24_20261201\",\"Rate\":0.2798,\"GSTRate\":1.09} (0.2798 x 1.09 = 30.498, i.e. 30.50) | banner: Get It Fixed 24, at just 30.50¢/kWh vs SP's 31.16¢/kWh!",
+   "confidence": "high",
+   "notes": "Feed rate before GST 27.98¢ x 1.09 = 30.50¢ incl. GST, matching the banner.",
+   "method": "Second read by a different route: geneco.sg plans page data feed (genecoObj.ratesData: rate before GST x GSTRate) and the page's banner text, read in the built-in browser, not the EMA fact sheet used by the first read."
+  }
+ ],
+ "not_found": [],
+ "issues": ""
+}

@@ -2,8 +2,8 @@
 // Source: price-comparison-sheet.xlsx
 export const META = {
   "source": "price-comparison-sheet.xlsx",
-  "generated": "2026-11-17",
-  "ratesAsAt": "2026-11-17",
+  "generated": "2026-12-09",
+  "ratesAsAt": "2026-12-07",
   "regulatedTariff": 31.16,
   "tariffPeriod": "Oct–Dec 2026",
   "planCount": 32,
@@ -19,7 +19,7 @@ export const PLANS = [
     "pricingType": "fixed",
     "pricingLabel": "Fixed",
     "contractMonths": 24,
-    "rate": 29.0,
+    "rate": 30.5,
     "discount": null,
     "dailyCharge": 0.0,
     "tou": null,
@@ -29,11 +29,11 @@ export const PLANS = [
     "source": "Geneco",
     "available": true,
     "promo": {
-      "title": "Bill rebate for new sign-ups (online only)",
-      "code": "GENECO200 / GENECO100",
+      "title": "Bill rebate for new sign-ups (Get It Fixed 24)",
+      "code": "GENECO130",
       "conditions": null,
-      "value": "S$200 for current SP Group customers (GENECO200, first 660); S$100 for others (GENECO100, first 70)",
-      "expires": "2026-11-30"
+      "value": "S$130 (first 1,300)",
+      "expires": "2027-01-04"
     },
     "notes": []
   },
@@ -59,7 +59,7 @@ export const PLANS = [
       "code": "GENECO15",
       "conditions": null,
       "value": "S$15 (first 300 customers)",
-      "expires": "2026-12-31"
+      "expires": "2027-01-04"
     },
     "notes": []
   },
@@ -158,10 +158,10 @@ export const PLANS = [
     "source": "Senoko Energy",
     "available": true,
     "promo": {
-      "title": "Gifts & bill rebates bundle (12-month)",
-      "code": "GIROBCLC / GIROBC30 / MBBC20 / BC10",
+      "title": "Bill rebates (12-month)",
+      "code": "GIROBC30 / MBBC20 / BC10",
       "conditions": null,
-      "value": "Up to S$169 (gift via GIRO + S$20 referral)",
+      "value": "Up to S$50 rebate (plan page)",
       "expires": "2027-01-05"
     },
     "notes": []
@@ -510,7 +510,7 @@ export const PLANS = [
       "code": "ONLINE",
       "conditions": null,
       "value": "S$120",
-      "expires": "2026-12-06"
+      "expires": "2027-01-10"
     },
     "notes": []
   },
@@ -556,7 +556,7 @@ export const PLANS = [
       "code": "ONLINE",
       "conditions": null,
       "value": "S$200",
-      "expires": "2026-12-06"
+      "expires": "2027-01-10"
     },
     "notes": []
   },
@@ -582,7 +582,7 @@ export const PLANS = [
       "code": "ONGREEN",
       "conditions": null,
       "value": "S$120",
-      "expires": "2026-12-06"
+      "expires": "2027-01-10"
     },
     "notes": []
   },
@@ -594,7 +594,7 @@ export const PLANS = [
     "pricingType": "fixed",
     "pricingLabel": "Fixed",
     "contractMonths": 24,
-    "rate": 29.0,
+    "rate": 30.5,
     "discount": null,
     "dailyCharge": 0.0,
     "tou": null,
@@ -694,17 +694,17 @@ export const PLANS = [
       {
         "from": 0.0,
         "to": 300.0,
-        "rate": 29.2
+        "rate": 30.8
       },
       {
         "from": 300.0,
         "to": 600.0,
-        "rate": 28.6
+        "rate": 30.2
       },
       {
         "from": 600.0,
         "to": null,
-        "rate": 27.6
+        "rate": 29.2
       }
     ],
     "deposit": "Varies by residential dwelling type",

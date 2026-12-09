@@ -1,0 +1,154 @@
+{
+ "retailer": "Tuas Power",
+ "gst_basis_on_site": "both",
+ "sources": [
+  {
+   "url": "https://www.savewithtuas.com/our-electricity-plans/",
+   "what": "Plans page (built-in browser)"
+  },
+  {
+   "url": "https://www.savewithtuas.com/promotions/",
+   "what": "Promotions page (built-in browser)"
+  },
+  {
+   "url": "https://www.savewithtuas.com/assets/powerfix_24_20261008(283.5)-$120_bill_rebate.pdf",
+   "what": "EMA fact sheet PowerFIX 24"
+  },
+  {
+   "url": "https://www.savewithtuas.com/assets/powerfix_36_20261006(281)-$200_bill_rebate.pdf",
+   "what": "EMA fact sheet PowerFIX 36"
+  },
+  {
+   "url": "https://www.savewithtuas.com/assets/powerfix_25_20261029(300)-$120_bill_rebate.pdf",
+   "what": "EMA fact sheet PowerFIX 25 G+"
+  },
+  {
+   "url": "https://www.savewithtuas.com/assets/pdf/2026/powerfix_12_20261006(285.8).pdf",
+   "what": "EMA fact sheet PowerFIX 12"
+  }
+ ],
+ "plans": [
+  {
+   "name": "PowerFIX 24",
+   "matches_id": "tuas-power-powerfix-24",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.9,
+   "rate_excl_gst": 28.35,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Bill rebate",
+    "value": "S$120",
+    "code": "ONLINE",
+    "expires": "2027-01-10"
+   },
+   "terms": {
+    "factsheet_date": "2026-10-08",
+    "deposit_source": "Security Deposit (see footnote 7): Security Deposit (“SD”) shall be collected and retained on behalf of Retailer by SP Services Limited (“SP”). Existing SP’s customers will not be required to provide additional SD. Non-existing SP’s customers will be required to provide a SD equivalent to 65% of the SD as determined and published by SP.",
+    "etf_source": "Early Termination Charge (see footnote 6): $200.00 (no GST)",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.savewithtuas.com/assets/powerfix_24_20261008(283.5)-$120_bill_rebate.pdf",
+   "evidence": "Fixed rate plan: Duration Rates (before GST) Rates (after GST) 24 month/s 28.35 cents/kWh 30.90 cents/kWh | plans page card: PowerFIX 24 | 24 Months | Fixed Rate (with GST) | $0.3090",
+   "confidence": "high",
+   "notes": "Plans page and promotions page read in the built-in browser (fact sheet file unchanged). Promotions page now says ONLINE / ONGREEN / PRPL26 / PRUOB 'Until 10 January 2027' (was 6 December 2026)."
+  },
+  {
+   "name": "PowerFIX 36",
+   "matches_id": "tuas-power-powerfix-36",
+   "type": "fixed",
+   "contractMonths": 36,
+   "rate_incl_gst": 30.63,
+   "rate_excl_gst": 28.1,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Bill rebate",
+    "value": "S$200",
+    "code": "ONLINE",
+    "expires": "2027-01-10"
+   },
+   "terms": {
+    "factsheet_date": "2026-10-06",
+    "deposit_source": "Security Deposit (see footnote 7): Security Deposit (“SD”) shall be collected and retained on behalf of Retailer by SP Services Limited (“SP”). Existing SP’s customers will not be required to provide additional SD. Non-existing SP’s customers will be required to provide a SD equivalent to 65% of the SD as determined and published by SP.",
+    "etf_source": "Early Termination Charge (see footnote 6): $200.00 (no GST)",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.savewithtuas.com/assets/powerfix_36_20261006(281)-$200_bill_rebate.pdf",
+   "evidence": "Fixed rate plan: Duration Rates (before GST) Rates (after GST) 36 month/s 28.10 cents/kWh 30.63 cents/kWh | plans page card: PowerFIX 36 | 36 Months | Fixed Rate (with GST) | $0.3063",
+   "confidence": "high",
+   "notes": "Plans page and promotions page read in the built-in browser (fact sheet file unchanged). Promotions page now says ONLINE / ONGREEN / PRPL26 / PRUOB 'Until 10 January 2027' (was 6 December 2026)."
+  },
+  {
+   "name": "PowerFIX 25 G+",
+   "matches_id": "tuas-power-powerfix-25-g",
+   "type": "fixed",
+   "contractMonths": 25,
+   "rate_incl_gst": 32.7,
+   "rate_excl_gst": 30.0,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Green",
+   "promo": {
+    "title": "Bill rebate",
+    "value": "S$120",
+    "code": "ONGREEN",
+    "expires": "2027-01-10"
+   },
+   "terms": {
+    "factsheet_date": "2026-10-29",
+    "deposit_source": "Security Deposit (see footnote 7): Security Deposit (“SD”) shall be collected and retained on behalf of Retailer by SP Services Limited (“SP”). Existing SP’s customers will not be required to provide additional SD. Non-existing SP’s customers will be required to provide a SD equivalent to 65% of the SD as determined and published by SP.",
+    "etf_source": "Early Termination Charge (see footnote 6): $200.00 (no GST)",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.savewithtuas.com/assets/powerfix_25_20261029(300)-$120_bill_rebate.pdf",
+   "evidence": "Fixed rate plan: Duration Rates (before GST) Rates (after GST) 25 month/s 30.00 cents/kWh 32.70 cents/kWh | plans page card: PowerFIX 25 G+ | 25 Months | Fixed Rate (with GST) | $0.3270",
+   "confidence": "high",
+   "notes": "Plans page and promotions page read in the built-in browser (fact sheet file unchanged). Promotions page now says ONLINE / ONGREEN / PRPL26 / PRUOB 'Until 10 January 2027' (was 6 December 2026)."
+  },
+  {
+   "name": "PowerFIX 12",
+   "matches_id": "tuas-power-powerfix-12",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": 28.58,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-10-06",
+    "deposit_source": "Security Deposit (see footnote 7): Security Deposit (“SD”) shall be collected and retained on behalf of Retailer by SP Services Limited (“SP”). Existing SP’s customers will not be required to provide additional SD. Non-existing SP’s customers will be required to provide a SD equivalent to 65% of the SD as determined and published by SP.",
+    "etf_source": "Early Termination Charge (see footnote 6): $200.00 (no GST)",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.savewithtuas.com/assets/pdf/2026/powerfix_12_20261006(285.8).pdf",
+   "evidence": "Fixed rate plan: Duration Rates (before GST) Rates (after GST) 12 month/s 28.58 cents/kWh 31.15 cents/kWh | plans page card: PowerFIX 12 | 12 Months | Fixed Rate (with GST) | $0.3115",
+   "confidence": "high",
+   "notes": "Plans page and promotions page read in the built-in browser (fact sheet file unchanged). Promotions page now says ONLINE / ONGREEN / PRPL26 / PRUOB 'Until 10 January 2027' (was 6 December 2026)."
+  }
+ ],
+ "not_found": [],
+ "issues": "",
+ "checked_at": "2026-12-07"
+}

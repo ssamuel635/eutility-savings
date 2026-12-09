@@ -1,0 +1,162 @@
+{
+ "retailer": "Geneco",
+ "gst_basis_on_site": "incl",
+ "sources": [
+  {
+   "url": "https://www.geneco.sg/residential/electricity-plans/",
+   "what": "Plans page (built-in browser; plan cards and genecoObj data)"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1Z_-IbBp20svtH3NAT8-o7MtL7b9Hs2wp/view",
+   "what": "EMA fact sheet Get It Fixed 24"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1kWeRYNe34M_BbGwzet5mAzZrw9U5bdTo/view",
+   "what": "EMA fact sheet Get It Fixed 12"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1rAbOhMarW3NZD_2AOkP6PC71F-GfYqfW/view",
+   "what": "EMA fact sheet Give Us A Try"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1F6y3F6zOlakB_rLRIMpuoru4_e4Z6Ej9/view",
+   "what": "EMA fact sheet Get It 7 To 7"
+  },
+  {
+   "url": "https://get.geneco.sg/hubfs/Campaign/Switch%20To%20One%20Festive%202026/GENECO130%20Rebate%20T&Cs.pdf",
+   "what": "GENECO130 T&Cs"
+  },
+  {
+   "url": "https://get.geneco.sg/hubfs/Campaign/Switch%20To%20One%20Festive%202026/GENECO15%20Rebate%20T&Cs.pdf",
+   "what": "GENECO15 T&Cs"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Get It Fixed 24",
+   "matches_id": "geneco-get-it-fixed-24",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.5,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Bill rebate for new sign-ups (Get It Fixed 24)",
+    "value": "S$130 (first 1,300)",
+    "code": "GENECO130",
+    "expires": "2027-01-04"
+   },
+   "terms": {
+    "factsheet_date": "2026-12-01",
+    "deposit_source": "Security Deposit (see footnote 7): Dwelling Type Security Deposit Amount HDB 1 or 2 rooms S$50 HDB 3, 4 or 5 rooms / HDB Executive S$90 Executive Condominium / Condominium / Private Apartment S$120 Terrace House/ Semi- Detached House S$150 Bungalow S$220",
+    "etf_source": "Early Termination Fee (see footnote 6): Dwelling Type Early Termination Fee per remaining month HDB 1 or 2 rooms S$10 HDB 3, 4 or 5 rooms / HDB Executive S$15 Executive Condominium / Condominium / Private Apartment S$20 Terrace House/ Semi-Detached House S$40 Bungalow S$75",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://drive.google.com/file/d/1Z_-IbBp20svtH3NAT8-o7MtL7b9Hs2wp/view",
+   "evidence": "Get It Fixed 24 fact sheet (Version Date: 1/Dec/2026): Fixed Price Plan: 30.50 cents/kWh | plans page card: Get It Fixed 24 | 24 months | 30.50 | ¢/kWh (inc. GST)",
+   "confidence": "high",
+   "notes": "Plan cards read in the built-in browser; fact sheet is the file the plans page's own plan data links (genecoObj FactsheetUrl). NEW fact sheet: version date 1/Dec/2026, new file (was 165FkF_27bn2Q945tbgyenP1bcmPQIXXC dated 30/Sep/2026); rate reference GetItFixed24_20261201, genecoObj rate 0.2798 before GST x 1.09 = 30.50. Page banner: 'Get It Fixed 24, at just 30.50¢/kWh vs SP's 31.16¢/kWh'. Promo GENECO200/GENECO100 ended 30 Nov; replaced by GENECO130: T&Cs 'one-time S$ 130 Geneco Rebate', 'first 1,300 Eligible Customers', Promotion Period 1 December 2026 to 4 January 2027. Deposit and early termination text unchanged."
+  },
+  {
+   "name": "Get It Fixed 12",
+   "matches_id": "geneco-get-it-fixed-12",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Bill rebate (online sign-ups)",
+    "value": "S$15 (first 300 customers)",
+    "code": "GENECO15",
+    "expires": "2027-01-04"
+   },
+   "terms": {
+    "factsheet_date": "2026-11-17",
+    "deposit_source": "Security Deposit (see footnote 7): Dwelling Type Security Deposit Amount HDB 1 or 2 rooms S$50 HDB 3, 4 or 5 rooms / HDB Executive S$90 Executive Condominium / Condominium / Private Apartment S$120 Terrace House/ Semi- Detached House S$150 Bungalow S$220",
+    "etf_source": "Early Termination Fee (see footnote 6): Dwelling Type Early Termination Fee per remaining month HDB 1 or 2 rooms S$10 HDB 3, 4 or 5 rooms / HDB Executive S$15 Executive Condominium / Condominium / Private Apartment S$20 Terrace House/ Semi-Detached House S$40 Bungalow S$75",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://drive.google.com/file/d/1kWeRYNe34M_BbGwzet5mAzZrw9U5bdTo/view",
+   "evidence": "Get It Fixed 12 fact sheet (Version Date: 17/Nov/2026): Fixed Price Plan: 31.15 cents/kWh | plans page card: Get It Fixed 12 | 12 months | 31.15 | ¢/kWh (inc. GST)",
+   "confidence": "high",
+   "notes": "Plan cards read in the built-in browser; fact sheet is the file the plans page's own plan data links (genecoObj FactsheetUrl). GENECO15 T&Cs (re-read): first 300, Promotion Period now 2 November 2026 to 4 January 2027 (was to 31 Dec 2026)."
+  },
+  {
+   "name": "Give Us A Try",
+   "matches_id": "geneco-give-us-a-try",
+   "type": "fixed",
+   "contractMonths": 6,
+   "rate_incl_gst": 31.0,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-08-04",
+    "deposit_source": "Security Deposit (see footnote 7): Dwelling Type Security Deposit Amount HDB 1 or 2 rooms S$50 HDB 3, 4 or 5 rooms / HDB Executive S$90 Executive Condominium / Condominium / Private Apartment S$120 Terrace House/ Semi- Detached House S$150 Bungalow S$220",
+    "etf_source": "Early Termination Fee (see footnote 6): Dwelling Type Early Termination Fee per remaining month HDB 1 or 2 rooms S$10 HDB 3, 4 or 5 rooms / HDB Executive S$15 Executive Condominium / Condominium / Private Apartment S$20 Terrace House/ Semi-Detached House S$40 Bungalow S$75",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://drive.google.com/file/d/1rAbOhMarW3NZD_2AOkP6PC71F-GfYqfW/view",
+   "evidence": "Give Us A Try fact sheet (Version Date: 04/Aug/2026): Fixed Price Plan: 31.00 cents/kWh | plans page card: Give Us A Try | 6 months | 31.00 | ¢/kWh (inc. GST)",
+   "confidence": "high",
+   "notes": "Plan cards read in the built-in browser; fact sheet is the file the plans page's own plan data links (genecoObj FactsheetUrl). 'Promotion and referral codes are not applicable.'"
+  },
+  {
+   "name": "Get It 7 To 7",
+   "matches_id": "geneco-get-it-7-to-7",
+   "type": "tou",
+   "contractMonths": 24,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": {
+    "offPeak": {
+     "window": "19:00–07:00",
+     "rate_incl_gst": 27.9
+    },
+    "peak": {
+     "window": "07:00–19:00",
+     "rate_incl_gst": 32.5
+    }
+   },
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-08-24",
+    "deposit_source": "Security Deposit (see footnote 7): Dwelling Type Security Deposit Amount HDB 1 or 2 rooms S$50 HDB 3, 4 or 5 rooms / HDB Executive S$90 Executive Condominium / Condominium / Private Apartment S$120 Terrace House/ Semi-Detached House S$150 Bungalow S$220",
+    "etf_source": "Early Termination Fee (see footnote 6): Dwelling Type Early Termination Fee per remaining month HDB 1 or 2 rooms S$10 HDB 3, 4 or 5 rooms / HDB Executive S$15 Executive Condominium / Condominium / Private Apartment S$20 Terrace House/ Semi-Detached House S$40 Bungalow S$75",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://drive.google.com/file/d/1F6y3F6zOlakB_rLRIMpuoru4_e4Z6Ej9/view",
+   "evidence": "Get It 7 To 7 fact sheet (Version Date: 24/Aug/2026): Fixed Rate Plan (i) 27.90 cents per kWh from 7pm to 7am daily (ii) 32.50 cents per kWh from 7am to 7pm daily | plans page card: Get It 7 To 7 | 24 months | 7pm - 7am | 27.90 | ¢/kWh (inc. GST) | 7am - 7pm | 32.50 | ¢/kWh (inc. GST)",
+   "confidence": "high",
+   "notes": "Plan cards read in the built-in browser; fact sheet is the file the plans page's own plan data links (genecoObj FactsheetUrl). 'Promotion and referral codes are not applicable.'"
+  }
+ ],
+ "not_found": [],
+ "issues": "Get It Fixed 24 has a new fact sheet (1 Dec 2026) and a higher price, 30.50 (was 29.00).",
+ "checked_at": "2026-12-07"
+}

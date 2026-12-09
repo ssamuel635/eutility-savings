@@ -1,0 +1,380 @@
+{
+ "retailer": "PacificLight",
+ "gst_basis_on_site": "both",
+ "sources": [
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet",
+   "what": "Fact sheet index"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/06-savvy-saver-24-4-dec-2026",
+   "what": "EMA fact sheet Savvy Saver 24"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/05-savvy-saver-12-5-nov-2026",
+   "what": "EMA fact sheet Savvy Saver 12"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/9-savvy-saver-36-8-oct-2026",
+   "what": "EMA fact sheet Savvy Saver 36"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/04-sunny-side-up-12-5-nov-2026",
+   "what": "EMA fact sheet Sunny Side-Up 12"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/08-Stack-It-Up-24-4-dec-2026",
+   "what": "EMA fact sheet Stack It Up 24"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/02-easy-peasy-no-contract-7-oct-2026",
+   "what": "EMA fact sheet Easy Peasy"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/1-easy-save-no-contract-1-july-2026",
+   "what": "EMA fact sheet Easy Save"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/07-save-while-sleeping-24-8-oct-2026",
+   "what": "EMA fact sheet Save While Sleeping 24"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/03-9-to-9-no-contract-7-oct-2026",
+   "what": "EMA fact sheet 9 to 9"
+  },
+  {
+   "url": "https://www.pacificlight.com.sg/support/factsheet-detail/10-classic-60-20-aug-2026",
+   "what": "EMA fact sheet Classic 60"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Savvy Saver 24",
+   "matches_id": "pacificlight-savvy-saver-24",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.5,
+   "rate_excl_gst": 27.981,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Payback deal: S$228 rebate on 3rd-month bill (first 250)",
+    "value": "S$228",
+    "code": "GETBACK24",
+    "expires": "2026-12-31"
+   },
+   "terms": {
+    "factsheet_date": "2026-12-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow or Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): HDB 1 and 2 Room - $160 HDB 3 Room - $220 HDB 4 Room - $320 HDB 5 Room - $380 HDB Executive, Jumbo or Multi-Gen - $460 Condominium, Apartment or Shophouse - $480 Terrace - $720 Semi-Detached - $1,000 Bungalow or Penthouse - $2,000",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/06-savvy-saver-24-4-dec-2026",
+   "evidence": "Savvy Saver 24 (Fact Sheet Version Date: 4 December 2026): Fixed price plan: 30.50¢/kWh (Rate excl. 9% GST is 27.981¢/kWh)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page. NEW fact sheet dated 4 December 2026 (index now links ...-4-dec-2026; last week's page was dated 4 November 2026). Price is higher than last week. Deposit and early termination text unchanged."
+  },
+  {
+   "name": "Savvy Saver 12",
+   "matches_id": "pacificlight-savvy-saver-12",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": 28.577,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-11-05",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow or Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): HDB 1 and 2 Room - $160 HDB 3 Room - $220 HDB 4 Room - $320 HDB 5 Room - $380 HDB Executive, Jumbo or Multi-Gen - $460 Condominium, Apartment or Shophouse - $480 Terrace - $720 Semi-Detached - $1,000 Bungalow or Penthouse - $2,000",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/05-savvy-saver-12-5-nov-2026",
+   "evidence": "Savvy Saver 12 (Fact Sheet Version Date: 5 November 2026): Fixed price plan: 31.15¢/kWh (Rate excl. 9% GST is 28.577¢/kWh)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page."
+  },
+  {
+   "name": "Savvy Saver 36",
+   "matches_id": "pacificlight-savvy-saver-36",
+   "type": "fixed",
+   "contractMonths": 36,
+   "rate_incl_gst": 28.9,
+   "rate_excl_gst": 26.513,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Payback deal: S$268 rebate on 3rd-month bill (first 250)",
+    "value": "S$268",
+    "code": "GETBACK36",
+    "expires": "2026-12-31"
+   },
+   "terms": {
+    "factsheet_date": "2026-11-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow or Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): HDB 1 and 2 Room - $160 HDB 3 Room - $220 HDB 4 Room - $320 HDB 5 Room - $380 HDB Executive, Jumbo or Multi-Gen - $460 Condominium, Apartment or Shophouse - $480 Terrace - $720 Semi-Detached - $1,000 Bungalow or Penthouse - $2,000",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/9-savvy-saver-36-8-oct-2026",
+   "evidence": "Savvy Saver 36 (Fact Sheet Version Date: 4 November 2026): Fixed price plan: 28.90¢/kWh (Rate excl. 9% GST is 26.513¢/kWh)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page."
+  },
+  {
+   "name": "Sunny Side-Up 12",
+   "matches_id": "pacificlight-sunny-side-up-12",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": 28.577,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-11-05",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow or Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): HDB 1 and 2 Room - $160 HDB 3 Room - $220 HDB 4 Room - $320 HDB 5 Room - $380 HDB Executive, Jumbo or Multi-Gen - $460 Condominium, Apartment or Shophouse - $480 Terrace - $720 Semi-Detached - $1,000 Bungalow or Penthouse - $2,000",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/04-sunny-side-up-12-5-nov-2026",
+   "evidence": "Sunny Side-Up 12 (Fact Sheet Version Date: 5 November 2026): Fixed price plan: 31.15¢/kWh (Rate excl. 9% GST is 28.577¢/kWh)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page."
+  },
+  {
+   "name": "Stack It Up 24",
+   "matches_id": "pacificlight-stack-it-up-24",
+   "type": "tiered",
+   "contractMonths": 24,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": [
+    {
+     "from": 0,
+     "to": 300,
+     "rate_incl_gst": 30.8
+    },
+    {
+     "from": 300,
+     "to": 600,
+     "rate_incl_gst": 30.2
+    },
+    {
+     "from": 600,
+     "to": null,
+     "rate_incl_gst": 29.2
+    }
+   ],
+   "category": "Standard",
+   "promo": {
+    "title": "Payback deal: S$228 rebate on 3rd-month bill (first 250)",
+    "value": "S$228",
+    "code": "GETBACK24",
+    "expires": "2026-12-31"
+   },
+   "terms": {
+    "factsheet_date": "2026-12-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow or Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): HDB 1 and 2 Room - $160 HDB 3 Room - $220 HDB 4 Room - $320 HDB 5 Room - $380 HDB Executive, Jumbo or Multi-Gen - $460 Condominium, Apartment or Shophouse - $480 Terrace - $720 Semi-Detached - $1,000 Bungalow or Penthouse - $2,000",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/08-Stack-It-Up-24-4-dec-2026",
+   "evidence": "Stack It Up 24 (Fact Sheet Version Date: 4 December 2026): Fixed-price plan based on usage per billing period: (i) Stack 1 - First 300 kWh @30.80¢/kWh (ii) Stack 2 - Usage between 301 to 600 kWh @30.20¢/kWh (iii) Stack 3 - Above 600 kWh @29.20¢/kWh (Rates excl. 9% GST are 28.256¢/kWh, 27.706¢/kWh and 26.788¢/kWh respectively)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page. NEW fact sheet dated 4 December 2026 (index now links ...-4-dec-2026; last week's page was dated 4 November 2026). Price is higher than last week. Deposit and early termination text unchanged."
+  },
+  {
+   "name": "Easy Peasy",
+   "matches_id": "pacificlight-easy-peasy",
+   "type": "fixed",
+   "contractMonths": 0,
+   "rate_incl_gst": 27.0,
+   "rate_excl_gst": 24.77,
+   "discount": null,
+   "dailyCharge_incl_gst": 0.55,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-11-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow - $1,000 Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): As per Termination Charges in Electricity Contract, not applicable for Easy Peasy plan.",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/02-easy-peasy-no-contract-7-oct-2026",
+   "evidence": "Easy Peasy (Fact Sheet Version Date: 4 November 2026): Fixed price plan: 27.00¢/kWh + Daily Charge 55¢/day (Rate excl. 9% GST is 24.77¢/kWh + Daily Charge is 50¢/day)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page."
+  },
+  {
+   "name": "Easy Save",
+   "matches_id": "pacificlight-easy-save",
+   "type": "dot",
+   "contractMonths": 0,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": {
+    "value": 18,
+    "kind": "percent"
+   },
+   "dailyCharge_incl_gst": 0.55,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-11-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow - $1,000 Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): As per Termination Charges in Electricity Contract, not applicable for Easy Save plan.",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/1-easy-save-no-contract-1-july-2026",
+   "evidence": "Easy Save (Fact Sheet Version Date: 4 November 2026): Discount-off Regulated Tariff Plan: 18% Discount Off Tariff + Daily Charge 55¢/day (Rate excl. 9% GST for Daily Charge is 50¢/day)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page."
+  },
+  {
+   "name": "Save While Sleeping 24",
+   "matches_id": "pacificlight-save-while-sleeping-24",
+   "type": "tou",
+   "contractMonths": 24,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": {
+    "offPeak": {
+     "window": "23:00–07:00",
+     "rate_incl_gst": 23.0
+    },
+    "peak": {
+     "window": "07:00–23:00",
+     "rate_incl_gst": 33.0
+    }
+   },
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Payback deal: S$228 rebate on 3rd-month bill (first 250)",
+    "value": "S$228",
+    "code": "GETBACK24",
+    "expires": "2026-12-31"
+   },
+   "terms": {
+    "factsheet_date": "2026-11-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow or Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): HDB 1 and 2 Room - $160 HDB 3 Room - $220 HDB 4 Room - $320 HDB 5 Room - $380 HDB Executive, Jumbo or Multi-Gen - $460 Condominium, Apartment or Shophouse - $480 Terrace - $720 Semi-Detached - $1,000 Bungalow or Penthouse - $2,000",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/07-save-while-sleeping-24-8-oct-2026",
+   "evidence": "Save While Sleeping 24 (Fact Sheet Version Date: 4 November 2026): Peak/off-peak fixed-rate plan: (i) 33.00¢/kWh during peak periods from 7 am to 11 pm (Day) (ii) 23.00¢/kWh during off-peak periods from 11 pm to 7 am (Night) (Rates excl. 9% GST are 30.275¢/kWh and 21.10¢/kWh)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page."
+  },
+  {
+   "name": "9 to 9",
+   "matches_id": "pacificlight-9-to-9",
+   "type": "tou",
+   "contractMonths": 0,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": 1.01,
+   "tou": {
+    "offPeak": {
+     "window": "21:00–09:00",
+     "rate_incl_gst": 20.05
+    },
+    "peak": {
+     "window": "09:00–21:00",
+     "rate_incl_gst": 36.95
+    }
+   },
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-11-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow - $1,000 Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (see footnote 6): As per Termination Charges in Electricity Contract, not applicable for 9 to 9 plan.",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/03-9-to-9-no-contract-7-oct-2026",
+   "evidence": "9 to 9 (Fact Sheet Version Date: 4 November 2026): Two-tiered fixed-rate plan: (i) 36.95¢/kWh from 9 am to 9 pm; (ii) 20.05¢/kWh from 9 pm to 9 am; and Daily Charge of $1.01/day applies. (Rates excl. 9% GST are 33.899¢/kWh and 18.394¢/kWh, with a Daily Charge of 92.52¢/day)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page."
+  },
+  {
+   "name": "Classic 60",
+   "matches_id": "pacificlight-classic-60",
+   "type": "dot",
+   "contractMonths": 60,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": {
+    "value": 3,
+    "kind": "percent"
+   },
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": {
+    "title": "Prompt payment discount",
+    "value": "Extra 5% off electricity charges",
+    "code": null,
+    "expires": null
+   },
+   "terms": {
+    "factsheet_date": "2026-11-04",
+    "deposit_source": "Security Deposit (see footnote 7): HDB 1 and 2 Room - $80 HDB 3 Room - $110 HDB 4 Room - $160 HDB 5 Room - $190 HDB Executive, Jumbo or Multi-Gen - $230 Condominium, Apartment or Shophouse - $240 Terrace - $360 Semi-Detached - $500 Bungalow or Penthouse - $1,000",
+    "etf_source": "Early Termination Charge (ETC) (see footnote 6): The ETC for the Classic 60 Plan will be waived upon account closure, provided there are no outstanding bills. Otherwise, the following charges shall apply: HDB 1 and 2 Room - $160 HDB 3 Room - $220 HDB 4 Room - $320 HDB 5 Room - $380 HDB Executive, Jumbo or Multi-Gen - $460 Condominium, Apartment or Shophouse - $480 Terrace - $720 Semi-Detached - $1,000 Bungalow or Penthouse - $2,000",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://www.pacificlight.com.sg/support/factsheet-detail/10-classic-60-20-aug-2026",
+   "evidence": "Classic 60 (Fact Sheet Version Date: 4 November 2026): Discount off SP Regulated Tariff plan: Up to 8% off ( 3% off SP Regulated Tariff + 5% Prompt Payment Discount*)",
+   "confidence": "high",
+   "notes": "Read from the EMA fact sheet page. Stored as 3% off tariff as in the sheet; the extra 5% prompt payment discount depends on paying on time, so it stays in the promo/notes."
+  }
+ ],
+ "not_found": [],
+ "issues": "Savvy Saver 24 and Stack It Up 24 have new 4 Dec 2026 fact sheets with higher prices. GETBACK24/GETBACK36 fact sheet text says 'Limited to the first 250 sign-ups' (our title said 100).",
+ "checked_at": "2026-12-07"
+}
