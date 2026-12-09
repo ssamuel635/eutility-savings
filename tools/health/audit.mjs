@@ -21,16 +21,22 @@ export function findChrome() {
 }
 
 /** Audit `pages` (paths under `base`) at one screen width. Returns one result per page. */
-export async function auditPages({ base, pages, width, port = 9335, log = () => {} }) {
+export async function auditPages({ base, pages, width, log = () => {} }) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), `health-${width}-`));
-  const args = ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
+  // port 0: Chrome picks a free port and writes it to DevToolsActivePort, so a
+  // Chrome still closing from an earlier run can never answer for this one
+  const args = ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--hide-scrollbars', '--no-first-run', '--no-default-browser-check'];
   if (process.platform === 'linux') args.push('--no-sandbox', '--disable-dev-shm-usage');
   const chrome = spawn(findChrome(), [...args, 'about:blank'], { stdio: 'ignore' });
   try {
     let tabs;
     for (let i = 0; i < 80; i++) {
-      try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (tabs.find((t) => t.type === 'page')) break; } catch {}
+      try {
+        const port = fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim();
+        tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+        if (tabs.find((t) => t.type === 'page')) break;
+      } catch {}
       await sleep(250);
     }
     const page = tabs?.find((t) => t.type === 'page');
@@ -60,7 +66,10 @@ export async function auditPages({ base, pages, width, port = 9335, log = () => 
     await send('Emulation.setDeviceMetricsOverride', { width, height: mobile ? 844 : 900, deviceScaleFactor: mobile ? 3 : 1, mobile });
     await send('Page.addScriptToEvaluateOnNewDocument', { source:
       "new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});" +
-      "window.__cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true});" });
+      "window.__cls=0;window.__shifts=[];new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__cls+=e.value;" +
+      "window.__shifts.push(e.value.toFixed(3)+' at '+Math.round(e.startTime)+'ms: '+e.sources.map(x=>{const n=x.node&&(x.node.nodeType===1?x.node:x.node.parentElement);" +
+      "return n?n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(typeof n.className==='string'&&n.className.trim()?'.'+n.className.trim().split(/\\s+/)[0]:''):'?'}).join(', '))}})" +
+      ".observe({type:'layout-shift',buffered:true});" });
     const probe = fs.readFileSync(path.join(HERE, 'probe.js'), 'utf8');
 
     const results = [];
@@ -71,7 +80,7 @@ export async function auditPages({ base, pages, width, port = 9335, log = () => 
       // scroll through to trigger lazy content and reveal animations, then back to the top
       await evaluate('(async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}scrollTo(0,0)})()');
       await sleep(1200);
-      const nav = await evaluate("(()=>({lcp:Math.round(window.__lcp||0),cls:+(window.__cls||0).toFixed(3)}))()");
+      const nav = await evaluate("(()=>({lcp:Math.round(window.__lcp||0),cls:+(window.__cls||0).toFixed(3),shifts:(window.__shifts||[]).slice(0,5)}))()");
       const dom = (await evaluate(probe)) || {};
       const responses = Object.values(cur.res);
       cur.bad = responses.filter((r) => r.status >= 400).map((r) => `${r.status} ${r.url.replace(base, '/')}`);

@@ -32,7 +32,7 @@ export function pageProblems(r) {
   const d = r.dom || {};
   for (const e of r.errors || []) add('error', e);
   for (const b of r.bad || []) add('bad-response', b);
-  if ((r.cls || 0) > CLS_LIMIT) add('layout-shift', `score ${r.cls}`, '');
+  if ((r.cls || 0) > CLS_LIMIT) add('layout-shift', `score ${r.cls}` + (r.shifts?.length ? ` (moved: ${r.shifts.join('; ')})` : ''), '');
   if (d.overflow) add('sideways-scroll', `page is ${d.overflow}px wide`, '');
   for (const i of d.imgNoAlt || []) add('image-no-alt', i);
   for (const u of d.unnamed || []) add('unnamed-control', u);

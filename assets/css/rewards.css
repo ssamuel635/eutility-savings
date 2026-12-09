@@ -10,6 +10,9 @@
 .draw-app { min-height: 320px; }
 /* The draw and its rules load after the page: keep the footer below the fold until they arrive, so it doesn't flash up and jump away. */
 .draw-main { min-height: 100vh; }
+/* The rules are filled in at the same moment as the draw above them. Until then, keep the (empty) rules
+   section invisible: on a slow phone it would otherwise show half way up the screen and jump down. */
+#rules:has(#draw-rules:empty) { visibility: hidden; }
 .draw-sample { display: inline-block; justify-self: start; margin: 0; padding: 6px 12px; border: 1px dashed var(--orange-aa);
   color: var(--orange-aa); background: var(--orange-tint); font-size: 14px; font-weight: 600; border-radius: var(--radius-xs); }
 
