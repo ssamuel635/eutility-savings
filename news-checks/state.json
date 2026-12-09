@@ -55,19 +55,5 @@
   "Senoko Energy Supply Pte Ltd",
   "Tuas Power Supply Pte Ltd"
  ],
- "pending": {
-  "db08905345ea": {
-   "id": "db08905345ea",
-   "title": "CNA Explains: What is biomass and why can it pose an explosion risk?",
-   "url": "https://www.channelnewsasia.com/singapore/cna-explains-biomass-explosion-risk-6611166",
-   "date": "2026-12-07",
-   "source": "CNA",
-   "source_key": "cna",
-   "kind": "news",
-   "snippet": "Biomass, organic material derived from plants and animals, is used in Singapore to generate electricity and produce steam for industries. Under certain conditions, however, it can catch fire or explode.",
-   "keywords": [
-    "electricity"
-   ]
-  }
- }
+ "pending": {}
 }
