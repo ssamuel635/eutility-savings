@@ -1,0 +1,84 @@
+# Price check, daily reminder. Reads only; never changes prices or the site.
+#
+# The Monday price check runs on the PC and pushes its run folder and
+# price-checks/runs.csv. This workflow runs tools/price_check/alerts.py on the site
+# branch and keeps two GitHub issues up to date (GitHub emails the repo owner):
+#   "Price check waiting for approval"  opened when a run with changes arrives,
+#                                       a reminder comment each day from day 2,
+#                                       closed once the approval is pushed
+#   "Price check didn't run"            no run on GitHub for more than 8 days
+#
+# Scheduled workflows only run from the default branch (main), so this file must
+# be on main; it always reads the site branch (repo variable SITE_BRANCH, default
+# feature/app-crm-v2). Pushes to price-checks/ on the site branch also run it.
+name: Price check (reminder)
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # 01:30 UTC = 09:30 Singapore
+  push:
+    paths:
+      - "price-checks/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: price-alerts
+  cancel-in-progress: false
+
+env:
+  SITE_BRANCH: ${{ vars.SITE_BRANCH || 'feature/app-crm-v2' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SITE_BRANCH }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Open, refresh or close the reminder issues
+        run: |
+          python tools/price_check/alerts.py > "$RUNNER_TEMP/alerts.json"
+          a="$RUNNER_TEMP/alerts.json"
+          owner="@${{ github.repository_owner }}"
+          gh label create price-approval --color C2410C --description "Price check waiting for approval" --force
+          gh label create price-check-missing --color B42318 --description "The weekly price check didn't arrive" --force
+
+          # issue <label> <title> <body-file> <should be open: 1|0> <comment when refreshed, or "">
+          issue() {
+            num=$(gh issue list --state open --label "$1" --json number --jq '.[0].number // empty')
+            if [ "$4" = 1 ]; then
+              if [ -z "$num" ]; then
+                printf '%s\n\n%s\n' "$owner" "$(cat "$3")" > "$3.new"
+                gh issue create --title "$2" --label "$1" --body-file "$3.new"
+              else
+                gh issue edit "$num" --title "$2" --body-file "$3"
+                [ -n "$5" ] && gh issue comment "$num" --body "$owner $5"
+              fi
+            elif [ -n "$num" ]; then
+              gh issue close "$num" --comment "All clear: the $(jq -r .run "$a") run has no changes waiting."
+            fi
+            return 0
+          }
+
+          jq -r .waiting_md "$a" > "$RUNNER_TEMP/waiting.md"
+          jq -r .missing_md "$a" > "$RUNNER_TEMP/missing.md"
+          run=$(jq -r .run "$a"); waiting=$(jq .waiting "$a"); age=$(jq '.age_days // 0' "$a"); missing=$(jq .missing "$a")
+          # remind once a day (the scheduled run) from the second day on, not on every push
+          note=""
+          if [ "${{ github.event_name }}" = schedule ] && [ "$age" -ge 2 ]; then
+            note="Reminder: the $run price check is still waiting for approval ($age days)."
+          fi
+          issue price-approval "Price check waiting for approval ($run)" "$RUNNER_TEMP/waiting.md" "$([ "$waiting" -gt 0 ] && echo 1 || echo 0)" "$note"
+          issue price-check-missing "Price check didn't run" "$RUNNER_TEMP/missing.md" "$([ "$missing" = true ] && echo 1 || echo 0)" ""
+          echo "Run $run: $waiting change(s) waiting, $age day(s) old. Missing: $missing."

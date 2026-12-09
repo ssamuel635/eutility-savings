@@ -73,6 +73,15 @@ connected to GitHub: the Action deploys with a Vercel token.
 4. **Alerts** — GitHub issues, which GitHub emails: "Market news waiting for
    review" while headlines wait, and "Market news sources failing" when a source
    fails 3 runs running. Both close themselves when cleared.
+5. **Price check reminder** (since 9 Dec 2026) — `.github/workflows/price-alerts.yml`,
+   daily 09:30 SGT and on every push to `price-checks/`. The Monday task on the
+   PC pushes its run folder; `tools/price_check/alerts.py` then keeps "Price check
+   waiting for approval" and "Price check didn't run" issues up to date.
+6. **Site health** (since 9 Dec 2026) — `.github/workflows/health.yml`, Mondays
+   10:00 SGT. `tools/health/run.mjs` checks all pages in headless Chrome at 390px
+   and 1280px, saves `health-checks/<date>.json`, and keeps one "Site health
+   problems" issue up to date. Known false alarms go in `tools/health/ignore.json`
+   with a reason. Run it on the PC with `node tools/health/run.mjs --no-save`.
 
 **Before deploying from this PC, `git pull`.** The Action commits published
 news to the site branch; deploying an older copy from here would take it down.

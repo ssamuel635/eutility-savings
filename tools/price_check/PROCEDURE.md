@@ -168,10 +168,21 @@ are added to the sheet by hand.
 (coverage, changes, blocked, double-checked). apply.py adds who approved, how much, and when it
 went live. Together they show how reliable the agent is over time.
 
-Tests: `python3 tools/price_check/test_compare.py`, `test_terms.py`, `test_runlog.py`, `test_collect.py` and `test_review_server.py`
+Tests: `python3 tools/price_check/test_compare.py`, `test_terms.py`, `test_runlog.py`, `test_collect.py`, `test_review_server.py` and `test_alerts.py`
 
 ## Weekly schedule
 
 A scheduled Claude task runs Steps 1, 1b and 2 every Monday at 9:00am Singapore time. It runs on
 the PC where the task was set up, so it only fires while that PC is on and the Claude app is open.
 It never applies anything. It ends by giving the report's location and a short summary.
+Since 9 Dec 2026 it also commits and pushes **only** the run folder and `runs.csv`, so GitHub can see it.
+
+## Approval reminder
+
+`.github/workflows/price-alerts.yml` runs `tools/price_check/alerts.py` every day at 9:30am and on
+every push to `price-checks/`. It keeps two GitHub issues up to date, and GitHub emails them:
+- **Price check waiting for approval**: opens when a pushed run has changes nobody has approved,
+  adds a reminder comment each day from day 2, and closes once the approval is pushed.
+- **Price check didn't run**: no run on GitHub for more than 8 days.
+
+Tests: `python3 tools/price_check/test_alerts.py`

@@ -1,0 +1,84 @@
+# Site health, weekly. Reads only; never changes the site.
+#
+# Runs tools/health/run.mjs on the site branch: starts the site locally, opens all
+# 22 pages in headless Chrome at phone (390px) and desktop (1280px) width, and checks
+# for script errors, failed files, page jumps (layout shift), sideways scrolling,
+# faint text, missing labels and alt text, small tap targets and broken links.
+# Known false alarms are in tools/health/ignore.json. Each run is saved in
+# health-checks/<date>.json and compared with the last one.
+#
+# Alert: one GitHub issue, "Site health problems" (GitHub emails the repo owner).
+# It opens when problems are found, gets a comment when new ones turn up, and
+# closes by itself when a run is clean.
+#
+# Scheduled workflows only run from the default branch (main), so this file must
+# be on main; it always works on the site branch (repo variable SITE_BRANCH,
+# default feature/app-crm-v2).
+name: Site health (weekly)
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Mondays 02:00 UTC = 10:00 Singapore
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: site-content # commits to the site branch, one job at a time (same group as news and publish)
+  cancel-in-progress: false
+
+env:
+  SITE_BRANCH: ${{ vars.SITE_BRANCH || 'feature/app-crm-v2' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SITE_BRANCH }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Check every page
+        run: node tools/health/run.mjs > "$RUNNER_TEMP/health.json"
+
+      - name: Save the run
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add health-checks
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Site health: $(jq -r .date "$RUNNER_TEMP/health.json"), $(jq .problems "$RUNNER_TEMP/health.json") problem(s)"
+          git pull --rebase origin "$SITE_BRANCH"
+          git push origin "HEAD:$SITE_BRANCH"
+
+      - name: Open, refresh or close the alert issue
+        run: |
+          h="$RUNNER_TEMP/health.json"
+          owner="@${{ github.repository_owner }}"
+          gh label create site-health --color 160F33 --description "The weekly site health check found problems" --force
+          jq -r .issue_md "$h" > "$RUNNER_TEMP/health.md"
+          problems=$(jq .problems "$h"); added=$(jq .added "$h"); date=$(jq -r .date "$h")
+          num=$(gh issue list --state open --label site-health --json number --jq '.[0].number // empty')
+          if [ "$problems" -gt 0 ]; then
+            if [ -z "$num" ]; then
+              printf '%s\n\n%s\n' "$owner" "$(cat "$RUNNER_TEMP/health.md")" > "$RUNNER_TEMP/health.new.md"
+              gh issue create --title "Site health problems" --label site-health --body-file "$RUNNER_TEMP/health.new.md"
+            else
+              gh issue edit "$num" --body-file "$RUNNER_TEMP/health.md"
+              [ "$added" -gt 0 ] && gh issue comment "$num" --body "$owner $added new problem(s) in the $date check."
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All clear in the $date check."
+          fi
+          echo "$problems problem(s), $added new."
