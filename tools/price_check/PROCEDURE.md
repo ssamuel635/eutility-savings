@@ -186,3 +186,30 @@ every push to `price-checks/`. It keeps two GitHub issues up to date, and GitHub
 - **Price check didn't run**: no run on GitHub for more than 8 days.
 
 Tests: `python3 tools/price_check/test_alerts.py`
+
+## SP Group tariff day (every quarter)
+
+SP Group sets a new tariff for January, April, July and October, usually announced in the
+last days of the quarter before. Every saving on the site is measured against it.
+
+How it flows: SP's tariff page says e.g. "ELECTRICITY TARIFF (wef 1 Jan - 31 Mar 27)". The
+price check reads the rate **and** that period (`tariff_period.py`). If either differs from the
+site, the SP Group row shows as a change; it is high impact, so it needs a second read. On
+approval, apply.py writes the rate (column G) and the period (column F, "Time / Usage", e.g.
+"1 Jan 2027 – 31 Mar 2027") into the sheet, and build_data.py labels the site from that period.
+A rebuild after the period has ended keeps the old label and prints a warning; it never
+relabels the old rate as the new quarter (rehearsed 11 Dec 2026).
+
+Checklist:
+1. When SP announces (watch the market news and SP's tariff page from about 25 Dec / 25 Mar /
+   25 Jun / 25 Sep), run the price check by hand that day instead of waiting for Monday.
+2. In the report, the SP Group row should show the new rate **and** "Tariff period: Oct–Dec 2026
+   → Jan–Mar 2027". Do its second read (SP's press release), then approve.
+3. Apply, rebuild, `npm run seo`, `npm test`, deploy (Step 3 above).
+4. On the live site: the tariff page title shows the new quarter and rate, and the home page
+   examples have changed.
+5. Tell FXMedia the new tariff: the chatbot works out its own savings.
+6. Mention it in that day's update to Kenneth.
+
+If `build_data.py` prints "SP Group's tariff period ended", the new tariff hasn't been applied yet:
+start at step 1.

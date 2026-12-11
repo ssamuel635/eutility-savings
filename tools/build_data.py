@@ -10,11 +10,13 @@ Usage:
 
   --rates-date  the date the retailer rates in the sheet were checked (shown on the
                 site as "rates as at ..."). Defaults to today.
-  --as-of       the date used to drop promotions that have already ended and to
-                label the SP Group tariff quarter. Defaults to today.
+  --as-of       the date used to drop promotions that have already ended (and to
+                label the tariff quarter only if the SP row has no period). Defaults to today.
 
-Every quarter: update the SP Group "Regulated Tariff" row (rate INCLUDING GST) when
-SP Group announces the new tariff, then re-run this script.
+Every quarter: update the SP Group "Regulated Tariff" row (rate INCLUDING GST, and its
+period in the "Time / Usage" column, e.g. "1 Jan 2027 – 31 Mar 2027") when SP Group
+announces the new tariff, then re-run this script. The weekly price check does both on
+approval. The site's tariff label ("Oct–Dec 2026") comes from that period, not from the date.
 Promotions whose Expiry Date has passed are left out automatically (the site also
 hides them at runtime once they end).
 
@@ -29,12 +31,15 @@ Rows sharing Retailer + Plan Name are merged (Time-of-Use and Tiered plans use o
 import argparse
 import json
 import re
+import sys
 from datetime import date, datetime
 from pathlib import Path
 
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "price_check"))
+from tariff_period import parse_period, period_label, quarter_label  # noqa: E402
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("sheet", nargs="?", default=str(ROOT / "data" / "price-comparison-sheet.xlsx"))
 ap.add_argument("--rates-date", default=None, help="YYYY-MM-DD the rates were checked (default: today)")
@@ -73,9 +78,17 @@ def sgd(v):
     return re.sub(r"(?<![A-Za-z])\$(?=\d)", "S$", v)
 
 
-def tariff_period(d):
-    q = (d.month - 1) // 3
-    return f"{MONTHS[q * 3]}–{MONTHS[q * 3 + 2]} {d.year}"
+def tariff_period(text):
+    """The site's tariff label, from the period in the SP Group row; warns when it's missing or over."""
+    period = parse_period(text)
+    if not period:
+        print(f"  WARNING: the SP Group row has no tariff period in 'Time / Usage' (found {text!r}); "
+              f"labelled by date as {quarter_label(AS_OF)}.")
+        return quarter_label(AS_OF)
+    if AS_OF > period[1]:
+        print(f"  WARNING: SP Group's tariff period ended on {period[1].isoformat()}. "
+              "Check SP Group's tariff page for the new rate and run the price check.")
+    return period_label(*period)
 
 DASHES = {"—", "-", "–", "", None}
 
@@ -144,6 +157,7 @@ def main():
     rows = list(ws.iter_rows(min_row=2, values_only=True))
 
     plans, order = {}, []
+    sp_period = None
     for r in rows:
         retailer, name = clean(r[0]), clean(r[1])
         if not retailer or not name or str(retailer).startswith("*"):
@@ -185,6 +199,8 @@ def main():
             order.append(key)
         p = plans[key]
 
+        if kind == "regulated":
+            sp_period = window
         if kind in ("fixed", "regulated"):
             p["rate"] = rate
         elif kind == "dot":
@@ -246,7 +262,7 @@ def main():
         "generated": date.today().isoformat(),
         "ratesAsAt": RATES_DATE.isoformat(),
         "regulatedTariff": tariff,           # SP Group household tariff, cents/kWh incl. GST
-        "tariffPeriod": tariff_period(AS_OF),
+        "tariffPeriod": tariff_period(sp_period),
         "planCount": len(market),             # plans a customer can actually pick
         "retailerCount": len({p["retailer"] for p in market}),
     }

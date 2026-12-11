@@ -93,7 +93,9 @@ test('compare: user already on cheapest plan', () => {
 test('SME tiers and aggregation', () => {
   assert.equal(smeTierFor(1500).tier.label, 'Starter');
   assert.equal(smeTierFor(12000).tier.label, 'Silver');
-  const est = smeEstimate([{ name: 'A', kwh: 4200 }, { name: 'B', kwh: 2000 }, { name: 'C', kwh: '' }]);
+  // A fixed tariff well above every plan, so this checks the maths, not this quarter's prices
+  // (with the live tariff, a quarter where SP's tariff falls would fail the test and block the deploy).
+  const est = smeEstimate([{ name: 'A', kwh: 4200 }, { name: 'B', kwh: 2000 }, { name: 'C', kwh: '' }], { tariff: 40 });
   assert.equal(est.siteCount, 2);
   assert.equal(est.totalKwh, 6200);
   assert.equal(est.tier.label, 'Bronze');

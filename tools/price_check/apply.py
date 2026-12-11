@@ -149,6 +149,8 @@ def main():
             ws.cell(rows[0], 8).value = f"{v}*" if d["kind"] == "cents" else v
         elif p.get("rate") is not None:
             ws.cell(rows[0], 7).value = p["rate"]
+        if p.get("period"):  # SP Group: the tariff's period, e.g. "1 Jan 2027 – 31 Mar 2027" (Time / Usage column)
+            ws.cell(rows[0], 6).value = p["period"]
         log.append(f"updated: {x['plan']} — " + "; ".join(f"{f}: {o} → {n}" for f, o, n in x["changes"]))
 
     # Contract terms: the approved deposit / ETF wording goes into columns J and K

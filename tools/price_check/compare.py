@@ -22,6 +22,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from tariff_period import parse_period, period_label, period_text  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 TYPICAL_KWH = 450          # HDB 4-room-ish, the site's default
 OFFPEAK_SHARE = 0.30       # same default as the website
@@ -120,6 +123,17 @@ def price_changes(cur, new):
     if new["contractMonths"] is not None and (cur.get("contractMonths") or 0) != (new["contractMonths"] or 0):
         out.append(("Contract (months)", cur.get("contractMonths") or 0, new["contractMonths"]))
     return out
+
+
+def tariff_period_change(pl, meta):
+    """SP Group only: (change, sheet text) when SP's stated period differs from the site's label.
+    A new quarter at the same rate still needs approving, or the label would stay on the old quarter."""
+    found = parse_period(pl.get("evidence")) or parse_period(pl.get("notes"))
+    if not found:
+        return None, None
+    new_label = period_label(*found)
+    change = ("Tariff period", meta.get("tariffPeriod"), new_label) if new_label != meta.get("tariffPeriod") else None
+    return change, period_text(*found)
 
 
 def has_price(new):
@@ -271,6 +285,11 @@ def compare(run_dir):
                              "old_bill": monthly(cur, tariff_now), "new_bill": None})
             else:
                 ch = price_changes(cur, new)
+                period = None
+                if cur["pricingType"] == "regulated":
+                    period_ch, period = tariff_period_change(pl, meta)
+                    if period_ch:
+                        ch.append(period_ch)
                 merged = {**cur, **{k: v for k, v in new.items() if v is not None}}
                 merged["pricingType"] = cur["pricingType"]
                 if new["tou"] and cur.get("tou", {}).get("weekendOffPeak"):
@@ -287,7 +306,8 @@ def compare(run_dir):
                 rows.append({"kind": kind, "retailer": r, "plan": cur["name"], "id": pid, "changes": ch,
                              "confidence": pl.get("confidence"), "source": pl.get("source_url"), "notes": pl.get("notes", ""),
                              "old_bill": monthly(cur, tariff_now), "new_bill": monthly(merged, tariff_new), "trust": trust,
-                             "proposed": {k: merged.get(k) for k in ("rate", "discount", "dailyCharge", "tou", "tiers", "contractMonths")}})
+                             "proposed": {**{k: merged.get(k) for k in ("rate", "discount", "dailyCharge", "tou", "tiers", "contractMonths")},
+                                          **({"period": period} if period else {})}})
             # promotions (a file without a "promo" field didn't read them: collect.py)
             old_p = cur.get("promo")
             if "promo" in pl and promo_key(old_p) != promo_key(pl.get("promo")):
