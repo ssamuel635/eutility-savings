@@ -2,11 +2,11 @@
 // Source: price-comparison-sheet.xlsx
 export const META = {
   "source": "price-comparison-sheet.xlsx",
-  "generated": "2026-12-09",
-  "ratesAsAt": "2026-12-07",
+  "generated": "2026-12-14",
+  "ratesAsAt": "2026-12-14",
   "regulatedTariff": 31.16,
   "tariffPeriod": "Oct–Dec 2026",
-  "planCount": 32,
+  "planCount": 31,
   "retailerCount": 6
 };
 
@@ -556,32 +556,6 @@ export const PLANS = [
       "code": "ONLINE",
       "conditions": null,
       "value": "S$200",
-      "expires": "2027-01-10"
-    },
-    "notes": []
-  },
-  {
-    "id": "tuas-power-powerfix-25-g",
-    "retailer": "Tuas Power",
-    "name": "PowerFIX 25 G+",
-    "category": "Green",
-    "pricingType": "fixed",
-    "pricingLabel": "Fixed",
-    "contractMonths": 25,
-    "rate": 32.7,
-    "discount": null,
-    "dailyCharge": 0.0,
-    "tou": null,
-    "tiers": null,
-    "deposit": "None if you already have an SP Services account. Otherwise you pay a deposit of 65% of the amount SP Services sets, collected by SP Services.",
-    "etf": "S$200 flat (all Tuas Power residential plans)",
-    "source": "Tuas Power",
-    "available": true,
-    "promo": {
-      "title": "Bill rebate",
-      "code": "ONGREEN",
-      "conditions": null,
-      "value": "S$120",
       "expires": "2027-01-10"
     },
     "notes": []

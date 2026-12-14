@@ -1,0 +1,109 @@
+{
+ "retailer": "Geneco",
+ "checked_at": "2026-12-14",
+ "gst_basis_on_site": "both",
+ "method": "script (tools/price_check/collect.py)",
+ "sources": [
+  {
+   "url": "https://www.geneco.sg/residential/electricity-plans",
+   "what": "Electricity plans page: the plan and rate data its plan cards are built from"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Get It Fixed 12",
+   "matches_id": "geneco-get-it-fixed-12",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": 28.58,
+   "discount": null,
+   "dailyCharge_incl_gst": null,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "source_url": "https://www.geneco.sg/residential/electricity-plans",
+   "evidence": "Get It Fixed 12 (12 months), GetItFixed12_20261117 FXTRFALLDAY, GSTRate 1.09: Rate 0.2858 (28.58¢ before GST) -> 31.15¢/kWh (inc. GST) on the plan card",
+   "confidence": "high",
+   "notes": "Read by script.",
+   "terms": {
+    "factsheet_date": "2026-11-17",
+    "changed": false
+   }
+  },
+  {
+   "name": "Get It Fixed 24",
+   "matches_id": "geneco-get-it-fixed-24",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.5,
+   "rate_excl_gst": 27.98,
+   "discount": null,
+   "dailyCharge_incl_gst": null,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "source_url": "https://www.geneco.sg/residential/electricity-plans",
+   "evidence": "Get It Fixed 24 (24 months), GetItFixed24_20261201 FXTRFALLDAY, GSTRate 1.09: Rate 0.2798 (27.98¢ before GST) -> 30.50¢/kWh (inc. GST) on the plan card",
+   "confidence": "high",
+   "notes": "Read by script.",
+   "terms": {
+    "factsheet_date": "2026-12-01",
+    "changed": false
+   }
+  },
+  {
+   "name": "Give Us A Try",
+   "matches_id": "geneco-give-us-a-try",
+   "type": "fixed",
+   "contractMonths": 6,
+   "rate_incl_gst": 31.0,
+   "rate_excl_gst": 28.44,
+   "discount": null,
+   "dailyCharge_incl_gst": null,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "source_url": "https://www.geneco.sg/residential/electricity-plans",
+   "evidence": "Give Us A Try (6 months), GiveUsATry_20260804 FXTRFALLDAY, GSTRate 1.09: Rate 0.2844 (28.44¢ before GST) -> 31.00¢/kWh (inc. GST) on the plan card",
+   "confidence": "high",
+   "notes": "Read by script.",
+   "terms": {
+    "factsheet_date": "2026-08-04",
+    "changed": false
+   }
+  },
+  {
+   "name": "Get It 7 To 7",
+   "matches_id": "geneco-get-it-7-to-7",
+   "type": "tou",
+   "contractMonths": 24,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": null,
+   "tou": {
+    "peak": {
+     "window": "07:00–19:00",
+     "rate_incl_gst": 32.5
+    },
+    "offPeak": {
+     "window": "19:00–07:00",
+     "rate_incl_gst": 27.9
+    }
+   },
+   "tiers": null,
+   "category": "Standard",
+   "source_url": "https://www.geneco.sg/residential/electricity-plans",
+   "evidence": "Get It 7 To 7 (24 months), GetIt7To7_20260824 FXTRF2TIER, GSTRate 1.09: PRate 0.2982 -> 32.50¢/kWh (inc. GST) peak; OPRate 0.256 -> 27.90¢/kWh (inc. GST) off-peak",
+   "confidence": "high",
+   "notes": "Read by script. Peak and off-peak hours aren't in Geneco's data: kept from our sheet.",
+   "terms": {
+    "factsheet_date": "2026-08-24",
+    "changed": false
+   }
+  }
+ ],
+ "not_found": [],
+ "issues": ""
+}

@@ -1,0 +1,71 @@
+{
+ "retailer": "Sembcorp Power",
+ "gst_basis_on_site": "both",
+ "sources": [
+  {
+   "url": "https://sembcorppower.com/price-plan",
+   "what": "Price plan page (built-in browser)"
+  },
+  {
+   "url": "https://azsgpoemstrpublicprod.blob.core.windows.net/priceplandocuments/",
+   "what": "Fact sheet PDFs linked from the cards"
+  }
+ ],
+ "plans": [
+  {
+   "name": "24M Fixed Price Plan",
+   "matches_id": "sembcorp-power-24m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.9,
+   "rate_excl_gst": 28.35,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-10-23",
+    "deposit_source": "For new Sembcorp Customer, you are not required to pay Security Deposit during your application. If you are a non-existing Customer with SP Services Ltd, the Security Deposit will be collected in your first consolidated invoice, amount determined by SP Services Ltd. For existing Customer with SP Services Ltd, you are not required to provide additional Security Deposit.",
+    "etf_source": "Early Termination Charge (“ETC”): ETC = Termination Rate x Unexpired Months i) Termination Rate for each Household Type as shown below ii) Unexpired Months refers to the number of months (inclusive of month at the date of termination) between the date of termination and the date the Contract Term would otherwise have expired. [per-household Termination Rate table is an image in the fact sheet]",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://sembcorppower.com/price-plan",
+   "evidence": "24M Fixed Price Plan | 24 Month | 30.90c/kWh | -(w/ GST)- | Fact Sheet | 28.35cents/kWh (w/o GST) | fact sheet (Version Date: 23 Oct 2026): Fixed Price Plan: 30.90 cents/kWh (after GST)",
+   "confidence": "high",
+   "notes": "Card read in the built-in browser on 14 Dec 2026 (page loads plans from /api/PricePlan/GetFilteredPricePlans); fact sheet PPC-169%20Factsheet-24M_New_FixedPrice_C28348623853211_202610232203.pdf re-downloaded and its text read: rate agrees, version date unchanged (same file as the last two weeks). ETF per-household Termination Rate table is an image in the PDF and was not re-viewed; file unchanged. No promotion shown on the card."
+  },
+  {
+   "name": "12M Fixed Price Plan",
+   "matches_id": "sembcorp-power-12m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": 28.58,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": {
+    "factsheet_date": "2026-10-21",
+    "deposit_source": "For new Sembcorp Customer, you are not required to pay Security Deposit during your application. If you are a non-existing Customer with SP Services Ltd, the Security Deposit will be collected in your first consolidated invoice, amount determined by SP Services Ltd. For existing Customer with SP Services Ltd, you are not required to provide additional Security Deposit.",
+    "etf_source": "Early Termination Charge (“ETC”): ETC = Termination Rate x Unexpired Months i) Termination Rate for each Household Type as shown below ii) Unexpired Months refers to the number of months (inclusive of month at the date of termination) between the date of termination and the date the Contract Term would otherwise have expired. [per-household Termination Rate table is an image in the fact sheet]",
+    "changed": false,
+    "deposit": null,
+    "etf": null
+   },
+   "source_url": "https://sembcorppower.com/price-plan",
+   "evidence": "12M Fixed Price Plan | 12 Month | 31.15c/kWh | -(w/ GST)- | Fact Sheet | 28.58cents/kWh (w/o GST) | fact sheet (Version Date: 21 Oct 2026): Fixed Price Plan: 31.15 cents/kWh (after GST)",
+   "confidence": "high",
+   "notes": "Card read in the built-in browser on 14 Dec 2026 (page loads plans from /api/PricePlan/GetFilteredPricePlans); fact sheet PPC-169%20Factsheet-12M_New_FixedPrice_C285779816513761_202610213531.pdf re-downloaded and its text read: rate agrees, version date unchanged (same file as the last two weeks). ETF per-household Termination Rate table is an image in the PDF and was not re-viewed; file unchanged. No promotion shown on the card."
+  }
+ ],
+ "not_found": [],
+ "issues": "",
+ "checked_at": "2026-12-14"
+}
