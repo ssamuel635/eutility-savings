@@ -95,7 +95,7 @@ function panel() {
   }
   if (s.step === 1) {
     return `
-      ${field('sw-name', 'Full name', s.fullName, { autocomplete: 'name', placeholder: 'As per NRIC' })}
+      ${field('sw-name', 'Full name', s.fullName, { autocomplete: 'name', placeholder: 'As per your SP Services account' })}
       ${field('sw-email', 'Email', s.email, { type: 'email', autocomplete: 'email', placeholder: 'you@example.com' })}
       ${field('sw-address', 'Address', s.address, { autocomplete: 'street-address', placeholder: 'e.g. Blk 123 Tampines St 11 #08-45' })}
       ${field('sw-postal', 'Postal code', s.postal, { inputmode: 'numeric', autocomplete: 'postal-code', placeholder: '521123' })}
