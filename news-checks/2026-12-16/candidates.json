@@ -1,6 +1,6 @@
 {
  "run": "2026-12-16",
- "collected_at": "2026-12-16T03:45:41+08:00",
+ "collected_at": "2026-12-16T19:52:44+08:00",
  "days": 7,
  "sources": [
   {
@@ -22,14 +22,14 @@
    "source": "The Straits Times",
    "kind": "news",
    "url": "https://www.straitstimes.com/news/singapore/rss.xml",
-   "read": 46,
+   "read": 42,
    "error": ""
   },
   {
    "source": "The Business Times",
    "kind": "news",
    "url": "https://www.businesstimes.com.sg/rss/singapore",
-   "read": 36,
+   "read": 34,
    "error": ""
   },
   {
