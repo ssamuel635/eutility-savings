@@ -24,9 +24,11 @@ const context = document.getElementById('switch-context');
 const STEPS = ['Your number', 'Your details', 'Confirm'];
 // Claireen (fulfilment), 17 Dec: pick the current retailer from a list.
 const RETAILERS = [...new Set(AVAILABLE_PLANS.map((p) => p.retailer))].sort((a, b) => (a === 'SP Group' ? -1 : b === 'SP Group' ? 1 : a.localeCompare(b)));
+// Claireen, 17 Dec; FXMedia's sign-up has sp_account_holder since 21 Dec.
+const HOLDER = ['Yes', 'No'];
 const s = {
   step: 0, phone: '', code: '', codeToken: '', demoCode: '', verifiedToken: '', unitTypes: [],
-  fullName: '', email: '', block: '', street: '', unit: '', postal: '', currentRetailer: RETAILERS.includes(current.retailer) ? current.retailer : '', unitType: '', spAccount: '', terms: false, contact: false,
+  accountHolder: '', fullName: '', email: '', block: '', street: '', unit: '', postal: '', currentRetailer: RETAILERS.includes(current.retailer) ? current.retailer : '', unitType: '', spAccount: '', terms: false, contact: false,
   fx: null, promoCode: '', busy: false, done: null,
 };
 
@@ -97,6 +99,14 @@ function panel() {
   }
   if (s.step === 1) {
     return `
+      <div class="field">
+        <label class="field__label" for="sw-holder">Are you the SP account holder?</label>
+        <select class="select" id="sw-holder" aria-describedby="sw-holder-err">
+          <option value="">Choose…</option>
+          ${HOLDER.map((h) => `<option${h === s.accountHolder ? ' selected' : ''}>${h}</option>`).join('')}
+        </select>
+        <p class="field__error" id="sw-holder-err" hidden></p>
+      </div>
       ${field('sw-name', 'Account holder name', s.fullName, { autocomplete: 'name', placeholder: 'As per your SP Services account name' })}
       ${field('sw-email', 'Email', s.email, { type: 'email', autocomplete: 'email', placeholder: 'you@example.com' })}
       <div class="field-row field-row--2">
@@ -142,6 +152,7 @@ function panel() {
       ${p.monthly != null ? `<div><span>Estimated bill</span><span>${fmtMoney(p.monthly, 2)} a month</span></div>` : ''}
       ${Math.round(p.savingYearly) >= 1 ? `<div><span>Estimated saving</span><span>${fmtMoney(p.savingYearly)} a year vs your current plan</span></div>` : ''}
       <div><span>Name</span><span>${esc(s.fullName)}</span></div>
+      <div><span>SP account holder</span><span>${esc(s.accountHolder)}</span></div>
       <div><span>Address</span><span>${esc(`${address()}, Singapore ${s.postal}`)}</span></div>
       <div><span>Current retailer</span><span>${esc(s.currentRetailer)}</span></div>
     </div>
@@ -187,6 +198,7 @@ function wire() {
   bind('sw-phone', 'phone'); bind('sw-code', 'code'); bind('sw-name', 'fullName'); bind('sw-email', 'email');
   bind('sw-block', 'block'); bind('sw-street', 'street'); bind('sw-unitno', 'unit'); bind('sw-postal', 'postal');
   card.querySelector('#sw-retailer')?.addEventListener('change', (e) => { s.currentRetailer = e.target.value; });
+  card.querySelector('#sw-holder')?.addEventListener('change', (e) => { s.accountHolder = e.target.value; });
   bind('sw-account', 'spAccount'); bind('sw-promo', 'promoCode');
   card.querySelector('#sw-unit')?.addEventListener('change', (e) => { s.unitType = e.target.value; });
   card.querySelector('#sw-terms')?.addEventListener('change', (e) => { s.terms = e.target.checked; });
@@ -206,7 +218,7 @@ function wireFallback(root) {
 /** One line for FXMedia's single address field, e.g. "Blk 123 Tampines Street 11 #08-45". */
 const address = () => [s.block, s.street, s.unit].map((x) => x.trim()).filter(Boolean).join(' ');
 
-const FIELD_IDS = { fullName: 'sw-name', email: 'sw-email', block: 'sw-block', address: 'sw-street', currentRetailer: 'sw-retailer', postal: 'sw-postal', unitType: 'sw-unit', spAccount: 'sw-account', termsAccepted: 'sw-terms' };
+const FIELD_IDS = { accountHolder: 'sw-holder', fullName: 'sw-name', email: 'sw-email', block: 'sw-block', address: 'sw-street', currentRetailer: 'sw-retailer', postal: 'sw-postal', unitType: 'sw-unit', spAccount: 'sw-account', termsAccepted: 'sw-terms' };
 
 function showErrors(errors = {}, formMsg = '', fallback = false) {
   for (const [key, id] of Object.entries({ ...FIELD_IDS, phone: 'sw-phone', code: 'sw-code' })) {
@@ -240,6 +252,7 @@ async function next() {
       track('switch_number_confirmed');
     } else if (s.step === 1) {
       const missing = {
+        ...(s.accountHolder ? {} : { accountHolder: 'Choose Yes or No' }),
         ...(s.block.trim() ? {} : { block: 'Enter your block or house number' }),
         ...(s.street.trim().length >= 3 ? {} : { address: 'Enter your street name' }),
         ...(s.currentRetailer ? {} : { currentRetailer: 'Choose your current retailer' }),
@@ -253,7 +266,7 @@ async function next() {
       s.step = 2;
       showContext();
     } else {
-      s.done = await call({ step: 'confirm', verifiedToken: s.verifiedToken, planId: s.fx.plan.id, promoCode: s.promoCode });
+      s.done = await call({ step: 'confirm', verifiedToken: s.verifiedToken, planId: s.fx.plan.id, accountHolder: s.accountHolder === 'Yes', promoCode: s.promoCode });
       track('switch_signed_up', { plan: plan.id });
     }
   } catch (e) {

@@ -87,10 +87,16 @@ test('the whole switch: contact saved, plan matched, documents, sign-up, status 
   const picked = fx.calls.find((c) => c.method === 'PUT' && c.path.endsWith('/contacts')).body;
   assert.equal(picked.selected_plan_id, geneco.plan_id, 'selected_plan_id for the chatbot');
 
-  const c = await post({ step: 'confirm', verifiedToken, planId: d.body.plan.id, promoCode: 'WRONG' });
+  const unanswered = await post({ step: 'confirm', verifiedToken, planId: d.body.plan.id });
+  assert.equal(unanswered.status, 400, 'the account holder question must be answered');
+  assert.ok(!fx.calls.some((x) => x.path.endsWith('/sign-up')));
+
+  const c = await post({ step: 'confirm', verifiedToken, planId: d.body.plan.id, accountHolder: false, promoCode: 'WRONG' });
   assert.equal(c.status, 200, JSON.stringify(c.body));
   assert.equal(c.body.promoApplied, false, 'a wrong code doesn\'t stop the switch');
   assert.ok(c.body.reference);
+  const signUps = fx.calls.filter((x) => x.path.endsWith('/sign-up'));
+  assert.deepEqual(signUps.map((x) => x.body.sp_account_holder), [false, false], 'kept on the resend without the code');
   const status = fx.calls.find((x) => x.path.endsWith('/sign-up-status'));
   assert.deepEqual(status.body, { phone: '+6591234567', sign_up_status: 'signed' });
 });

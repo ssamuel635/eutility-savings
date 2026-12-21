@@ -12,7 +12,7 @@
 //        → saves the contact, finds the plan in FXMedia's comparison:
 //          { plan: { id, retailer, name, rateLabel, contractLabel, monthly, savingYearly, promo },
 //            factSheetUrl, emaAdvisoryUrl }
-//   POST { step: 'confirm', verifiedToken, planId, promoCode? }
+//   POST { step: 'confirm', verifiedToken, planId, accountHolder, promoCode? }
 //        → FXMedia sign-up + sign-up status "signed": { reference, duplicate, promoApplied }
 //
 // Proof of the number: a 6-digit code. Tokens are signed (HMAC), so no
@@ -242,15 +242,18 @@ export function createWebSwitch({ env = process.env, fetch = globalThis.fetch, n
     const phone = verified(b.verifiedToken);
     const planId = clean(b.planId, 64);
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(planId)) throw new HttpError(400, 'Choose a plan first', 'validation');
+    if (typeof b.accountHolder !== 'boolean') throw new HttpError(400, 'Tell us whether you are the SP account holder', 'validation');
     const promo = clean(b.promoCode, 50);
+    // sp_account_holder: added by FXMedia 21 Dec. true/false to be confirmed with Monika.
+    const signUp = { phone, plan_id: planId, sp_account_holder: b.accountHolder };
     let r;
     let promoApplied = !!promo;
     try {
-      r = await fx('POST', '/sign-up', { phone, plan_id: planId, promo_code: promo });
+      r = await fx('POST', '/sign-up', { ...signUp, promo_code: promo });
     } catch (e) {
       // A code that doesn't apply doesn't stop the switch: FXMedia's advice is to resend without it
       if (!promo || e.code !== 'PROMO_CODE_INVALID') throw e;
-      r = await fx('POST', '/sign-up', { phone, plan_id: planId, promo_code: '' });
+      r = await fx('POST', '/sign-up', { ...signUp, promo_code: '' });
       promoApplied = false;
     }
     // "signed" on the contact is what makes the chatbot send the WhatsApp confirmation
