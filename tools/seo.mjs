@@ -72,8 +72,8 @@ const PAGES = {
     description: 'Switching electricity retailer in Singapore: savings against SP Group’s tariff, the retailers we compare, contracts, deposits, WhatsApp and referrals.',
   },
   'about.html': {
-    title: 'About Eutility: Independent Energy Experts Since 1979',
-    description: 'Eutility is an independent energy and utility management company, founded in Australia in 1979, with an office in Singapore since 2016.',
+    title: 'About SoEasy: Independent Energy Experts Since 1979',
+    description: 'SoEasy is powered by Eutility, an independent energy and utility management company founded in Australia in 1979, with an office in Singapore since 2016.',
   },
   'testimonials.html': {
     title: 'What Switching Could Save Your Home — SoEasy',

@@ -33,7 +33,7 @@ document.getElementById('rate-vs').innerHTML = `
 document.getElementById('why-photo').innerHTML = photo('dinner', { sizes: '(min-width: 1024px) 50vw, 100vw' });
 const VALUE = [
   { icon: 'compare', title: 'Every plan, side by side', text: `${PLAN_COUNT} home plans from ${RETAILER_COUNT} retailers, priced for your usage.`, href: 'calculator.html', link: 'Check my savings' },
-  { icon: 'shield', title: 'Independent, not a retailer', text: 'We have no plan of our own to sell. If yours already wins, we say so.', href: 'about.html', link: 'About Eutility' },
+  { icon: 'shield', title: 'Independent, not a retailer', text: 'We have no plan of our own to sell. If yours already wins, we say so.', href: 'about.html', link: 'About SoEasy' },
   { icon: 'chat', title: 'We do the switching', text: 'Send your bill on WhatsApp. We confirm the plan with you and sign you up.', href: 'how-it-works.html', link: 'How it works' },
   { icon: 'gift', title: 'A lucky draw for referrals', text: 'Share your link. When a friend switches, you both get a lucky draw. Every draw wins a voucher.', href: 'referrals.html', link: 'How the rewards work' },
 ];
@@ -67,7 +67,7 @@ if (TESTIMONIALS.length) {
 const steps = document.getElementById('home-steps');
 const report = compare({ kwh, contract: '24' }).best;
 const twoDp = (n) => Number(Math.max(0, n)).toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-steps.querySelectorAll('[data-logo]').forEach((e) => { e.innerHTML = '<img src="assets/img/eutility-symbol.png" alt="" width="22" height="22">'; });
+steps.querySelectorAll('[data-logo]').forEach((e) => { e.innerHTML = '<img src="assets/img/favicon-64.png" alt="" width="22" height="22">'; });
 steps.querySelector('[data-current]').textContent = `SP Group @ ${TARIFF}¢/kWh`;
 if (report) {
   steps.querySelector('[data-recommended]').textContent = `${report.plan.retailer} @ ${rateLabel(report.plan)}`;

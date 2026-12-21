@@ -150,6 +150,6 @@ ${message}` : message;
  * or is on a work machine. Subject is short; the message becomes the body.
  */
 export function mailLink(message = CONFIG.whatsappDefaultMessage, subject = 'Electricity savings enquiry') {
-  const body = `${message}\n\n— sent from the SoEasy site`;
+  const body = `${message.replace(/^Hi Eutility\b/, `Hi ${CONFIG.brand}`)}\n\n— sent from the SoEasy site`;
   return `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

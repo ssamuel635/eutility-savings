@@ -123,7 +123,7 @@ function dashboard() {
             <span class="file-chip__meta"><strong>${esc(b.name || 'Bill')}</strong><span class="small">${isNum(b.size) ? `${Math.max(1, Math.round(b.size / 1024))} KB · ` : ''}${fmtDate(b.at)}</span></span>
           </div>`).join('')
         : '<div class="empty"><p>No bill uploaded yet</p></div>'}
-        <p class="small">Bills you add are sent to Eutility to arrange your switch.</p>
+        <p class="small">Bills you add are sent to SoEasy to arrange your switch.</p>
       </div>`,
 
     rewards: `

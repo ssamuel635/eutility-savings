@@ -110,7 +110,7 @@ export function footer() {
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="news.html">Market news</a></li>
             <li><a href="about.html#contact">Contact us</a></li>
-            <li><a href="about.html">About Eutility</a></li>
+            <li><a href="about.html">About SoEasy</a></li>
             <li><a href="login.html">Log in</a></li>
             <li><a href="signup.html">Create an account</a></li>
           </ul>
@@ -129,8 +129,8 @@ export function footer() {
           <li><a href="legal.html#privacy">Privacy Statement</a></li>
         </ul>
         <div class="site-footer__legal-text">
-          <span>© ${year} ${CONFIG.company.sgEntity} · UEN ${CONFIG.company.sgUen} · ${CONFIG.company.sgAddress.replace('#05-08', '<span class="nowrap">#05-08</span>')}. Part of Eutility, ${CONFIG.company.parentLine.toLowerCase()}.</span>
-          <span>Eutility is an independent energy management company and broker, not an electricity retailer. Savings are estimates based on retailers’ published rates as at ${RATES_DATE} and SP Group’s regulated tariff for ${TARIFF_PERIOD} (${TARIFF}¢/kWh incl. GST). Promotions are not included. Your actual bill depends on your usage and the retailer’s contract.</span>
+          <span>© ${year} ${CONFIG.company.sgEntity} · UEN ${CONFIG.company.sgUen} · ${CONFIG.company.sgAddress.replace('#05-08', '<span class="nowrap">#05-08</span>')}. SoEasy is powered by Eutility, ${CONFIG.company.parentLine.toLowerCase()}.</span>
+          <span>We are an independent energy management company and broker, not an electricity retailer. Savings are estimates based on retailers’ published rates as at ${RATES_DATE} and SP Group’s regulated tariff for ${TARIFF_PERIOD} (${TARIFF}¢/kWh incl. GST). Promotions are not included. Your actual bill depends on your usage and the retailer’s contract.</span>
         </div>
       </div>
     </div>
@@ -148,10 +148,10 @@ export function footerExtras() {
     <div class="modal__scrim" data-close></div>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
       <button class="modal__close" type="button" aria-label="Close" data-close>×</button>
-      <h2 class="h3" id="wa-modal-title">Send this to Eutility</h2>
+      <h2 class="h3" id="wa-modal-title">Send this to SoEasy</h2>
       <p class="small">Scan with your phone camera to open the chat with your message ready to send, or email the same details instead.</p>
       <p class="small">${CONFIG.whatsappSameNumber}</p>
-      <div class="qr" id="wa-qr" role="img" aria-label="QR code linking to Eutility on WhatsApp"></div>
+      <div class="qr" id="wa-qr" role="img" aria-label="QR code linking to SoEasy on WhatsApp"></div>
       <a class="btn btn--wa btn--block" id="wa-open" href="#" target="_blank" rel="noopener">${I.chat}<span>Open WhatsApp on this computer</span></a>
       <a class="btn btn--neutral btn--block" id="wa-mail" href="#">${I.mail}<span>Email us instead</span></a>
       <p class="small">We reply from ${CONFIG.email} during Singapore business hours.</p>

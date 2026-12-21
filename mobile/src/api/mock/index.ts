@@ -301,7 +301,7 @@ export const mockApi: Api = {
       await save();
       crm.createApplication(contactOf(c, 'switch_app'), {
         reference: row.reference,
-        plan: plan ? `${plan.retailer} · ${plan.name}` : 'Eutility to recommend',
+        plan: plan ? `${plan.retailer} · ${plan.name}` : 'SoEasy to recommend',
         estimatedSavingYearly: row.estimatedSavingYearly,
       }).then(remember(c.id));
       return toApplication(row);

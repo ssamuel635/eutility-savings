@@ -28,7 +28,7 @@ const SAMPLE_SECRET = 'eutility-sample-draws-only-never-pays-out';
 
 export const KINDS = {
   referrer: 'Your friend has switched',
-  friend: 'Welcome to Eutility',
+  friend: 'Welcome to SoEasy',
   bonus: 'Bonus draw',
 };
 

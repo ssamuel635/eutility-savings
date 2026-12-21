@@ -134,7 +134,7 @@ export function createWebSwitch({ env = process.env, fetch = globalThis.fetch, n
     const phone = normPhone(v);
     if (!SG_MOBILE.test(phone)) throw new HttpError(400, 'Enter a Singapore mobile number, e.g. 9123 4567', 'invalid_phone');
     if (!testPhones.has(phone)) {
-      throw new HttpError(403, 'Online switching is still being tested, so it only works for Eutility’s test numbers for now.', 'not_a_test_number');
+      throw new HttpError(403, 'Online switching is still being tested, so it only works for our test numbers for now.', 'not_a_test_number');
     }
     return phone;
   }

@@ -19,7 +19,7 @@ const best = example.best;
 const yearly = Math.max(0, Math.round(best?.savingYearly || 0));
 document.querySelectorAll('[data-plan-count]').forEach((e) => { e.textContent = String(PLAN_COUNT); });
 document.querySelectorAll('[data-tariff]').forEach((e) => { e.textContent = `${TARIFF}¢/kWh`; });
-document.querySelectorAll('[data-logo]').forEach((e) => { e.innerHTML = '<img src="assets/img/eutility-symbol.png" alt="" width="22" height="22">'; });
+document.querySelectorAll('[data-logo]').forEach((e) => { e.innerHTML = '<img src="assets/img/favicon-64.png" alt="" width="22" height="22">'; });
 document.querySelectorAll('[data-icon]').forEach((e) => { e.innerHTML = I[e.dataset.icon] || ''; });
 // The report reads like the bot's: "You save : S$ 29.04/month", "That's : S$ 348.48/year"
 const cents = (n) => Number(n).toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

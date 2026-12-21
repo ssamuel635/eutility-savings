@@ -26,7 +26,7 @@ export const FAQ = [
       },
       {
         q: 'Are you an electricity retailer?',
-        a: `<p>No, and that&rsquo;s the point. Eutility doesn&rsquo;t generate or supply energy. Our job is independent advice: compare what the retailers are offering, backed by our own data analysis, and tell you which one suits you.</p>
+        a: `<p>No, and that&rsquo;s the point. SoEasy doesn&rsquo;t generate or supply energy. Our job is independent advice: compare what the retailers are offering, backed by our own data analysis, and tell you which one suits you.</p>
             <p>If your current plan is already the best one for your usage, we&rsquo;ll say so. You stay with SP Group or whoever you&rsquo;re with, and nothing changes. You always pay your retailer directly, never through us.</p>`,
       },
       {
@@ -119,7 +119,7 @@ export const FAQ = [
     group: 'Businesses',
     items: [
       {
-        q: 'Can Eutility help my business?',
+        q: 'Can you help my business?',
         a: '<p>If you run a small business, yes. Message us on <a href="#" data-wa data-wa-message="Hi Eutility, I’d like a business electricity quote.">WhatsApp</a> or call <a href="tel:+6597908347">+65 9790 8347</a> and a consultant will quote your sites. Combining usage across locations can unlock a better rate.</p>',
       },
       {
