@@ -1,0 +1,51 @@
+{
+ "retailer": "Sembcorp Power",
+ "checked_at": "2026-12-21",
+ "gst_basis_on_site": "unknown",
+ "sources": [
+  {
+   "url": "https://sembcorppower.com/price-plan",
+   "what": "Price plan page: blocked by a human-verification check"
+  }
+ ],
+ "plans": [
+  {
+   "name": "24M Fixed Price Plan",
+   "matches_id": "sembcorp-power-24m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": null,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "terms": null,
+   "source_url": "https://sembcorppower.com/price-plan",
+   "evidence": "",
+   "confidence": "low",
+   "notes": "Couldn't be read on 21 Dec 2026: the site showed a Cloudflare 'Verify you are human' check (HTTP 403) in the built-in browser. It was not attempted. No price recorded; check by hand."
+  },
+  {
+   "name": "12M Fixed Price Plan",
+   "matches_id": "sembcorp-power-12m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": null,
+   "rate_excl_gst": null,
+   "discount": null,
+   "dailyCharge_incl_gst": null,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "terms": null,
+   "source_url": "https://sembcorppower.com/price-plan",
+   "evidence": "",
+   "confidence": "low",
+   "notes": "Couldn't be read on 21 Dec 2026: the site showed a Cloudflare 'Verify you are human' check (HTTP 403) in the built-in browser. It was not attempted. No price recorded; check by hand."
+  }
+ ],
+ "not_found": [],
+ "issues": "Couldn't be read on 21 Dec 2026: the site showed a Cloudflare 'Verify you are human' check (HTTP 403) in the built-in browser. It was not attempted. No price recorded; check by hand."
+}
