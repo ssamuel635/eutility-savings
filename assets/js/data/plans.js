@@ -2,8 +2,8 @@
 // Source: price-comparison-sheet.xlsx
 export const META = {
   "source": "price-comparison-sheet.xlsx",
-  "generated": "2026-12-14",
-  "ratesAsAt": "2026-12-14",
+  "generated": "2026-12-22",
+  "ratesAsAt": "2026-12-21",
   "regulatedTariff": 31.16,
   "tariffPeriod": "Oct–Dec 2026",
   "planCount": 31,
@@ -184,11 +184,11 @@ export const PLANS = [
     "source": "Senoko Energy",
     "available": true,
     "promo": {
-      "title": "Samsonite luggage set + bill rebate (Trust card recurring payment)",
-      "code": "TBBCSB30B",
+      "title": "Ninja Foodi Airgrill (GIRO recurring payment)",
+      "code": "GIRODCNAG",
       "conditions": null,
-      "value": "S$680 luggage set + S$30 bill rebate (first 1,000)",
-      "expires": "2026-12-31"
+      "value": "S$408 airgrill (first 660)",
+      "expires": "2027-03-31"
     },
     "notes": []
   },
@@ -270,11 +270,11 @@ export const PLANS = [
     "source": "Senoko Energy",
     "available": true,
     "promo": {
-      "title": "Samsonite luggage set + bill rebate (Trust card) / 36-month rebates",
-      "code": "TBBCSB30B / MBBC180 / GIROBC150",
+      "title": "Ninja Foodi Airgrill (GIRO) / 36-month rebates",
+      "code": "GIRODCNAG / MBBC180 / GIROBC150",
       "conditions": null,
-      "value": "S$680 luggage set + S$30 rebate; or cash rebates up to S$180",
-      "expires": "2026-12-31"
+      "value": "S$408 airgrill (first 660); or cash rebates up to S$180",
+      "expires": "2027-01-05"
     },
     "notes": [
       "Discount off SP Group’s tariff, so the price moves when SP Group revises its tariff each quarter."
