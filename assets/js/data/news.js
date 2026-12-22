@@ -2,6 +2,7 @@
 // Written by tools/news/apply.py from headlines approved in the review page.
 // To take one down, delete its line and run `npm run seo` (rewrites the pages).
 export const NEWS = [
+  {"id": "0786dc935678", "date": "2026-12-15", "title": "HDB blocks could feature solar panels inspired by Peranakan tiles", "source": "CNA", "kind": "news", "url": "https://www.channelnewsasia.com/singapore/hdb-blocks-solar-panels-peranakan-tiles-design-6717366", "topic": "solar"},
   {"id": "db08905345ea", "date": "2026-12-07", "title": "CNA Explains: What is biomass and why can it pose an explosion risk?", "source": "CNA", "kind": "news", "url": "https://www.channelnewsasia.com/singapore/cna-explains-biomass-explosion-risk-6611166", "topic": "policy"},
   {"id": "7aa384ab8153", "date": "2026-12-04", "title": "Singapore unlikely to import electricity from Indonesia at proposed 27 US cents per kWh: METI", "source": "CNA", "kind": "news", "url": "https://www.channelnewsasia.com/singapore/meti-indonesia-electricity-energy-import-bahlil-27-cents-kwh-6604956", "topic": "grid"},
   {"id": "336416dfaaee", "date": "2026-12-04", "title": "7 taken to hospital after fire in Jurong Island silo; damping-down ops expected to be prolonged", "source": "The Straits Times", "kind": "news", "url": "https://www.straitstimes.com/singapore/7-taken-to-hospital-after-fire-in-jurong-island-silo-damping-down-ops-expected-to-be-prolonged", "topic": "policy"},
