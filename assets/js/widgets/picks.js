@@ -8,6 +8,11 @@ import * as plans from '../services/plans-service.js';
 import { planBadge } from './home-story.js';
 import * as I from '../icons.js';
 
+// If SP's tariff drops, a pick can cost more than the tariff: say so.
+const vsTariff = (yearly) => yearly < 0
+  ? `<strong>${fmtMoney(-yearly)}/yr more</strong>`
+  : `<strong class="save">${yearly > 0 ? `Save ${fmtMoney(yearly)}/yr` : 'Similar'}</strong>`;
+
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const featured = () => (CONFIG.featuredRetailers?.length ? CONFIG.featuredRetailers : null);
@@ -45,7 +50,7 @@ export function picksMarkup(kwh = CONFIG.defaultKwh) {
       <p class="pick-card__rate">${esc(r.priceLabel.replace(/ \+ .*$/, ''))}<small>${esc(r.contract)}</small></p>
       <div class="pick-stats">
         <div><span>Est. monthly</span><strong>${fmtMoney(r.monthly)}</strong></div>
-        <div><span>vs SP tariff</span><strong class="save">${r.savingVsTariffYearly > 0 ? `Save ${fmtMoney(r.savingVsTariffYearly)}/yr` : 'Similar'}</strong></div>
+        <div><span>vs SP tariff</span>${vsTariff(r.savingVsTariffYearly)}</div>
       </div>
     </div>
     <div class="pick-card__actions">

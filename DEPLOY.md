@@ -172,13 +172,14 @@ Every saving on the site is measured against it, so update it the week it change
 
 1. Open `data/price-comparison-sheet.xlsx`, Plans tab, row **SP Group · Regulated Tariff**.
    Put the new rate **including GST** in "Rate (¢/kWh)". For example, Oct–Dec 2026 is 31.16
-   (28.59 before GST).
+   (28.59 before GST). Put the new period in "Time / Usage", e.g. "1 Jan 2027 – 31 Mar 2027":
+   the site's quarter label comes from it.
 2. Re-check retailer rates and promotions in the sheet. Promotions with an Expiry Date
    in the past are dropped automatically. The site also hides them the day after they end.
 3. Rebuild the data, giving the date you checked the retailer rates:
    `python3 tools/build_data.py --rates-date YYYY-MM-DD`
    The script prints the plan count, the tariff and its quarter. Check them.
-4. Run `npm test`, then `vercel deploy --prod --yes`.
+4. Run `npm run seo` (rewrites the pages built from the prices), then `npm test`, then `vercel deploy --prod --yes`.
 
 The site shows "rates as at <date>" and the tariff quarter wherever it gives an
 estimate, so a stale sheet is visible rather than silent.
