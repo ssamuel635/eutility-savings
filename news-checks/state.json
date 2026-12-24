@@ -56,19 +56,5 @@
   "Senoko Energy Supply Pte Ltd",
   "Tuas Power Supply Pte Ltd"
  ],
- "pending": {
-  "0786dc935678": {
-   "id": "0786dc935678",
-   "title": "HDB blocks could feature solar panels inspired by Peranakan tiles",
-   "url": "https://www.channelnewsasia.com/singapore/hdb-blocks-solar-panels-peranakan-tiles-design-6717366",
-   "date": "2026-12-15",
-   "source": "CNA",
-   "source_key": "cna",
-   "kind": "news",
-   "snippet": "First showcased in 2022, the technology is being developed with the aim of bringing it to market within the next three years.",
-   "keywords": [
-    "solar"
-   ]
-  }
- }
+ "pending": {}
 }
