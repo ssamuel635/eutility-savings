@@ -1,0 +1,53 @@
+{
+ "retailer": "Sembcorp Power",
+ "gst_basis_on_site": "both",
+ "sources": [
+  {
+   "url": "https://www.sembcorppower.com/price-plan",
+   "what": "Price plan page (built-in browser)"
+  }
+ ],
+ "plans": [
+  {
+   "name": "24M Fixed Price Plan",
+   "matches_id": "sembcorp-power-24m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 24,
+   "rate_incl_gst": 30.9,
+   "rate_excl_gst": 28.35,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": null,
+   "source_url": "https://www.sembcorppower.com/price-plan",
+   "evidence": "24M Fixed Price Plan | 24 Month | 30.90c/kWh | -(w/ GST)- | Fact Sheet | 28.35cents/kWh (w/o GST)",
+   "confidence": "high",
+   "notes": "Card read in the built-in browser on 28 Dec 2026. Fact sheet PDF refused (403), so terms weren't read; the link is the same file as on 14 Dec. No promotion shown on the card."
+  },
+  {
+   "name": "12M Fixed Price Plan",
+   "matches_id": "sembcorp-power-12m-fixed-price-plan-home",
+   "type": "fixed",
+   "contractMonths": 12,
+   "rate_incl_gst": 31.15,
+   "rate_excl_gst": 28.58,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": null,
+   "source_url": "https://www.sembcorppower.com/price-plan",
+   "evidence": "12M Fixed Price Plan | 12 Month | 31.15c/kWh | -(w/ GST)- | Fact Sheet | 28.58cents/kWh (w/o GST)",
+   "confidence": "high",
+   "notes": "Card read in the built-in browser on 28 Dec 2026. Fact sheet PDF refused (403), so terms weren't read; the link is the same file as on 14 Dec. No promotion shown on the card."
+  }
+ ],
+ "not_found": [],
+ "issues": "Prices read from the plan cards. The fact sheet PDFs the cards link to couldn't be opened (the file server answers 403 'not authorized'), so deposit and early termination weren't checked this week. The links are the same files as on 14 Dec.",
+ "checked_at": "2026-12-28"
+}

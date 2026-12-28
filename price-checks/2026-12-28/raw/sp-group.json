@@ -1,0 +1,38 @@
+{
+ "retailer": "SP Group",
+ "checked_at": "2026-12-28",
+ "gst_basis_on_site": "both",
+ "sources": [
+  {
+   "url": "https://www.spgroup.com.sg/our-services/utilities/tariff-information",
+   "what": "Tariff information page"
+  },
+  {
+   "url": "https://www.spgroup.com.sg/about-us/media-resources/news-and-media-releases",
+   "what": "Media releases list (checked for the Jan-Mar 2027 tariff)"
+  }
+ ],
+ "plans": [
+  {
+   "name": "Regulated Tariff",
+   "matches_id": "sp-group-regulated-tariff",
+   "type": "regulated",
+   "contractMonths": 0,
+   "rate_incl_gst": 31.16,
+   "rate_excl_gst": 28.59,
+   "discount": null,
+   "dailyCharge_incl_gst": 0,
+   "tou": null,
+   "tiers": null,
+   "category": "Standard",
+   "promo": null,
+   "terms": null,
+   "source_url": "https://www.spgroup.com.sg/our-services/utilities/tariff-information",
+   "evidence": "31.16 cents/kWh 28.59 cents/kWh (w/o GST) ELECTRICITY TARIFF (wef 1 Oct - 31 Dec 26)",
+   "confidence": "high",
+   "notes": "Q4 2026 tariff (1 Oct - 31 Dec 2026). On 28 Dec 2026 neither the tariff page nor SP's media releases list shows the Jan-Mar 2027 tariff yet."
+  }
+ ],
+ "not_found": [],
+ "issues": "The Jan-Mar 2027 tariff was not announced yet. The current one ends 31 Dec 2026, so run the check again when SP announces."
+}
