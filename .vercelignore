@@ -35,9 +35,11 @@
 # The Expo customer app (mobile/) is a separate project — never part of the website deploy.
 /mobile/
 /.claude/
+/.claude-flow/
 
 # Weekly price-check reports and the market news runs: internal only, never published.
 /price-checks/
+/price-checks-script/
 /news-checks/
 /news-checks-local/
 /health-checks/
