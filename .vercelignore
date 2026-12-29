@@ -42,5 +42,8 @@
 /news-checks-local/
 /health-checks/
 
+# Old design comparison page: internal only, never published.
+/docs/
+
 # GitHub Actions workflows (collect and publish run on GitHub, not on the site).
 /.github/

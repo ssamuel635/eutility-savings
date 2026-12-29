@@ -12,8 +12,9 @@
 //                  node tools/gate-user.mjs <name> <role> <password>
 //
 // If either variable is missing the gate stays shut (fails closed).
-// This is a temporary measure — remove this file (or the env vars' use)
-// when the site goes public or real accounts arrive with the Phase 2 backend.
+// Don't delete this file when the site goes public: the staff Review page signs
+// in through it and api/review.mjs imports it. Open the public pages and keep
+// the staff ones locked instead (steps in DEPLOY.md, "Going public").
 // ─────────────────────────────────────────────────────────────
 
 const COOKIE = 'eu_gate';

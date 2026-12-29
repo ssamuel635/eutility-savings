@@ -152,7 +152,13 @@ Real SMS codes (and switching for any number) wait for Kenneth's OK on the SMS c
 - **New secret:** `node tools/gate-user.mjs --secret`.
 - If either variable is missing, the site shows "Not available yet" to everyone. It fails closed, never open.
 - Local preview (`npm start`) isn't gated; the gate only runs on Vercel.
-- **Going public:** delete `middleware.js` and redeploy.
+- **Going public:** don't delete `middleware.js`. The staff Review page (`/staff/review.html`)
+  signs in through it and `api/review.mjs` imports it, so deleting it breaks news approvals.
+  Keep the file, `GATE_SECRET` and the accounts, and change the middleware so that:
+  1. public pages and files are served without signing in, even if the gate settings are missing;
+  2. `/staff/`, `/api/review` and `/__gate` still need a sign-in, and stay shut if the settings are missing;
+  3. `tests/gate.test.mjs` covers both. Then redeploy and check signed out: the home page opens,
+     `/staff/review.html` asks for a sign-in.
 
 The in-site customer login (`login.html`) is a separate, mock customer feature.
 It is not part of the gate.
