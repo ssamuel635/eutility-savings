@@ -56,5 +56,91 @@
   "Senoko Energy Supply Pte Ltd",
   "Tuas Power Supply Pte Ltd"
  ],
- "pending": {}
+ "pending": {
+  "ff5d9c1f8585": {
+   "id": "ff5d9c1f8585",
+   "title": "Electricity Tariff Revision for the Period 1 January to 31 March 2027",
+   "url": "https://www.spgroup.com.sg/about-us/media-resources/news-and-media-releases/Electricity-Tariff-Revision-for-the-Period-1-January-to-31-March-2027",
+   "date": "2026-12-29",
+   "source": "SP Group",
+   "source_key": "sp-group",
+   "kind": "official",
+   "snippet": "",
+   "keywords": [
+    "Electricity",
+    "Tariff Revision"
+   ]
+  },
+  "791bcfeebff9": {
+   "id": "791bcfeebff9",
+   "title": "Over 1 million Singaporean households to get U-Save, S&CC rebates in January",
+   "url": "https://www.straitstimes.com/singapore/over-1-million-singaporean-households-to-get-u-save-scc-rebates-in-january",
+   "date": "2026-12-30",
+   "source": "The Straits Times",
+   "source_key": "straits-times",
+   "kind": "news",
+   "snippet": "Eligible households will receive up to $190 in U-Save rebates and up to 0.5 months in S&CC rebates.",
+   "keywords": [
+    "U-Save"
+   ],
+   "also": [
+    {
+     "id": "7ca9e0fc8a08",
+     "source": "CNA",
+     "title": "More than 1 million HDB households to receive double U-Save, S&CC rebates in January",
+     "url": "https://www.channelnewsasia.com/singapore/hdb-utilities-u-save-electricity-gas-rebates-january-6742441",
+     "date": "2026-12-30"
+    }
+   ]
+  },
+  "42736a33a11e": {
+   "id": "42736a33a11e",
+   "title": "Electricity tariff for Singapore households to increase by 7.3% in first quarter of 2027",
+   "url": "https://www.straitstimes.com/singapore/electricity-tariff-for-singapore-households-to-increase-by-7-3-in-first-quarter-of-2027",
+   "date": "2026-12-30",
+   "source": "The Straits Times",
+   "source_key": "straits-times",
+   "kind": "news",
+   "snippet": "The gas tariff will increase by 4.1% to 22.32 cents per kWh from January to March 2027.",
+   "keywords": [
+    "Electricity"
+   ],
+   "also": [
+    {
+     "id": "6654ec6d6cb1",
+     "source": "The Business Times",
+     "title": "Electricity tariff for Singapore households to increase by 7.3% in Q1 2027",
+     "url": "https://www.businesstimes.com.sg/singapore/electricity-tariff-singapore-households-increase-7-3-q1-2027",
+     "date": "2026-12-30"
+    }
+   ]
+  },
+  "28998a14e7e8": {
+   "id": "28998a14e7e8",
+   "title": "Higher electricity and gas tariffs from January to March",
+   "url": "https://www.channelnewsasia.com/singapore/electricity-gas-tariff-q1-2027-jan-march-6742426",
+   "date": "2026-12-30",
+   "source": "CNA",
+   "source_key": "cna",
+   "kind": "news",
+   "snippet": "Global fuel prices may continue to fluctuate in response to uncertain geopolitical developments in the Middle East, the Energy Market Authority said.",
+   "keywords": [
+    "electricity",
+    "Energy Market Authority"
+   ]
+  },
+  "0cb4783cb974": {
+   "id": "0cb4783cb974",
+   "title": "CNA Now: Singapore consumers face higher electricity prices from January, and other news as it happens",
+   "url": "https://www.channelnewsasia.com/singapore/cna-now-dec-30-live-blog-6741126",
+   "date": "2026-12-30",
+   "source": "CNA",
+   "source_key": "cna",
+   "kind": "news",
+   "snippet": "Stay on top of the day's biggest stories with CNA Now, which brings you breaking news and major developments from Singapore and around the world.",
+   "keywords": [
+    "electricity"
+   ]
+  }
+ }
 }
